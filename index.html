@@ -206,16 +206,6 @@ footer {
 }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
-.download-section { margin-bottom: 14px; }
-.download-section a {
-    color: var(--primary);
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(15, 76, 129, 0.35);
-}
-.download-section a:hover { border-bottom-color: var(--primary); }
-
 /* ---------- Selezione materia ---------- */
 .filter-container {
     text-align: center;
@@ -291,6 +281,30 @@ select, #subject-select {
 
 .mode-selection-container button:disabled { background: var(--paper-2); color: #8d99a7; border-color: var(--line); cursor: not-allowed; }
 
+/* ---------- Modalità Random 120 ---------- */
+#randomModeButton { background: #fff; color: #8a5300; border: 1px solid #c98600; }
+#randomModeButton:hover { background: #8a5300; color: #fff; border-color: #8a5300; }
+
+#random-db-container button { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+#random-db-container button:hover:not(:disabled) { background: var(--primary); color: #fff; }
+#random-db-container button:disabled { background: var(--paper-2); color: #8d99a7; border-color: var(--line); cursor: not-allowed; }
+#random-db-container #dbBackBtn { color: var(--muted); border-color: var(--line); margin-top: 6px; }
+#random-db-container #dbBackBtn:hover { background: var(--paper-2); color: var(--ink); }
+.mode-info { margin: 0 0 6px; color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+.timer-box { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.9rem; color: var(--muted); }
+.timer-value {
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper-2);
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.timer-box.timer-low .timer-value { background: var(--danger); border-color: var(--danger); color: #fff; }
+
 /* ---------- Domanda ---------- */
 .question-number { font-size: 0.9rem; color: var(--primary); font-weight: 600; text-align: left; margin-bottom: 6px; }
 .updated-date { color: #7f8c9b; font-weight: 400; font-size: 0.85rem; font-style: normal; }
@@ -313,6 +327,21 @@ select, #subject-select {
     transition: opacity 0.2s;
 }
 .flag-icon:hover { opacity: 1; }
+
+
+/* ---------- Allegati automatici ---------- */
+.attachments { display: flex; flex-direction: column; gap: 12px; margin: 0 0 14px; }
+.attachments:empty { display: none; }
+.attachment { margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: #fff; text-align: center; }
+.attachment figcaption { margin-bottom: 8px; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-align: left; }
+.attachment img { max-width: 100%; max-height: 340px; width: auto; height: auto; cursor: zoom-in; }
+.attachment.missing { background: var(--paper-2); border-style: dashed; }
+.attachment-detail { margin-top: 6px; font-family: ui-monospace, Consolas, monospace; font-size: 0.75rem; color: var(--muted); text-align: left; overflow-wrap: anywhere; }
+.attachment.missing figcaption { margin: 0; }
+.err-attachment { display: block; max-width: 100%; max-height: 220px; margin: 6px 0; border: 1px solid var(--line); border-radius: 4px; cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 20000; background: rgba(6, 20, 36, 0.92); flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; cursor: zoom-out; }
+.lightbox img { max-width: 96vw; max-height: 86vh; background: #fff; border-radius: 4px; }
+.lightbox-cap { color: #fff; font-weight: 600; font-size: 0.95rem; }
 
 /* ---------- Risposte ---------- */
 .options { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -493,6 +522,123 @@ select, #subject-select {
     .chart-container { flex-direction: column; gap: 16px; }
 }
 
+/* ---------- Progressi utente ---------- */
+.progress-row { margin-top: 10px; }
+.progress-btn {
+    height: 40px;
+    padding: 0 18px;
+    background: #fff;
+    color: var(--primary);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+.progress-btn:hover { background: #eef4fa; border-color: var(--primary); }
+
+.save-status { margin-top: 12px; font-size: 0.9rem; color: var(--muted); min-height: 1.3em; }
+.save-status.ok { color: var(--success); }
+.save-status.fail { color: var(--danger); }
+
+.progress-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.progress-head h3 { margin: 0; font-size: 1.25rem; color: var(--ink); }
+.prog-back {
+    padding: 9px 18px;
+    background: #fff;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.prog-back:hover { background: var(--primary); color: #fff; }
+.prog-note { color: var(--muted); text-align: center; padding: 24px 0; }
+.prog-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.prog-h { margin: 22px 0 8px; font-size: 1.05rem; color: var(--ink); }
+.trend { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.table-wrap { overflow-x: auto; }
+.prog-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.prog-table th { text-align: left; font-size: 0.8rem; font-weight: 600; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.prog-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.meter { display: inline-block; vertical-align: middle; width: 90px; height: 8px; margin-right: 8px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--primary); }
+.meter.pass span { background: var(--success); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 0.8rem; font-weight: 600; }
+.badge.ok { background: var(--success-bg); color: #12482f; }
+.badge.ko { background: var(--danger-bg); color: #6e1a15; }
+.prog-reset { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+.prog-reset p { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
+.reset-btn {
+    padding: 10px 18px;
+    background: #fff;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.reset-btn:hover:not(:disabled) { background: var(--danger); color: #fff; }
+.reset-btn:disabled { opacity: 0.6; cursor: wait; }
+@media (max-width: 640px) { .prog-stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Pagina account ---------- */
+.account-chip {
+    position: fixed;
+    top: 16px;
+    right: 132px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 12px 0 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.account-chip img { height: 24px; width: auto; border-radius: 3px; background: #fff; }
+.account-chip:hover { background: #fff; color: var(--page); }
+
+.account-overlay { position: fixed; inset: 0; z-index: 5000; background: var(--page); overflow-y: auto; padding: 0 16px; }
+.account-card { max-width: 950px; margin: 72px auto 56px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 28px 32px; }
+.account-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.account-head h3 { margin: 0; font-size: 1.4rem; color: var(--ink); }
+.account-head-right { display: flex; align-items: center; gap: 14px; }
+.account-logo { height: 40px; width: auto; border-radius: 4px; }
+
+.profile-card { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; }
+.avatar { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; }
+.profile-main { flex: 1 1 200px; min-width: 0; }
+.profile-name { font-size: 1.2rem; font-weight: 600; }
+.profile-email { color: var(--muted); font-size: 0.95rem; overflow-wrap: anywhere; }
+.profile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.acc-btn { padding: 9px 16px; background: #fff; color: var(--primary); border: 1px solid var(--primary); border-radius: 4px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.acc-btn:hover { background: var(--primary); color: #fff; }
+.acc-btn.solid { background: var(--primary); color: #fff; }
+.acc-btn.solid:hover { background: var(--primary-dark); }
+.profile-data { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 24px; margin: 10px 0 0; }
+.profile-data div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.profile-data dt { font-size: 0.8rem; color: var(--muted); }
+.profile-data dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.profile-data dd.mono { font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; font-weight: 400; }
+.acc-notice { margin-top: 14px; padding: 10px 14px; background: var(--success-bg); border-left: 3px solid var(--success); color: #12482f; border-radius: 3px; }
+.acc-limit { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 640px) {
+    .account-chip { right: 126px; padding: 0 6px; }
+    .account-chip span { display: none; }
+    .account-card { padding: 18px 16px; }
+    .profile-data { grid-template-columns: 1fr; }
+    .account-logo { height: 32px; }
+}
+
 /* ---------- Finestra aggiornamenti ---------- */
 .update-modal {
     display: none;
@@ -522,6 +668,7 @@ select, #subject-select {
     font-size: 0.95rem;
     color: var(--ink);
 }
+.update-modal-content li:last-child { border-bottom: none; }
 .update-modal-content p { font-size: 0.85rem; color: var(--muted); margin: 0 0 18px; }
 .update-modal-content button {
     width: 100%;
@@ -560,8 +707,6 @@ select, #subject-select {
     </a>
 </div>
 
-<div id="language-switcher" style="position: fixed; top: 20px; right: 20px; ...">
-    </div>
   <div id="language-switcher" style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; gap: 15px; background: rgba(30, 41, 59, 0.8); padding: 10px 15px; border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
     
     <img src="https://flagcdn.com/w40/it.png" 
@@ -581,9 +726,15 @@ select, #subject-select {
          onmouseout="this.style.transform='scale(1)'">
 </div>
 
+    <!-- Pulsante account (logo in alto a destra), visibile dopo l'accesso -->
+    <button id="account-chip" class="account-chip" style="display: none;" onclick="openAccount()" aria-label="Account">
+        <img src="https://i.ibb.co/7d1dv94j/Senza-titolo-2.jpg" alt="">
+        <span id="account-chip-label">Account</span>
+    </button>
+
     <div id="login" class="login-container">
         <div class="login-box">
-            <img src="https://i.ibb.co/7d1dv94j/Senza-titolo-2.jpg alt="Logo sito quiz ppl"/>
+            <img src="https://i.ibb.co/7d1dv94j/Senza-titolo-2.jpg" alt="Logo sito quiz ppl"/>
             <h2>Login</h2>
             <input type="text" id="username" placeholder="Email" />
             <input type="password" id="password" placeholder="Password" />
@@ -613,11 +764,6 @@ select, #subject-select {
 </div>
     </div>
     <div id="quiz-section" class="quiz-container" style="display: none;">
-        <div class="download-section">
-            <a href="https://drive.google.com/file/d/1Q_-1z_xR2OjHL8st6d3wFzQWgWHZVSCZ/view?usp=drive_link">
-                <span class="download-icon">📖</span> Allegati Quiz - Quiz attachments
-            </a>
-        </div>
         <div id="filter-and-mode-selection">
             <div class="filter-container">
                 <label for="subject-select">Seleziona la materia: </label>
@@ -643,7 +789,7 @@ select, #subject-select {
                     <option value="Flight Performance and Planning">Flight Performance and Planning</option>
                     <option value="Human Performance">Human Performance</option>
 </select>
-        <a href="https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/cerca"=quiz+ppl+domanda" target="_blank" class="search-button-link">
+        <a href="https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/cerca" target="_blank" class="search-button-link">
             <button>Ricerca Domande 🔍</button>
         </a>
     </div>
@@ -652,11 +798,23 @@ select, #subject-select {
                 <h3>Scegli la modalità:</h3>
                 <button onclick="startQuiz('study')">Modalità Studio 📖</button>
                 <button id="examModeButton" onclick="startQuiz('exam')">Modalità Esame 🎓</button>
+                <button id="randomModeButton" onclick="chooseRandomDatabase()">Random 120 ⏱️</button>
+            </div>
+            <!-- Scelta del database per la modalità Random 120 -->
+            <div id="random-db-container" class="mode-selection-container" style="display: none;">
+                <h3 id="random-db-title">Da quale database vuoi pescare le domande?</h3>
+                <p id="random-db-info" class="mode-info">120 domande in 120 minuti, correzione solo alla fine</p>
+                <button id="dbItBtn" onclick="startRandomQuiz('it')">Italiano</button>
+                <button id="dbEnBtn" onclick="startRandomQuiz('en')">Inglese</button>
+                <button id="dbBothBtn" onclick="startRandomQuiz('both')">Entrambi</button>
+                <button id="dbBackBtn" onclick="backToModes()">Indietro</button>
             </div>
         </div>
 
         <div id="quiz" style="display: none;">
+            <div id="timer-box" class="timer-box" style="display: none;"><span id="timer-label">Tempo rimasto</span><span id="timer-value" class="timer-value">2:00:00</span></div>
             <div class="question-number" id="question-number"></div> <div id="question" class="question"></div>
+            <div id="question-attachments" class="attachments"></div>
             <ul id="options" class="options"></ul>
             <div class="progress">
                 <span id="lbl-viewed">Domande visualizzate :</span> <span id="answered-questions">0</span> / <span id="total-questions">0</span><br>
@@ -675,26 +833,57 @@ select, #subject-select {
             <div id="quiz-chart" class="chart-container"></div>
             <!-- Contenitore per la lista delle domande errate -->
             <div id="incorrect-questions-list" class="incorrect-questions-list"></div>
+            <div id="save-status" class="save-status"></div>
             <button class="home-button" onclick="resetQuiz()">Home</button>
+        </div>
+    </div>
+
+    <!-- Ingrandimento allegati (clic sull'immagine) -->
+    <div id="lightbox" class="lightbox" style="display: none;" onclick="closeLightbox()">
+        <img id="lightbox-img" alt="">
+        <div id="lightbox-cap" class="lightbox-cap"></div>
+    </div>
+
+    <!-- Pagina account utente -->
+    <div id="account-overlay" class="account-overlay" style="display: none;">
+        <div class="account-card">
+            <div class="account-head">
+                <h3 id="acc-title">Il mio account</h3>
+                <div class="account-head-right">
+                    <img class="account-logo" src="https://i.ibb.co/7d1dv94j/Senza-titolo-2.jpg" alt="Logo">
+                    <button id="acc-close" class="prog-back" onclick="closeAccount()">Chiudi</button>
+                </div>
+            </div>
+            <div id="account-body"></div>
         </div>
     </div>
 
     <!-- Modale per le notifiche di aggiornamento -->
     <div id="update-notification-modal" class="update-modal">
         <div class="update-modal-content">
-            <h3>Versione 1.4.0 </h3>
-           
+            <h3>Novità / What's new</h3>
             <ul>
-                <li>Nuova grafica - New layout - Nov 2026 </li>
+                <li>
+                    <strong>Salvataggio risultati:</strong> ora disponibile nella sezione <strong>ACCOUNT</strong>.<br>
+                    <strong>Results saving:</strong> now available in the <strong>ACCOUNT</strong> section.
+                </li>
+                <li>
+                    <strong>Allegati integrati:</strong> inseriti nelle domande; rimosso il file Allegati PDF.<br>
+                    <strong>Integrated attachments:</strong> now inside questions; PDF Attachments file removed.
+                </li>
+                <li>
+                    <strong>Grafica aggiornata:</strong> interfaccia rinnovata.<br>
+                    <strong>Updated design:</strong> refreshed interface.
+                </li>
             </ul>
-            <button onclick="closeUpdateNotification()">Ho capito!</button>
+            <button onclick="closeUpdateNotification()">OK</button>
         </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
     <script>
         // Data dell'ultimo aggiornamento dell'applicazione (modifica questa data ad ogni aggiornamento significativo)
-        const LAST_APP_UPDATE_DATE = '2026-04-01'; // Formato YYYY-MM-DD
+        const LAST_APP_UPDATE_DATE = '2026-11-29'; // Formato YYYY-MM-DD
 
         // Costanti per il numero di domande in modalità esame per ogni materia
         const EXAM_QUESTION_COUNTS = {
@@ -716,7 +905,7 @@ select, #subject-select {
             "Meteorology": 20,
             "Flight Performance and Planning": 12,
             "Human Performance": 12,
-            "Operational procedure": 8
+            "Operational procedures": 8
         };
 
         // Login functionality
@@ -739,6 +928,7 @@ select, #subject-select {
         // Se il login ha successo, eseguiamo le tue funzioni originali per mostrare il quiz
         document.getElementById('login').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
+        document.getElementById('account-chip').style.display = 'flex';
         
         // Carica i dati e mostra la notifica (le tue funzioni originali)
         loadCSVData();
@@ -772,7 +962,6 @@ select, #subject-select {
 
             // Se l'utente non ha mai visto la notifica o l'app è stata aggiornata dopo l'ultima visualizzazione
             if (!lastSeenUpdate || new Date(lastSeenUpdate) < new Date(LAST_APP_UPDATE_DATE)) {
-                document.getElementById('last-app-update-date-display').textContent = new Date(LAST_APP_UPDATE_DATE).toLocaleDateString('it-IT');
                 document.getElementById('update-notification-modal').style.display = 'flex'; // Mostra il modal
             }
         }
@@ -783,7 +972,6 @@ select, #subject-select {
         }
 
 
-       // Quiz functionality
 // Quiz functionality
 let quizData = [];
 let filteredData = []; // Le domande effettivamente usate nel quiz corrente
@@ -813,6 +1001,218 @@ let answeredQuestionsStatus = []; // Array per tracciare lo stato delle domande 
 let userAnswers = []; // Array per tracciare le risposte dell'utente
 let flaggedQuestions = []; // Array per tracciare le domande contrassegnate con flag
 
+// ---------- Allegati automatici ----------
+// Le immagini stanno in  allegati/<materia>/<LETTERA>.png  (anche .jpg, .jpeg, .webp).
+// Se il testo della domanda contiene "ALLEGATO A" / "ATTACHMENT A", l'immagine compare da sola.
+// Dove cercare le immagini (si prova in ordine, vince la prima che risponde):
+//  1) la cartella "allegati" accanto a index.html
+//  2) la stessa cartella su GitHub Pages
+//  3) copia di sicurezza direttamente dal repository GitHub
+const ATTACHMENT_SOURCES = [
+    'allegati',
+    'https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/allegati',
+    'https://raw.githubusercontent.com/AviationAccount/Quiz-PPL-Aeroclub-Varese/main/allegati'
+];
+const ATTACHMENT_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp'];
+// Aggiungendo ?debug all'indirizzo della pagina, un allegato mancante mostra il motivo tecnico
+const ATTACHMENT_DEBUG = /[?&]debug\b/.test(location.search);
+
+// "Prestazioni e Pianificazione" -> "prestazioni-e-pianificazione"
+function slugify(str) {
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+// Lettere citate nel testo: "ALLEGATO A", "ALLEGATI A e B", "ATTACHMENT C" ...
+function getAttachmentLetters(text) {
+    const letters = [];
+    const re = /\b(?:[Aa][Ll][Ll][Ee][Gg][Aa][Tt][OoIi]|[Aa][Tt][Tt][Aa][Cc][Hh][Mm][Ee][Nn][Tt][Ss]?)\s+([A-Z](?:\s*(?:,|e|and|&)\s*[A-Z]\b)*)\b/g;
+    let m;
+    while ((m = re.exec(String(text || ''))) !== null) {
+        (m[1].match(/[A-Z]/g) || []).forEach(l => { if (!letters.includes(l)) letters.push(l); });
+    }
+    return letters;
+}
+
+// Tutti gli indirizzi da provare per un allegato
+function attachmentUrls(subject, letter) {
+    const urls = [];
+    ATTACHMENT_SOURCES.forEach(src => ATTACHMENT_EXTENSIONS.forEach(ext => {
+        urls.push(`${src}/${slugify(subject)}/${letter}.${ext}`);
+    }));
+    return urls;
+}
+
+function renderQuestionAttachments(q) {
+    const box = document.getElementById('question-attachments');
+    box.innerHTML = '';
+    const english = isEnglishQuestion(q);
+    const label = english ? 'ATTACHMENT' : 'ALLEGATO';
+    getAttachmentLetters(q.question).forEach(letter => {
+        const urls = attachmentUrls(q.subject, letter);
+        const fig = document.createElement('figure');
+        fig.className = 'attachment';
+        const cap = document.createElement('figcaption');
+        cap.textContent = `${label} ${letter}`;
+        const img = document.createElement('img');
+        img.alt = `${label} ${letter}`;
+        let attempt = 0;
+        img.onerror = () => {
+            attempt++;
+            if (attempt < urls.length) {
+                img.src = urls[attempt];
+                return;
+            }
+            img.remove();
+            fig.classList.add('missing');
+            cap.textContent = `${label} ${letter} - ${english ? 'image not available yet' : 'immagine non ancora disponibile'}`;
+            if (ATTACHMENT_DEBUG) {
+                const detail = document.createElement('div');
+                detail.className = 'attachment-detail';
+                const sw = (navigator.serviceWorker && navigator.serviceWorker.controller) ? 'service worker ATTIVO' : 'nessun service worker';
+                const base = `materia: "${q.subject}" | cercato: ${urls[0]} | pagina: ${location.origin}${location.pathname} | ${sw}`;
+                detail.textContent = base;
+                fig.appendChild(detail);
+                fetch(urls[0], { cache: 'no-store' })
+                    .then(r => { detail.textContent = `${base} | risposta: HTTP ${r.status}`; })
+                    .catch(err => { detail.textContent = `${base} | richiesta bloccata: ${err.message}`; });
+            }
+        };
+        img.onclick = () => openLightbox(img.src, `${label} ${letter}`);
+        fig.appendChild(cap);
+        fig.appendChild(img);
+        box.appendChild(fig);
+        img.src = urls[0];
+    });
+}
+
+// Immagini degli allegati nell'elenco degli errori (pagina risultati)
+function attachmentFallback(img) {
+    const urls = attachmentUrls(img.dataset.subject, img.dataset.letter);
+    const n = (parseInt(img.dataset.try, 10) || 0) + 1;
+    if (n < urls.length) {
+        img.dataset.try = n;
+        img.src = urls[n];
+    } else {
+        img.remove();
+    }
+}
+
+function errorAttachmentsHtml(q) {
+    const label = isEnglishQuestion({ questionNumber: q.questionNumber }) ? 'ATTACHMENT' : 'ALLEGATO';
+    return getAttachmentLetters(q.questionText).map(letter => {
+        const url = attachmentUrls(q.subject, letter)[0];
+        return `<img class="err-attachment" alt="${label} ${letter}" data-subject="${escHtml(q.subject)}" data-letter="${letter}" data-try="0" src="${url}" onerror="attachmentFallback(this)" onclick="openLightbox(this.src, '${label} ${letter}')">`;
+    }).join('');
+}
+
+function openLightbox(src, caption) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-cap').textContent = caption || '';
+    document.getElementById('lightbox').style.display = 'flex';
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+}
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') closeLightbox();
+});
+
+// ---------- Modalità RANDOM 120 ----------
+const RANDOM_QUESTION_COUNT = 120;
+const RANDOM_TIME_LIMIT_SEC = 120 * 60; // 120 minuti
+let randomDb = 'both';   // 'it' | 'en' | 'both'
+let timerInterval = null;
+let timerDeadline = 0;
+let timeUp = false;
+
+// Il database inglese ha i numeri domanda con la E davanti (es. E0001)
+function isEnglishQuestion(q) {
+    return /^E/i.test(String(q.questionNumber).trim());
+}
+
+// Domande valide del database scelto (tutte le materie)
+function getRandomPool(db) {
+    const validSubjects = new Set(Array.from(subjectSelect.options).map(o => o.value).filter(Boolean));
+    return quizData.filter(q =>
+        validSubjects.has(q.subject) &&
+        q.question &&
+        q.options.length >= 2 &&
+        (db === 'both' || (db === 'en') === isEnglishQuestion(q))
+    );
+}
+
+function refreshRandomDbLabels() {
+    const t = T();
+    [['dbItBtn', 'it', 'dbIt'], ['dbEnBtn', 'en', 'dbEn'], ['dbBothBtn', 'both', 'dbBoth']].forEach(([id, db, key]) => {
+        const n = getRandomPool(db).length;
+        const btn = document.getElementById(id);
+        btn.textContent = `${t[key]} (${n})`;
+        btn.disabled = n === 0;
+    });
+    document.getElementById('dbBackBtn').textContent = t.prev;
+}
+
+function chooseRandomDatabase() {
+    document.getElementById('mode-selection-container').style.display = 'none';
+    document.getElementById('random-db-container').style.display = 'flex';
+    refreshRandomDbLabels();
+}
+
+function backToModes() {
+    document.getElementById('random-db-container').style.display = 'none';
+    document.getElementById('mode-selection-container').style.display = 'flex';
+}
+
+function startRandomQuiz(db) {
+    const pool = getRandomPool(db);
+    if (pool.length === 0) {
+        alert(T().noQuestions);
+        return;
+    }
+    randomDb = db;
+    currentQuizSubject = 'RANDOM 120';
+    startQuiz('random', shuffleArray([...pool]).slice(0, RANDOM_QUESTION_COUNT));
+}
+
+function formatClock(sec) {
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function stopTimer() {
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+    document.getElementById('timer-box').style.display = 'none';
+}
+
+function startTimer() {
+    stopTimer();
+    timeUp = false;
+    timerDeadline = Date.now() + RANDOM_TIME_LIMIT_SEC * 1000;
+    const box = document.getElementById('timer-box');
+    const value = document.getElementById('timer-value');
+    box.style.display = 'flex';
+
+    const tick = () => {
+        const remaining = Math.max(0, Math.round((timerDeadline - Date.now()) / 1000));
+        value.textContent = formatClock(remaining);
+        box.classList.toggle('timer-low', remaining <= 600); // ultimi 10 minuti
+        if (remaining <= 0) {
+            timeUp = true;
+            finishQuiz(); // tempo scaduto: chiude il quiz in automatico
+        }
+    };
+    tick();
+    if (!timeUp) timerInterval = setInterval(tick, 1000);
+}
+
 // Funzione per mescolare un array (algoritmo Fisher-Yates)
 function shuffleArray(array) {
     for (let i = array.length - 1; i > 0; i--) {
@@ -835,7 +1235,7 @@ function loadCSVData() {
                 correct: row[5],
                 questionNumber: row[6],
                 subject: row[7], // Aggiungi la materia
-                updateDate: row[8] //colonna I: data di aggiornamento della domanda
+                updateDate: row[8] // colonna I: data di aggiornamento della domanda
             }));
 
             // Conta le domande per materia e aggiorna il menu
@@ -892,16 +1292,21 @@ function handleSubjectSelection() {
 subjectSelect.addEventListener('change', handleSubjectSelection);
 
 // Funzione per avviare il quiz in base alla modalità selezionata
-function startQuiz(mode) {
+function startQuiz(mode, customPool) {
     quizMode = mode; // Imposta la modalità del quiz
+    stopTimer();
+    timeUp = false;
 
     document.getElementById('mode-selection-container').style.display = 'none'; // Nascondi selezione modalità
+    document.getElementById('random-db-container').style.display = 'none';
     document.getElementById('quiz').style.display = 'block'; // Mostra il quiz
 
     // Prepara il pool di domande per la materia selezionata
-    let questionsPool = quizData.filter(question => question.subject === currentQuizSubject);
+    let questionsPool = customPool || quizData.filter(question => question.subject === currentQuizSubject);
 
-    if (quizMode === 'exam') {
+    if (quizMode === 'random') {
+        filteredData = questionsPool; // già mescolate e limitate a 120
+    } else if (quizMode === 'exam') {
         // Only shuffle for exam mode
         questionsPool = shuffleArray(questionsPool);
         const requiredCount = (typeof EXAM_QUESTION_COUNTS !== 'undefined') ? EXAM_QUESTION_COUNTS[currentQuizSubject] : null;
@@ -941,6 +1346,8 @@ function startQuiz(mode) {
     updateProgress();
     updateFlaggedCount();
 
+    if (quizMode === 'random') startTimer(); // 120 minuti a disposizione
+
     showQuestion(); // Mostra la prima domanda
 }
 
@@ -951,6 +1358,7 @@ function showQuestion() {
     questionElement.innerHTML = currentQuestion.question +
         `<span class="flag-icon" onclick="toggleFlag(event)">🚩</span>`;
     questionNumberElement.innerHTML = `Domanda ${currentQuestion.questionNumber} • <span class="updated-date">Aggiornata il ${currentQuestion.updateDate || 'N/D'}</span>`;
+    renderQuestionAttachments(currentQuestion); // allegati automatici (ALLEGATO X / ATTACHMENT X)
     optionsElement.innerHTML = '';
     const letters = ['A', 'B', 'C', 'D'];
 
@@ -1213,6 +1621,7 @@ function prevQuestion() {
 }
 
 function finishQuiz() {
+    stopTimer();
     const endTime = Date.now();
     const totalTimeSeconds = Math.round((endTime - startTime) / 1000);
     const minutes = Math.floor(totalTimeSeconds / 60);
@@ -1220,7 +1629,7 @@ function finishQuiz() {
     const totalTimeFormatted = `${minutes} minuti e ${seconds} secondi`;
 
     // *** NUOVA LOGICA: Ricalcola i risultati COMPLETI alla fine solo in modalità esame ***
-    if (quizMode === 'exam') {
+    if (quizMode === 'exam' || quizMode === 'random') {
         correctAnswers = 0;
         wrongAnswers = 0;
         subjectResults = {};
@@ -1260,9 +1669,8 @@ function finishQuiz() {
     const displayTotal = filteredData.length;
     const percentage = displayTotal > 0 ? Math.round((correctAnswers / displayTotal) * 100) : 0;
 
-    // Nascondi il quiz e la sezione download, mostra i risultati
+    // Nascondi il quiz, mostra i risultati
     document.getElementById('quiz').style.display = 'none';
-    document.querySelector('.download-section').style.display = 'none';
     document.getElementById('result').style.display = 'block';
 
     lastResult = {
@@ -1270,12 +1678,15 @@ function finishQuiz() {
         wrong: wrongAnswers,
         total: displayTotal,
         percentage: percentage,
-        seconds: totalTimeSeconds,
+        seconds: quizMode === 'random' ? Math.min(totalTimeSeconds, RANDOM_TIME_LIMIT_SEC) : totalTimeSeconds,
         subject: currentQuizSubject,
         mode: quizMode,
-        errors: incorrectQuestionDetails.slice().sort((x, y) => x.questionNumber - y.questionNumber)
+        db: randomDb,
+        timeUp: timeUp,
+        errors: incorrectQuestionDetails.slice().sort((x, y) => String(x.questionNumber).localeCompare(String(y.questionNumber), undefined, { numeric: true }))
     };
     renderResult();
+    saveResultToFirebase(lastResult);
 
     // Infine, resetta il selettore della materia per un nuovo quiz
     subjectSelect.value = "";
@@ -1293,11 +1704,11 @@ function resetQuiz() {
     document.getElementById('quiz').style.display = 'none';
     document.getElementById('result').style.display = 'none';
 
-    // Mostra di nuovo la sezione degli allegati
-    document.querySelector('.download-section').style.display = 'block';
-
     // Nascondi la selezione modalità
     document.getElementById('mode-selection-container').style.display = 'none';
+    document.getElementById('random-db-container').style.display = 'none';
+    stopTimer();
+    timeUp = false;
 
     // Rimuove temporaneamente l'evento 'change' per evitare il riavvio automatico
     subjectSelect.removeEventListener('change', handleSubjectSelection);
@@ -1339,6 +1750,290 @@ function resetQuiz() {
     updateFlaggedCount(); // Aggiorna il contatore delle domande flaggate
     updateNavigator(); // Aggiorna il navigatore per mostrare lo stato iniziale
 }
+// ---------- Salvataggio e progressi su Firebase ----------
+let saveState = '';        // '' | 'saving' | 'ok' | 'fail'
+let progressData = null;   // risultati letti da Firestore
+
+function updateSaveStatus() {
+    const el = document.getElementById('save-status');
+    if (!el) return;
+    const t = T();
+    el.textContent = saveState === 'saving' ? t.saveSaving : saveState === 'ok' ? t.saveOk : saveState === 'fail' ? t.saveFail : '';
+    el.className = 'save-status ' + saveState;
+}
+
+// Salva il risultato in users/{uid}/results (una voce per quiz completato)
+async function saveResultToFirebase(r) {
+    saveState = '';
+    const user = firebase.auth().currentUser;
+    if (!user || (r.correct + r.wrong) === 0) { updateSaveStatus(); return; }
+    saveState = 'saving';
+    updateSaveStatus();
+    try {
+        await firebase.firestore().collection('users').doc(user.uid).collection('results').add({
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            mode: r.mode,
+            subject: r.subject,
+            database: r.mode === 'random' ? r.db : null,
+            correct: r.correct,
+            wrong: r.wrong,
+            total: r.total,
+            percentage: r.percentage,
+            passed: r.percentage >= 80,
+            seconds: r.seconds,
+            timeUp: !!r.timeUp,
+            errors: r.errors.map(q => ({ n: String(q.questionNumber), s: q.subject }))
+        });
+        saveState = 'ok';
+    } catch (error) {
+        console.error('Errore salvataggio risultato:', error);
+        saveState = 'fail';
+    }
+    updateSaveStatus();
+}
+
+let accountState = 'loading';   // 'loading' | 'ok' | 'error'
+let accountNotice = '';
+
+// Apre la pagina account e legge i risultati dell'utente da Firestore
+async function openAccount() {
+    const user = firebase.auth().currentUser;
+    if (!user) return;
+    const overlay = document.getElementById('account-overlay');
+    overlay.style.display = 'block';
+    overlay.scrollTop = 0;
+    accountState = 'loading';
+    accountNotice = '';
+    progressData = null;
+    renderAccount();
+    try {
+        const snap = await firebase.firestore().collection('users').doc(user.uid).collection('results')
+            .orderBy('createdAt', 'desc').limit(200).get();
+        progressData = snap.docs.map(d => d.data());
+        accountState = 'ok';
+    } catch (error) {
+        console.error('Errore lettura progressi:', error);
+        progressData = null;
+        accountState = 'error';
+    }
+    renderAccount();
+}
+
+function closeAccount() {
+    document.getElementById('account-overlay').style.display = 'none';
+}
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') closeAccount();
+});
+
+async function logout() {
+    try {
+        await firebase.auth().signOut();
+    } catch (error) {
+        console.error('Errore logout:', error);
+    }
+    location.reload();
+}
+
+// Invia all'utente l'email di Firebase per cambiare la password
+async function sendPasswordChange() {
+    const t = T();
+    const user = firebase.auth().currentUser;
+    try {
+        await firebase.auth().sendPasswordResetEmail(user.email);
+        alert(t.accPasswordSent);
+    } catch (error) {
+        console.error('Errore invio email password:', error);
+        alert(t.accPasswordFail);
+    }
+}
+
+// Cancella TUTTI i risultati salvati dell'utente loggato (a blocchi da 400)
+async function resetProgress() {
+    const t = T();
+    if (!confirm(t.progResetConfirm)) return;
+    const user = firebase.auth().currentUser;
+    const btn = document.querySelector('#account-body .reset-btn');
+    if (btn) btn.disabled = true;
+    try {
+        const fs = firebase.firestore();
+        const col = fs.collection('users').doc(user.uid).collection('results');
+        while (true) {
+            const snap = await col.limit(400).get();
+            if (snap.empty) break;
+            const batch = fs.batch();
+            snap.docs.forEach(d => batch.delete(d.ref));
+            await batch.commit();
+        }
+        progressData = [];
+        accountState = 'ok';
+        accountNotice = 'reset';
+        renderAccount();
+    } catch (error) {
+        console.error('Errore cancellazione progressi:', error);
+        if (btn) btn.disabled = false;
+        alert(t.progResetFail);
+    }
+}
+
+function escHtml(str) {
+    return String(str).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+function renderAccount() {
+    const t = T();
+    const u = firebase.auth().currentUser;
+    if (!u) return;
+    const locale = currentLang === 'it' ? 'it-IT' : 'en-GB';
+    const fmtFull = str => str ? new Date(str).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' }) : '-';
+    const email = u.email || '';
+    const display = u.displayName || email.split('@')[0] || '?';
+    const meta = u.metadata || {};
+
+    document.getElementById('acc-title').textContent = t.accTitle;
+    document.getElementById('acc-close').textContent = t.accClose;
+
+    const profile = `
+        <div class="profile-card">
+            <div class="avatar">${escHtml(display.charAt(0).toUpperCase())}</div>
+            <div class="profile-main">
+                <div class="profile-name">${escHtml(display)}</div>
+                <div class="profile-email">${escHtml(email)}</div>
+            </div>
+            <div class="profile-actions">
+                <button class="acc-btn" onclick="sendPasswordChange()">${t.accPassword}</button>
+                <button class="acc-btn solid" onclick="logout()">${t.accLogout}</button>
+            </div>
+        </div>
+        <dl class="profile-data">
+            <div><dt>${t.accEmail}</dt><dd>${escHtml(email)}</dd></div>
+            <div><dt>${t.accSince}</dt><dd>${fmtFull(meta.creationTime)}</dd></div>
+            <div><dt>${t.accLastLogin}</dt><dd>${fmtFull(meta.lastSignInTime)}</dd></div>
+            <div><dt>${t.accUid}</dt><dd class="mono">${escHtml(u.uid)}</dd></div>
+        </dl>`;
+
+    const notice = accountNotice === 'reset' ? `<div class="acc-notice">${t.progResetDone}</div>` : '';
+
+    let content;
+    if (accountState === 'loading') {
+        content = `<p class="prog-note">${t.progLoading}</p>`;
+    } else if (accountState === 'error') {
+        content = `<p class="prog-note">${t.progError}</p>`;
+    } else if (!progressData || progressData.length === 0) {
+        content = `<h4 class="prog-h">${t.accStats}</h4><p class="prog-note">${t.progEmpty}</p>`;
+    } else {
+        content = buildResultsHtml(progressData, t);
+    }
+    document.getElementById('account-body').innerHTML = profile + notice + content;
+}
+
+function buildResultsHtml(rows, t) {
+    const n = rows.length;
+    const avg = Math.round(rows.reduce((a, r) => a + r.percentage, 0) / n);
+    const best = Math.max(...rows.map(r => r.percentage));
+    const passed = rows.filter(r => r.percentage >= 80).length;
+    const answered = rows.reduce((a, r) => a + r.correct + r.wrong, 0);
+    const right = rows.reduce((a, r) => a + r.correct, 0);
+    const accuracy = answered > 0 ? Math.round((right / answered) * 100) : 0;
+    const days = new Set(rows.filter(r => r.createdAt).map(r => r.createdAt.toDate().toDateString())).size;
+    const totSec = rows.reduce((a, r) => a + (r.seconds || 0), 0);
+    const totH = Math.floor(totSec / 3600);
+    const totM = Math.round((totSec % 3600) / 60);
+    const totLabel = totH > 0 ? `${totH} h ${totM} min` : `${totM} min`;
+
+    const modeName = m => (m === 'exam' ? t.examBtn : m === 'random' ? t.randomBtn : t.studyBtn).replace(/\s*\S+$/, '');
+    const fmtDate = ts => ts ? ts.toDate().toLocaleString(currentLang === 'it' ? 'it-IT' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' }) : '-';
+    const rowTitle = r => r.mode === 'random' ? 'RANDOM 120' : r.subject;
+
+    // Andamento: ultimi 30 quiz, dal più vecchio al più recente
+    const series = rows.slice(0, 30).reverse();
+    const W = 600, H = 150, pad = 28;
+    const x = i => series.length === 1 ? W / 2 : pad + i * (W - 2 * pad) / (series.length - 1);
+    const y = p => H - pad - (p / 100) * (H - 2 * pad);
+    const grid = [0, 50, 100].map(v => `<line x1="${pad}" x2="${W - pad}" y1="${y(v)}" y2="${y(v)}" stroke="#d3dae2"></line><text x="${pad - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5d6b7b">${v}</text>`).join('');
+    const line = series.map((r, i) => `${x(i)},${y(r.percentage)}`).join(' ');
+    const dots = series.map((r, i) => `<circle cx="${x(i)}" cy="${y(r.percentage)}" r="3.5" fill="${r.percentage >= 80 ? '#1f7a52' : '#b3261e'}"></circle>`).join('');
+    const trend = `<svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.progTrend}">
+        ${grid}
+        <line x1="${pad}" x2="${W - pad}" y1="${y(80)}" y2="${y(80)}" stroke="#c98600" stroke-dasharray="5 4"></line>
+        <text x="${W - pad}" y="${y(80) - 5}" text-anchor="end" font-size="11" fill="#8a5300">80%</text>
+        <polyline points="${line}" fill="none" stroke="#0f4c81" stroke-width="2"></polyline>
+        ${dots}
+    </svg>`;
+
+    // Riepilogo per materia
+    const bySubject = {};
+    rows.forEach(r => { (bySubject[rowTitle(r)] = bySubject[rowTitle(r)] || []).push(r.percentage); });
+    const subjectRows = Object.entries(bySubject)
+        .map(([k, arr]) => ({ k, n: arr.length, avg: Math.round(arr.reduce((a, b) => a + b, 0) / arr.length), best: Math.max(...arr) }))
+        .sort((a, b) => a.k.localeCompare(b.k))
+        .map(s => `<tr>
+            <td>${escHtml(s.k)}</td>
+            <td>${s.n}</td>
+            <td><span class="meter ${s.avg >= 80 ? 'pass' : ''}"><span style="width:${s.avg}%"></span></span>${s.avg}%</td>
+            <td>${s.best}%</td>
+        </tr>`).join('');
+
+    // Domande più sbagliate (dagli errori salvati in ogni quiz)
+    const missed = {};
+    rows.forEach(r => (r.errors || []).forEach(e => {
+        const k = e.s + '||' + e.n;
+        missed[k] = (missed[k] || 0) + 1;
+    }));
+    const missedRows = Object.entries(missed)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 10)
+        .map(([k, c]) => { const [subj, num] = k.split('||'); return `<tr><td>${escHtml(subj)}</td><td>${escHtml(num)}</td><td>${c}</td></tr>`; })
+        .join('');
+    const missedHtml = missedRows ? `
+        <h4 class="prog-h">${t.accMissed}</h4>
+        <div class="table-wrap"><table class="prog-table">
+            <thead><tr><th>${t.progSubject}</th><th>${t.accQuestionNo}</th><th>${t.accMissedTimes}</th></tr></thead>
+            <tbody>${missedRows}</tbody>
+        </table></div>` : '';
+
+    // Ultimi quiz
+    const recentRows = rows.slice(0, 20).map(r => `<tr>
+            <td>${fmtDate(r.createdAt)}</td>
+            <td>${escHtml(rowTitle(r))} - ${modeName(r.mode)}</td>
+            <td>${r.percentage}% <span class="badge ${r.percentage >= 80 ? 'ok' : 'ko'}">${r.percentage >= 80 ? t.progPassed : t.progFailed}</span></td>
+            <td>${Math.floor((r.seconds || 0) / 60)} min</td>
+        </tr>`).join('');
+
+    return `
+        <h4 class="prog-h">${t.accStats}</h4>
+        <div class="prog-stats">
+            <div class="stat"><span class="stat-value">${n}</span><span class="stat-label">${t.progTests}</span></div>
+            <div class="stat"><span class="stat-value">${passed}/${n}</span><span class="stat-label">${t.accPassed}</span></div>
+            <div class="stat"><span class="stat-value">${avg}%</span><span class="stat-label">${t.progAvg}</span></div>
+            <div class="stat"><span class="stat-value">${best}%</span><span class="stat-label">${t.progBest}</span></div>
+            <div class="stat"><span class="stat-value">${answered}</span><span class="stat-label">${t.accQuestions}</span></div>
+            <div class="stat"><span class="stat-value">${accuracy}%</span><span class="stat-label">${t.accAccuracy}</span></div>
+            <div class="stat"><span class="stat-value">${totLabel}</span><span class="stat-label">${t.progTotalTime}</span></div>
+            <div class="stat"><span class="stat-value">${days}</span><span class="stat-label">${t.accDays}</span></div>
+        </div>
+        ${n >= 200 ? `<p class="acc-limit">${t.accLimit}</p>` : ''}
+        <h4 class="prog-h">${t.progTrend}</h4>
+        ${trend}
+        <h4 class="prog-h">${t.progBySubject}</h4>
+        <div class="table-wrap"><table class="prog-table">
+            <thead><tr><th>${t.progSubject}</th><th>${t.progAttempts}</th><th>${t.progAvg}</th><th>${t.progBest}</th></tr></thead>
+            <tbody>${subjectRows}</tbody>
+        </table></div>
+        ${missedHtml}
+        <h4 class="prog-h">${t.progRecent}</h4>
+        <div class="table-wrap"><table class="prog-table">
+            <thead><tr><th>${t.progDate}</th><th>${t.progMode}</th><th>${t.progScore}</th><th>${t.progTime}</th></tr></thead>
+            <tbody>${recentRows}</tbody>
+        </table></div>
+        <div class="prog-reset">
+            <button class="reset-btn" onclick="resetProgress()">${t.progReset}</button>
+            <p>${t.progResetNote}</p>
+        </div>
+    `;
+}
+
 let currentLang = 'it';
 let lastResult = null;
 function T() { return dictionary[currentLang]; }
@@ -1354,13 +2049,17 @@ function renderResult() {
     const unanswered = Math.max(0, r.total - r.correct - r.wrong);
     const pass = r.percentage >= 80;
     const avg = r.total > 0 ? Math.round(r.seconds / r.total) : 0;
-    const modeLabel = r.mode === 'exam' ? t.examBtn.replace(/\s*\S+$/, '') : t.studyBtn.replace(/\s*\S+$/, '');
+    const modeBtn = r.mode === 'exam' ? t.examBtn : (r.mode === 'random' ? t.randomBtn : t.studyBtn);
+    const modeLabel = modeBtn.replace(/\s*\S+$/, '');
+    const dbKey = { it: 'dbIt', en: 'dbEn', both: 'dbBoth' }[r.db];
+    const subLine = r.mode === 'random' ? `${modeLabel} - ${t[dbKey]}` : `${r.subject} - ${modeLabel}`;
 
     document.getElementById('result-message').innerHTML = `
         <div class="result-banner ${pass ? 'passed' : 'not-passed'}">
             <div class="result-outcome">${pass ? t.resPassed : t.resFailed}</div>
-            <div class="result-sub">${r.subject} - ${modeLabel}</div>
+            <div class="result-sub">${subLine}</div>
             <div class="result-sub">${t.resPassMark}</div>
+            ${r.timeUp ? `<div class="result-sub">${t.resTimeUp}</div>` : ''}
         </div>
         <div class="result-stats">
             <div class="stat"><span class="stat-value">${r.percentage}%</span><span class="stat-label">${t.resScore}</span></div>
@@ -1393,12 +2092,14 @@ function renderResult() {
             <div class="err-item">
                 <div class="err-head">${t.resQuestion} ${q.questionNumber} - ${q.subject}</div>
                 <div class="err-text">${q.questionText}</div>
+                ${errorAttachmentsHtml(q)}
                 <div class="err-row err-wrong"><span class="err-tag">${t.resYour}</span>${q.options[q.userAnswerIndex]}</div>
                 <div class="err-row err-right"><span class="err-tag">${t.resRight}</span>${q.options[q.correctAnswerIndex]}</div>
             </div>`).join('');
     } else {
         list.innerHTML = `<h4>${t.resNoErrors}</h4>`;
     }
+    updateSaveStatus();
 }
 
 const dictionary = {
@@ -1422,6 +2123,63 @@ const dictionary = {
         correct: "Corrette:",
         wrong: "Errate:",
         flagged: "Evidenziate:",
+        randomBtn: "Random 120 ⏱️",
+        randomTitle: "Da quale database vuoi pescare le domande?",
+        randomInfo: "120 domande in 120 minuti, correzione solo alla fine",
+        dbIt: "Italiano",
+        dbEn: "Inglese",
+        dbBoth: "Entrambi",
+        timerLabel: "Tempo rimasto",
+        noQuestions: "Nessuna domanda disponibile in questo database.",
+        resTimeUp: "Tempo scaduto: quiz terminato automaticamente.",
+        saveSaving: "Salvataggio del risultato...",
+        saveOk: "Risultato salvato nei tuoi progressi.",
+        saveFail: "Risultato non salvato: controlla la connessione.",
+        progBtn: "I miei progressi 📊",
+        progTitle: "I miei progressi",
+        progLoading: "Caricamento dei tuoi risultati...",
+        progEmpty: "Non hai ancora risultati salvati. Completa un quiz e comparirà qui.",
+        progError: "Impossibile caricare i risultati. Riprova più tardi.",
+        progTests: "Quiz completati",
+        progAvg: "Media",
+        progBest: "Migliore",
+        progTotalTime: "Tempo totale",
+        progTrend: "Andamento degli ultimi quiz",
+        progBySubject: "Per materia",
+        progRecent: "Ultimi quiz",
+        progSubject: "Materia",
+        progAttempts: "Quiz",
+        progDate: "Data",
+        progMode: "Modalità",
+        progScore: "Esito",
+        progTime: "Tempo",
+        progPassed: "Superato",
+        progFailed: "Non superato",
+        progReset: "Cancella tutti i miei progressi",
+        progResetNote: "Elimina in modo definitivo tutti i risultati salvati. L'operazione non si può annullare.",
+        progResetConfirm: "Vuoi davvero cancellare tutti i tuoi progressi? L'operazione non si può annullare.",
+        progResetDone: "Progressi cancellati.",
+        progResetFail: "Impossibile cancellare i progressi. Riprova più tardi.",
+        accBtn: "Account",
+        accTitle: "Il mio account",
+        accClose: "Chiudi",
+        accEmail: "Email",
+        accSince: "Registrato dal",
+        accLastLogin: "Ultimo accesso",
+        accUid: "ID utente",
+        accPassword: "Cambia password",
+        accPasswordSent: "Ti abbiamo inviato un'email per cambiare la password.",
+        accPasswordFail: "Impossibile inviare l'email. Riprova più tardi.",
+        accLogout: "Esci",
+        accStats: "I tuoi risultati",
+        accPassed: "Quiz superati",
+        accQuestions: "Domande risposte",
+        accAccuracy: "Precisione",
+        accDays: "Giorni di attività",
+        accMissed: "Domande più sbagliate",
+        accMissedTimes: "Volte",
+        accQuestionNo: "N. domanda",
+        accLimit: "Calcolato sugli ultimi 200 quiz.",
         resPassed: "Quiz superato",
         resFailed: "Quiz non superato",
         resPassMark: "Soglia di superamento: 80%",
@@ -1458,6 +2216,63 @@ const dictionary = {
         correct: "Correct:",
         wrong: "Wrong:",
         flagged: "Flagged:",
+        randomBtn: "Random 120 ⏱️",
+        randomTitle: "Which database do you want to draw the questions from?",
+        randomInfo: "120 questions in 120 minutes, answers revealed at the end",
+        dbIt: "Italian",
+        dbEn: "English",
+        dbBoth: "Both",
+        timerLabel: "Time left",
+        noQuestions: "No questions available in this database.",
+        resTimeUp: "Time's up: the quiz was finished automatically.",
+        saveSaving: "Saving your result...",
+        saveOk: "Result saved to your progress.",
+        saveFail: "Result not saved: check your connection.",
+        progBtn: "My progress 📊",
+        progTitle: "My progress",
+        progLoading: "Loading your results...",
+        progEmpty: "No saved results yet. Complete a quiz and it will show up here.",
+        progError: "Could not load your results. Please try again later.",
+        progTests: "Quizzes completed",
+        progAvg: "Average",
+        progBest: "Best",
+        progTotalTime: "Total time",
+        progTrend: "Trend of your latest quizzes",
+        progBySubject: "By subject",
+        progRecent: "Latest quizzes",
+        progSubject: "Subject",
+        progAttempts: "Quizzes",
+        progDate: "Date",
+        progMode: "Mode",
+        progScore: "Result",
+        progTime: "Time",
+        progPassed: "Passed",
+        progFailed: "Not passed",
+        progReset: "Delete all my progress",
+        progResetNote: "Permanently deletes all your saved results. This cannot be undone.",
+        progResetConfirm: "Do you really want to delete all your progress? This cannot be undone.",
+        progResetDone: "Progress deleted.",
+        progResetFail: "Could not delete your progress. Please try again later.",
+        accBtn: "Account",
+        accTitle: "My account",
+        accClose: "Close",
+        accEmail: "Email",
+        accSince: "Member since",
+        accLastLogin: "Last sign-in",
+        accUid: "User ID",
+        accPassword: "Change password",
+        accPasswordSent: "We sent you an email to change your password.",
+        accPasswordFail: "Could not send the email. Please try again later.",
+        accLogout: "Log out",
+        accStats: "Your results",
+        accPassed: "Quizzes passed",
+        accQuestions: "Questions answered",
+        accAccuracy: "Accuracy",
+        accDays: "Active days",
+        accMissed: "Most missed questions",
+        accMissedTimes: "Times",
+        accQuestionNo: "Question no.",
+        accLimit: "Based on your latest 200 quizzes.",
         resPassed: "Quiz passed",
         resFailed: "Quiz not passed",
         resPassMark: "Pass mark: 80%",
@@ -1509,6 +2324,18 @@ function translateUI(lang) {
     document.getElementById("lbl-wrong").textContent = t.wrong;
     updateFlaggedCount();
 
+    // Traduzione modalità Random 120
+    document.getElementById("randomModeButton").textContent = t.randomBtn;
+    document.getElementById("random-db-title").textContent = t.randomTitle;
+    document.getElementById("random-db-info").textContent = t.randomInfo;
+    document.getElementById("timer-label").textContent = t.timerLabel;
+    refreshRandomDbLabels();
+
+    // Traduzione progressi utente
+    document.getElementById("account-chip-label").textContent = t.accBtn;
+    if (document.getElementById("account-overlay").style.display === "block") renderAccount();
+    updateSaveStatus();
+
     // Traduzione schermata risultati (se visibile)
     if (document.getElementById("result").style.display === "block") renderResult();
 }
@@ -1525,103 +2352,5 @@ function translateUI(lang) {
     ">
         © 2025 by A.D per Aeroclub di Varese. Tutti i diritti riservati. Le informazioni e i contenuti di questo quiz sono protetti da copyright. - IP monitorati per scopi di sicurezza - .
     </footer>
-    <script>
-    // 1. CONFIGURAZIONE FIREBASE (Usa le tue credenziali)
-    const firebaseConfig = {
-        apiKey: "AIzaSyDqy6CFoufHVlqT94GdurCMzcmPFv-VprM",
-        authDomain: "quiz-ppl-varese.firebaseapp.com",
-        projectId: "quiz-ppl-varese",
-        storageBucket: "quiz-ppl-varese.firebasestorage.app",
-        messagingSenderId: "784406293571",
-        appId: "1:784406293571:web:dd28c5574910502891b8f6"
-    };
-    
-    // Inizializza Firebase
-    if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-    }
-    const auth = firebase.auth();
-
-    // 2. LOGICA DI LOGIN
-    async function login() {
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('password').value;
-        const errorDiv = document.getElementById('error-message');
-
-        if (!email || !password) {
-            errorDiv.innerText = "Inserisci email e password.";
-            errorDiv.style.display = 'block';
-            return;
-        }
-
-        try {
-            await auth.signInWithEmailAndPassword(email, password);
-            // Reindirizza alla dashboard o ai quiz dopo il login
-            window.location.href = "dashboard.html"; 
-        } catch (error) {
-            console.error("Errore login:", error);
-            errorDiv.style.display = 'block';
-            errorDiv.innerText = "Email o password errati.";
-        }
-    }
-
-    // 3. RECUPERO PASSWORD
-    async function forgotPassword() {
-        const email = document.getElementById('email').value.trim();
-
-        if (!email || !email.includes("@")) {
-            alert("Inserisci un'email valida nel campo sopra per resettare la password.");
-            return;
-        }
-
-        try {
-            await auth.sendPasswordResetEmail(email);
-            alert("Email di reset inviata! Controlla la tua posta.");
-        } catch (error) {
-            alert("Errore: " + error.message);
-        }
-    }
-
-    // 4. SISTEMA DI TRADUZIONE
-    const translations = {
-        it: {
-            login_title: "Login",
-            btn_login: "Accedi",
-            forgot_password: "Password dimenticata? / Forgot password?",
-            placeholder_email: "Email",
-            placeholder_pass: "Password"
-        },
-        en: {
-            login_title: "Sign In",
-            btn_login: "Login",
-            forgot_password: "Forgot password?",
-            placeholder_email: "Your Email",
-            placeholder_pass: "Your Password"
-        }
-    };
-
-    function translateUI(lang) {
-        // Traduzione testi
-        document.querySelector('h2').innerText = translations[lang].login_title;
-        document.querySelector('button').innerText = translations[lang].btn_login;
-        
-        // Traduzione link password dimenticata
-        const forgotLink = document.querySelector('a[onclick="forgotPassword()"]');
-        if(forgotLink) forgotLink.innerText = translations[lang].forgot_password;
-
-        // Traduzione Placeholders
-        document.getElementById('email').placeholder = translations[lang].placeholder_email;
-        document.getElementById('password').placeholder = translations[lang].placeholder_pass;
-        
-        // Salva lingua
-        localStorage.setItem('prefLang', lang);
-    }
-
-    // Carica lingua salvata all'avvio
-    window.onload = () => {
-        const savedLang = localStorage.getItem('prefLang') || 'it';
-        translateUI(savedLang);
-    };
-</script>
 </body>
 </html>
