@@ -1,0 +1,52 @@
+ALLEGATI DEL QUIZ PPL - COME FUNZIONA
+=====================================
+
+Questa cartella ("allegati") va caricata accanto a index.html.
+
+Il sito collega da solo le immagini alle domande:
+  - se il testo della domanda contiene "ALLEGATO A" (o "ATTACHMENT A" per l'inglese),
+    il sito cerca il file   allegati/<materia>/A.png
+  - la materia è quella della domanda (colonna "materia" del foglio CSV).
+  - se nella domanda ci sono più allegati ("ALLEGATI A e B") vengono mostrati tutti.
+  - se il file non esiste, la domanda mostra "immagine non ancora disponibile"
+    (così capisci subito cosa manca).
+
+COME AGGIUNGERE UN NUOVO ALLEGATO
+---------------------------------
+1. Salva l'immagine con il nome della LETTERA IN MAIUSCOLO: A.png, B.png, C.jpg ...
+   Formati accettati: .png  .jpg  .jpeg  .webp
+2. Mettila nella cartella della materia (vedi tabella).
+3. Carica il file sul sito. Nel foglio CSV non devi cambiare nulla,
+   basta che la domanda contenga "ALLEGATO X" / "ATTACHMENT X".
+
+Attenzione: i nomi sono sensibili alle maiuscole (A.png, non a.png).
+
+NOMI DELLE CARTELLE (uguali al nome della materia, minuscolo, senza accenti, spazi = trattino)
+----------------------------------------------------------------------------------------------
+Regolamentazione ............... regolamentazione
+Principi del Volo .............. principi-del-volo
+Nozioni generali ............... nozioni-generali
+Comunicazioni ita .............. comunicazioni-ita
+Comunicazioni ing .............. comunicazioni-ing
+Navigazione .................... navigazione
+Meteorologia ................... meteorologia
+Procedure operative ............ procedure-operative
+Prestazioni e Pianificazione ... prestazioni-e-pianificazione
+Fattore umano .................. fattore-umano
+Air Law ........................ air-law
+Principle of Flight ............ principle-of-flight
+Aircraft General Knowledge ..... aircraft-general-knowledge
+Communication ................. communication
+Navigation ..................... navigation
+Meteorology .................... meteorology
+Operational procedures ......... operational-procedures
+Flight Performance and Planning  flight-performance-and-planning
+Human Performance ............. human-performance
+
+NUOVA VERSIONE DEL PDF "ALLEGATI QUIZ"
+---------------------------------------
+Lo script estrai_allegati.py ritaglia da solo tutti gli allegati dal PDF:
+
+    python3 estrai_allegati.py Allegati_quiz_ppl.pdf allegati
+
+(servono Python, pdfplumber, Pillow e poppler). Rigenera l'intera cartella.
