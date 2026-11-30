@@ -184,7 +184,6 @@ footer {
 
 .error-message { color: var(--danger); font-size: 0.9rem; display: none; margin-top: 8px; text-align: center; }
 
-/* blocco "Registrati" sotto la login, scritto con colori inline pensati per sfondo scuro */
 #login > div:last-child { border-top-color: rgba(255, 255, 255, 0.15) !important; }
 #login > div:last-child p { text-shadow: none !important; }
 #login > div:last-child a { color: #a9cdf2 !important; border-color: #a9cdf2 !important; }
@@ -327,7 +326,6 @@ select, #subject-select {
     transition: opacity 0.2s;
 }
 .flag-icon:hover { opacity: 1; }
-
 
 /* ---------- Allegati automatici ---------- */
 .attachments { display: flex; flex-direction: column; gap: 12px; margin: 0 0 14px; }
@@ -897,8 +895,8 @@ select, #subject-select {
             "Procedure operative": 8,
             "Comunicazioni ita": 8, // Comunicazioni in Italiano
             "Comunicazioni ing": 8,  // Comunicazioni in Inglese
-            "Air Law": 20, //
-            "Principle of Flight": 12, //
+            "Air Law": 20,
+            "Principle of Flight": 12,
             "Aircraft General Knowledge": 20,
             "Communication": 8,
             "Navigation": 20,
@@ -908,42 +906,66 @@ select, #subject-select {
             "Operational procedures": 8
         };
 
+        // Sincronizza profilo, accessi e email su Firestore per la console Admin
+        async function syncUserProfile(user, type) {
+            if (!user) return;
+            const email = user.email || '';
+            const displayName = user.displayName || (email ? email.split('@')[0] : '');
+            try {
+                await firebase.firestore().collection('users').doc(user.uid).set({
+                    email: email,
+                    displayName: displayName,
+                    name: displayName,
+                    lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
+                    loginsCount: firebase.firestore.FieldValue.increment(type === 'login' ? 1 : 0),
+                    visitsCount: firebase.firestore.FieldValue.increment(type === 'visit' ? 1 : 0)
+                }, { merge: true });
+
+                if (type) {
+                    await firebase.firestore().collection('activity_logs').add({
+                        type: type,
+                        uid: user.uid,
+                        email: email,
+                        displayName: displayName,
+                        page: location.pathname || 'index.html',
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                }
+            } catch (e) {
+                console.warn('Errore sincronizzazione profilo utente:', e);
+            }
+        }
+
         // Login functionality
         async function login() {
-    const userField = document.getElementById('username').value;
+    const userField = document.getElementById('username').value.trim();
     const passField = document.getElementById('password').value;
     const errorMsg = document.getElementById('error-message');
 
-    // Mostra un feedback visivo opzionale
     errorMsg.style.display = 'none';
 
     try {
-        // Firebase richiede un formato email. 
-        // Se l'allievo scrive "mario", noi lo trasformiamo in "mario@varese.it" automaticamente.
         const email = userField.includes("@") ? userField : userField + "@varese.it";
+        const cred = await firebase.auth().signInWithEmailAndPassword(email, passField);
+
+        // Registra email, nome e accesso su Firestore per la dashboard Admin
+        syncUserProfile(cred.user, 'login');
         
-        // Chiamata a Firebase
-        await firebase.auth().signInWithEmailAndPassword(email, passField);
-        
-        // Se il login ha successo, eseguiamo le tue funzioni originali per mostrare il quiz
         document.getElementById('login').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
         document.getElementById('account-chip').style.display = 'flex';
         
-        // Carica i dati e mostra la notifica (le tue funzioni originali)
         loadCSVData();
         if (typeof showUpdateNotification === "function") {
             showUpdateNotification();
         }
         
     } catch (error) {
-        // Se le credenziali non esistono su Firebase Console
         errorMsg.style.display = 'block';
         errorMsg.textContent = "Credenziali errate o utente non autorizzato.";
         console.error("Errore Firebase:", error.code);
     }
 }
-        // Aggiungi l'evento "Enter" sui campi di input
         document.getElementById('username').addEventListener('keydown', function(event) {
             if (event.key === 'Enter') {
                 login();
@@ -956,33 +978,31 @@ select, #subject-select {
             }
         });
 
-        // Funzioni per la notifica di aggiornamento
         function showUpdateNotification() {
             const lastSeenUpdate = localStorage.getItem('lastSeenUpdateDate');
 
-            // Se l'utente non ha mai visto la notifica o l'app è stata aggiornata dopo l'ultima visualizzazione
             if (!lastSeenUpdate || new Date(lastSeenUpdate) < new Date(LAST_APP_UPDATE_DATE)) {
-                document.getElementById('update-notification-modal').style.display = 'flex'; // Mostra il modal
+                document.getElementById('update-notification-modal').style.display = 'flex';
             }
         }
 
         function closeUpdateNotification() {
-            document.getElementById('update-notification-modal').style.display = 'none'; // Nasconde il modal
-            localStorage.setItem('lastSeenUpdateDate', LAST_APP_UPDATE_DATE); // Salva la data dell'ultimo aggiornamento visto
+            document.getElementById('update-notification-modal').style.display = 'none';
+            localStorage.setItem('lastSeenUpdateDate', LAST_APP_UPDATE_DATE);
         }
 
 
 // Quiz functionality
 let quizData = [];
-let filteredData = []; // Le domande effettivamente usate nel quiz corrente
+let filteredData = [];
 let currentQuestionIndex = 0;
 let correctAnswers = 0;
 let wrongAnswers = 0;
 let startTime = Date.now();
-let subjectResults = {}; // Oggetto per tenere traccia dei risultati per materia
-let currentQuizSubject = ''; // Per memorizzare la materia selezionata per il quiz corrente
-let incorrectQuestionDetails = []; // Per memorizzare i dettagli delle domande errate
-let quizMode = 'study'; // Nuova variabile per la modalità del quiz ('study' o 'exam')
+let subjectResults = {};
+let currentQuizSubject = '';
+let incorrectQuestionDetails = [];
+let quizMode = 'study';
 
 const questionElement = document.getElementById('question');
 const optionsElement = document.getElementById('options');
@@ -994,36 +1014,27 @@ const totalQuestions = document.getElementById('total-questions');
 const correctAnswersElement = document.getElementById('correct-answers');
 const wrongAnswersElement = document.getElementById('wrong-answers');
 const navigatorElement = document.getElementById('navigator');
-const questionNumberElement = document.getElementById('question-number'); // Casella n domanda
+const questionNumberElement = document.getElementById('question-number');
 const subjectSelect = document.getElementById('subject-select');
-const examModeButton = document.getElementById('examModeButton'); // Ottieni il riferimento al pulsante
-let answeredQuestionsStatus = []; // Array per tracciare lo stato delle domande risposte
-let userAnswers = []; // Array per tracciare le risposte dell'utente
-let flaggedQuestions = []; // Array per tracciare le domande contrassegnate con flag
+const examModeButton = document.getElementById('examModeButton');
+let answeredQuestionsStatus = [];
+let userAnswers = [];
+let flaggedQuestions = [];
 
 // ---------- Allegati automatici ----------
-// Le immagini stanno in  allegati/<materia>/<LETTERA>.png  (anche .jpg, .jpeg, .webp).
-// Se il testo della domanda contiene "ALLEGATO A" / "ATTACHMENT A", l'immagine compare da sola.
-// Dove cercare le immagini (si prova in ordine, vince la prima che risponde):
-//  1) la cartella "allegati" accanto a index.html
-//  2) la stessa cartella su GitHub Pages
-//  3) copia di sicurezza direttamente dal repository GitHub
 const ATTACHMENT_SOURCES = [
     'allegati',
     'https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/allegati',
     'https://raw.githubusercontent.com/AviationAccount/Quiz-PPL-Aeroclub-Varese/main/allegati'
 ];
 const ATTACHMENT_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp'];
-// Aggiungendo ?debug all'indirizzo della pagina, un allegato mancante mostra il motivo tecnico
 const ATTACHMENT_DEBUG = /[?&]debug\b/.test(location.search);
 
-// "Prestazioni e Pianificazione" -> "prestazioni-e-pianificazione"
 function slugify(str) {
     return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
         .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
-// Lettere citate nel testo: "ALLEGATO A", "ALLEGATI A e B", "ATTACHMENT C" ...
 function getAttachmentLetters(text) {
     const letters = [];
     const re = /\b(?:[Aa][Ll][Ll][Ee][Gg][Aa][Tt][OoIi]|[Aa][Tt][Tt][Aa][Cc][Hh][Mm][Ee][Nn][Tt][Ss]?)\s+([A-Z](?:\s*(?:,|e|and|&)\s*[A-Z]\b)*)\b/g;
@@ -1034,7 +1045,6 @@ function getAttachmentLetters(text) {
     return letters;
 }
 
-// Tutti gli indirizzi da provare per un allegato
 function attachmentUrls(subject, letter) {
     const urls = [];
     ATTACHMENT_SOURCES.forEach(src => ATTACHMENT_EXTENSIONS.forEach(ext => {
@@ -1086,7 +1096,6 @@ function renderQuestionAttachments(q) {
     });
 }
 
-// Immagini degli allegati nell'elenco degli errori (pagina risultati)
 function attachmentFallback(img) {
     const urls = attachmentUrls(img.dataset.subject, img.dataset.letter);
     const n = (parseInt(img.dataset.try, 10) || 0) + 1;
@@ -1122,18 +1131,16 @@ document.addEventListener('keydown', function(event) {
 
 // ---------- Modalità RANDOM 120 ----------
 const RANDOM_QUESTION_COUNT = 120;
-const RANDOM_TIME_LIMIT_SEC = 120 * 60; // 120 minuti
-let randomDb = 'both';   // 'it' | 'en' | 'both'
+const RANDOM_TIME_LIMIT_SEC = 120 * 60;
+let randomDb = 'both';
 let timerInterval = null;
 let timerDeadline = 0;
 let timeUp = false;
 
-// Il database inglese ha i numeri domanda con la E davanti (es. E0001)
 function isEnglishQuestion(q) {
     return /^E/i.test(String(q.questionNumber).trim());
 }
 
-// Domande valide del database scelto (tutte le materie)
 function getRandomPool(db) {
     const validSubjects = new Set(Array.from(subjectSelect.options).map(o => o.value).filter(Boolean));
     return quizData.filter(q =>
@@ -1203,17 +1210,16 @@ function startTimer() {
     const tick = () => {
         const remaining = Math.max(0, Math.round((timerDeadline - Date.now()) / 1000));
         value.textContent = formatClock(remaining);
-        box.classList.toggle('timer-low', remaining <= 600); // ultimi 10 minuti
+        box.classList.toggle('timer-low', remaining <= 600);
         if (remaining <= 0) {
             timeUp = true;
-            finishQuiz(); // tempo scaduto: chiude il quiz in automatico
+            finishQuiz();
         }
     };
     tick();
     if (!timeUp) timerInterval = setInterval(tick, 1000);
 }
 
-// Funzione per mescolare un array (algoritmo Fisher-Yates)
 function shuffleArray(array) {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1234,11 +1240,10 @@ function loadCSVData() {
                 options: [row[1], row[2], row[3], row[4]].filter(option => option),
                 correct: row[5],
                 questionNumber: row[6],
-                subject: row[7], // Aggiungi la materia
-                updateDate: row[8] // colonna I: data di aggiornamento della domanda
+                subject: row[7],
+                updateDate: row[8]
             }));
 
-            // Conta le domande per materia e aggiorna il menu
             const subjectCounts = {};
             quizData.forEach(q => {
                 if (q.subject) {
@@ -1246,7 +1251,6 @@ function loadCSVData() {
                 }
             });
 
-            // Aggiorna le option nel menu a tendina con il conteggio
             const subjectSelect = document.getElementById('subject-select');
             Array.from(subjectSelect.options).forEach(option => {
                 const subject = option.value;
@@ -1258,138 +1262,119 @@ function loadCSVData() {
     });
 }
 
-// Funzione chiamata quando la materia viene selezionata
 function handleSubjectSelection() {
     const selectedSubject = subjectSelect.value;
-    currentQuizSubject = selectedSubject; // Aggiorna la materia corrente
+    currentQuizSubject = selectedSubject;
 
-    document.getElementById('quiz').style.display = 'none'; // Assicurati che il quiz sia nascosto
+    document.getElementById('quiz').style.display = 'none';
 
     if (selectedSubject) {
-        // Se una materia è stata selezionata, mostra i pulsanti di selezione modalità
-        document.querySelector('.filter-container').style.display = 'none'; // Nascondi il filtro
-        document.getElementById('mode-selection-container').style.display = 'flex'; // Mostra selezione modalità
+        document.querySelector('.filter-container').style.display = 'none';
+        document.getElementById('mode-selection-container').style.display = 'flex';
 
-        // Abilita/Disabilita il pulsante "Modalità Esame"
         if (typeof EXAM_QUESTION_COUNTS !== 'undefined' && EXAM_QUESTION_COUNTS[selectedSubject]) {
             examModeButton.disabled = false;
         } else {
             examModeButton.disabled = true;
         }
 
-        // In modalità studio, il numero totale di domande sarà tutte quelle della materia
         const questionsForSelectedSubject = quizData.filter(question => question.subject === selectedSubject);
         totalQuestions.textContent = questionsForSelectedSubject.length;
 
     } else {
-        // Se si torna all'opzione "Fai click per la lista materie", nascondi tutto tranne il filtro
         document.getElementById('mode-selection-container').style.display = 'none';
         document.querySelector('.filter-container').style.display = 'block';
-        // Reset del totalQuestions per mostrare il numero complessivo o 0
         totalQuestions.textContent = 0;
     }
 }
 subjectSelect.addEventListener('change', handleSubjectSelection);
 
-// Funzione per avviare il quiz in base alla modalità selezionata
 function startQuiz(mode, customPool) {
-    quizMode = mode; // Imposta la modalità del quiz
+    quizMode = mode;
     stopTimer();
     timeUp = false;
 
-    document.getElementById('mode-selection-container').style.display = 'none'; // Nascondi selezione modalità
+    document.getElementById('mode-selection-container').style.display = 'none';
     document.getElementById('random-db-container').style.display = 'none';
-    document.getElementById('quiz').style.display = 'block'; // Mostra il quiz
+    document.getElementById('quiz').style.display = 'block';
 
-    // Prepara il pool di domande per la materia selezionata
     let questionsPool = customPool || quizData.filter(question => question.subject === currentQuizSubject);
 
     if (quizMode === 'random') {
-        filteredData = questionsPool; // già mescolate e limitate a 120
+        filteredData = questionsPool;
     } else if (quizMode === 'exam') {
-        // Only shuffle for exam mode
         questionsPool = shuffleArray(questionsPool);
         const requiredCount = (typeof EXAM_QUESTION_COUNTS !== 'undefined') ? EXAM_QUESTION_COUNTS[currentQuizSubject] : null;
 
         if (requiredCount !== undefined && requiredCount > 0) {
             filteredData = questionsPool.slice(0, Math.min(requiredCount, questionsPool.length));
         } else {
-            // Se non ci sono conteggi specifici per l'esame, usa tutte le domande disponibili per la materia
             filteredData = questionsPool;
             console.warn(`Nessun conteggio specifico per l'esame trovato per la materia: ${currentQuizSubject}. Utilizzando tutte le domande disponibili.`);
         }
-    } else { // 'study' mode - no initial shuffling of questions, but options will be shuffled
-        filteredData = questionsPool; // Use questions in their original, loaded order
+    } else {
+        filteredData = questionsPool;
     }
 
-    // Inizializza gli oggetti domanda per mantenere lo stato (shuffledOptions e correctAnswerIndexAfterShuffle)
     filteredData = filteredData.map(q => ({
         ...q,
-        shuffledOptions: q.shuffledOptions || null, // Mantiene lo stato se già presente (es. in reset parziale)
+        shuffledOptions: q.shuffledOptions || null,
         correctAnswerIndexAfterShuffle: q.correctAnswerIndexAfterShuffle || null 
     }));
 
-
-    // Inizializza o resetta tutti i contatori e gli array di stato
     currentQuestionIndex = 0;
     correctAnswers = 0;
     wrongAnswers = 0;
-    answeredQuestionsStatus = Array(filteredData.length).fill(undefined); // Inizializza con undefined
-    userAnswers = Array(filteredData.length).fill(undefined); // Inizializza con undefined
+    answeredQuestionsStatus = Array(filteredData.length).fill(undefined);
+    userAnswers = Array(filteredData.length).fill(undefined);
     flaggedQuestions = [];
     subjectResults = {};
     incorrectQuestionDetails = [];
     startTime = Date.now();
 
-    // Aggiorna la visualizzazione iniziale del progresso con il numero effettivo di domande del quiz
     totalQuestions.textContent = filteredData.length;
     updateProgress();
     updateFlaggedCount();
 
-    if (quizMode === 'random') startTimer(); // 120 minuti a disposizione
+    if (quizMode === 'random') startTimer();
 
-    showQuestion(); // Mostra la prima domanda
+    showQuestion();
 }
 
 function showQuestion() {
     const currentQuestion = filteredData[currentQuestionIndex];
-    if (!currentQuestion) return; // Assicurati che ci siano domande nella lista filtrata
+    if (!currentQuestion) return;
 
     questionElement.innerHTML = currentQuestion.question +
         `<span class="flag-icon" onclick="toggleFlag(event)">🚩</span>`;
     questionNumberElement.innerHTML = `Domanda ${currentQuestion.questionNumber} • <span class="updated-date">Aggiornata il ${currentQuestion.updateDate || 'N/D'}</span>`;
-    renderQuestionAttachments(currentQuestion); // allegati automatici (ALLEGATO X / ATTACHMENT X)
+    renderQuestionAttachments(currentQuestion);
     optionsElement.innerHTML = '';
     const letters = ['A', 'B', 'C', 'D'];
 
     let shuffledOptions = currentQuestion.shuffledOptions;
     let newCorrectIndex = currentQuestion.correctAnswerIndexAfterShuffle;
 
-    // Se le opzioni non sono ancora state rimescolate e salvate, rimescola ORA e salva
     if (!shuffledOptions) {
         shuffledOptions = shuffleArray([...currentQuestion.options]);
         const originalCorrectOption = currentQuestion.options[currentQuestion.correct];
         newCorrectIndex = shuffledOptions.indexOf(originalCorrectOption);
 
-        // Salva l'ordine rimescolato e l'indice corretto per le visite future
         currentQuestion.shuffledOptions = shuffledOptions;
         currentQuestion.correctAnswerIndexAfterShuffle = newCorrectIndex;
     }
     
-    // Controlla lo stato di risposta
     const userAnswer = userAnswers[currentQuestionIndex];
 
     shuffledOptions.forEach((option, index) => {
         const button = document.createElement('button');
         button.innerHTML = `<span class="letter">${letters[index]}</span> ${option}`;
         
-        // Per la modalità studio, i pulsanti devono essere disabilitati se è stata data una risposta
         const isAnsweredStudy = quizMode === 'study' && userAnswer !== undefined;
 
         if (isAnsweredStudy) {
             button.disabled = true;
 
-            // APPLICAZIONE DELLA COLORAZIONE PER LA MODALITÀ STUDIO
             if (newCorrectIndex === index) {
                 button.classList.add('correct');
             }
@@ -1397,11 +1382,9 @@ function showQuestion() {
                 button.classList.add('incorrect');
             }
         } else if (userAnswer === index) { 
-            // Modalità Esame o Studio (non ancora risposto/risposta modificabile): Evidenzia la risposta selezionata
             button.classList.add('selected-exam-answer');
         }
         
-        // Assegna l'handler click. In modalità esame, si può sempre rispondere.
         if (!isAnsweredStudy) {
             button.onclick = () => checkAnswer(index, newCorrectIndex, shuffledOptions);
         }
@@ -1409,36 +1392,26 @@ function showQuestion() {
         optionsElement.appendChild(button);
     });
 
-    // Aggiorna il numero delle domande risposte
     answeredQuestions.textContent = answeredQuestionsStatus.filter(a => a !== undefined).length;
     
-    // In modalità studio, aggiorna i contatori. In modalità esame, no.
     if (quizMode === 'study') {
         correctAnswersElement.textContent = correctAnswers;
         wrongAnswersElement.textContent = wrongAnswers;
     } else {
-        // In modalità esame, i contatori rimangono a 0 durante il quiz
         correctAnswersElement.textContent = 0;
         wrongAnswersElement.textContent = 0;
     }
 
     updateNavigator();
 
-    if (currentQuestionIndex === filteredData.length - 1) {
-        nextButton.style.display = 'inline-block';
-        finishButton.style.display = 'inline-block';
-    } else {
-        nextButton.style.display = 'inline-block';
-        finishButton.style.display = 'inline-block';
-    }
+    nextButton.style.display = 'inline-block';
+    finishButton.style.display = 'inline-block';
     prevButton.disabled = currentQuestionIndex === 0;
 }
 
 function updateNavigator() {
-    // Pulisci la barra di navigazione prima di aggiornare
     navigatorElement.innerHTML = '';
 
-    // Crea i pulsanti solo per le domande filtrate
     filteredData.forEach((question, index) => {
         const button = document.createElement('button');
         button.textContent = index + 1;
@@ -1447,93 +1420,76 @@ function updateNavigator() {
             showQuestion();
         };
 
-        // Aggiungi le classi per le risposte
         if (userAnswers[index] !== undefined) {
             if (quizMode === 'study') {
-                // In modalità studio, mostra colore corretto/sbagliato
                 if (question.correctAnswerIndexAfterShuffle !== null && userAnswers[index] === question.correctAnswerIndexAfterShuffle) {
                     button.classList.add('correct');
                 } else {
                     button.classList.add('incorrect');
                 }
             } else {
-                // In modalità esame, mostra solo "risposto" (blu)
                 button.classList.add('answered-exam');
             }
         } else {
             button.classList.add('disabled');
         }
 
-        // Aggiungi la classe 'flagged' se la domanda è stata segnalata
         if (flaggedQuestions.includes(index)) {
             button.classList.add('flagged');
         }
 
-        // Evidenzia il pulsante della domanda corrente
         if (index === currentQuestionIndex) {
             button.classList.add('current');
         }
 
-        // Aggiungi il pulsante alla barra
         navigatorElement.appendChild(button);
     });
 
-    // Scorri la barra per portare la domanda corrente in vista
     const currentButton = navigatorElement.querySelector('.current');
     if (currentButton) {
         currentButton.scrollIntoView({
-            behavior: 'smooth', // Effetto di scorrimento fluido
-            inline: 'start', // Posiziona il pulsante all'inizio della barra
+            behavior: 'smooth',
+            inline: 'start',
             block: 'nearest'
         });
     }
 }
 
-function toggleFlag(event) { // Aggiunto 'event' come parametro
-    // Impedisce la propagazione del click all'elemento genitore
+function toggleFlag(event) {
     event.stopPropagation();
 
-    // Aggiungi o rimuovi il flag per la domanda corrente
     if (flaggedQuestions.includes(currentQuestionIndex)) {
-        flaggedQuestions = flaggedQuestions.filter(index => index !== currentQuestionIndex); // Rimuove il flag
+        flaggedQuestions = flaggedQuestions.filter(index => index !== currentQuestionIndex);
     } else {
-        flaggedQuestions.push(currentQuestionIndex); // Aggiunge il flag
+        flaggedQuestions.push(currentQuestionIndex);
     }
 
-    // Aggiorna il contatore delle domande flaggate
     updateFlaggedCount();
     updateNavigator();
     
-    // In modalità studio, se la domanda non è ancora stata risposta, passa alla prossima domanda
     if (quizMode === 'study' && userAnswers[currentQuestionIndex] === undefined) {
-        setTimeout(nextQuestion, 500); // Aggiunge un piccolo delay prima di passare alla domanda successiva
+        setTimeout(nextQuestion, 500);
     }
 }
 
 function updateFlaggedCount() {
-    // Conta le domande flaggate
     const flaggedCount = flaggedQuestions.length;
-
-    // Mostra il numero di domande flaggate nell'elemento HTML
     const flaggedElement = document.getElementById('flagged-questions');
     flaggedElement.innerHTML = `${T().flagged} <span class="flagged-count">${flaggedCount}</span>`;
 }
 
 function updateProgress() {
-    answeredQuestions.textContent = userAnswers.filter(a => a !== undefined).length; // Conteggia solo le risposte date
-    totalQuestions.textContent = filteredData.length; // Totale delle domande filtrate
+    answeredQuestions.textContent = userAnswers.filter(a => a !== undefined).length;
+    totalQuestions.textContent = filteredData.length;
     
-    // Aggiorna i contatori di corrette/errate solo in modalità studio
     if (quizMode === 'study') {
         correctAnswersElement.textContent = correctAnswers;
         wrongAnswersElement.textContent = wrongAnswers;
     } else {
-        // In modalità esame rimangono a zero fino alla fine
         correctAnswersElement.textContent = 0;
         wrongAnswersElement.textContent = 0;
     }
 
-    // Aggiorna anche il numero delle domande flaggate
     updateFlaggedCount();
 }
 
@@ -1541,18 +1497,14 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
     const currentQuestion = filteredData[currentQuestionIndex];
     const buttons = optionsElement.querySelectorAll('button');
 
-    // Memorizza la risposta dell'utente (l'indice nell'ordine mescolato)
     userAnswers[currentQuestionIndex] = selectedIndex;
-    answeredQuestionsStatus[currentQuestionIndex] = selectedIndex; // Marca la domanda come risposta
+    answeredQuestionsStatus[currentQuestionIndex] = selectedIndex;
 
-    // Rimuove e riapplica la classe di selezione per permettere il cambio di risposta (Modalità Esame)
     buttons.forEach(button => button.classList.remove('selected-exam-answer', 'correct', 'incorrect'));
     
     const currentSubject = currentQuestion.subject;
 
-    // In modalità studio: Logica di correzione, disabilitazione e avanzamento immediato
     if (quizMode === 'study') {
-        // Disabilita tutti i pulsanti delle opzioni non appena si risponde
         buttons.forEach(button => button.disabled = true);
         
         if (!subjectResults[currentSubject]) {
@@ -1560,7 +1512,6 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
         }
         subjectResults[currentSubject].total++;
 
-        // Controllo e incremento dei contatori (solo in modalità studio)
         if (selectedIndex === newCorrectIndex) {
             correctAnswers++;
             subjectResults[currentSubject].correct++;
@@ -1569,9 +1520,8 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
             wrongAnswers++;
             subjectResults[currentSubject].wrong++;
             buttons[selectedIndex].classList.add('incorrect');
-            buttons[newCorrectIndex].classList.add('correct'); // Evidenzia la corretta
+            buttons[newCorrectIndex].classList.add('correct');
             
-            // Aggiungi i dettagli della domanda errata (solo se è sbagliata in studio)
             incorrectQuestionDetails.push({
                 questionNumber: currentQuestion.questionNumber,
                 subject: currentQuestion.subject,
@@ -1582,7 +1532,6 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
             });
         }
         
-        // Se la domanda era flaggata, rimuovi il flag (solo se è stata data una risposta)
         if (flaggedQuestions.includes(currentQuestionIndex)) {
              flaggedQuestions = flaggedQuestions.filter(index => index !== currentQuestionIndex);
         }
@@ -1590,18 +1539,13 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
         updateProgress();
         updateNavigator();
 
-        // Passa alla domanda successiva dopo un breve ritardo se la risposta è corretta
         if (selectedIndex === newCorrectIndex) {
             setTimeout(nextQuestion, 1000); 
         }
         
-    } else { // Modalità esame: Registra solo la selezione senza correzione
-        // Evidenzia la nuova risposta selezionata
+    } else {
         buttons[selectedIndex].classList.add('selected-exam-answer');
-        
-        // Se la domanda era flaggata, *non* rimuovere il flag (non è stata "risolta")
-        
-        updateProgress(); // Aggiorna il navigatore per mostrare che la domanda è stata risposto (pallino blu)
+        updateProgress();
         updateNavigator(); 
     }
 }
@@ -1624,11 +1568,7 @@ function finishQuiz() {
     stopTimer();
     const endTime = Date.now();
     const totalTimeSeconds = Math.round((endTime - startTime) / 1000);
-    const minutes = Math.floor(totalTimeSeconds / 60);
-    const seconds = totalTimeSeconds % 60;
-    const totalTimeFormatted = `${minutes} minuti e ${seconds} secondi`;
 
-    // *** NUOVA LOGICA: Ricalcola i risultati COMPLETI alla fine solo in modalità esame ***
     if (quizMode === 'exam' || quizMode === 'random') {
         correctAnswers = 0;
         wrongAnswers = 0;
@@ -1644,14 +1584,12 @@ function finishQuiz() {
                 }
                 subjectResults[currentSubject].total++;
                 
-                // Confronta la risposta dell'utente con l'indice corretto salvato (che è già rimescolato)
                 if (userAnswer === q.correctAnswerIndexAfterShuffle) {
                     correctAnswers++;
                     subjectResults[currentSubject].correct++; 
                 } else {
                     wrongAnswers++;
                     subjectResults[currentSubject].wrong++;
-                    // Aggiungi i dettagli della domanda errata
                     incorrectQuestionDetails.push({
                         questionNumber: q.questionNumber,
                         subject: q.subject,
@@ -1665,11 +1603,9 @@ function finishQuiz() {
         });
     }
 
-    // Determina i dati per la visualizzazione
     const displayTotal = filteredData.length;
     const percentage = displayTotal > 0 ? Math.round((correctAnswers / displayTotal) * 100) : 0;
 
-    // Nascondi il quiz, mostra i risultati
     document.getElementById('quiz').style.display = 'none';
     document.getElementById('result').style.display = 'block';
 
@@ -1688,11 +1624,9 @@ function finishQuiz() {
     renderResult();
     saveResultToFirebase(lastResult);
 
-    // Infine, resetta il selettore della materia per un nuovo quiz
     subjectSelect.value = "";
 }
 
-// Disabilita il tasto destro del mouse
 document.addEventListener("contextmenu", function(event) {
     event.preventDefault();
 });
@@ -1700,45 +1634,33 @@ document.addEventListener("contextmenu", function(event) {
 loadCSVData();
 
 function resetQuiz() {
-    // Nasconde il quiz e i risultati
     document.getElementById('quiz').style.display = 'none';
     document.getElementById('result').style.display = 'none';
 
-    // Nascondi la selezione modalità
     document.getElementById('mode-selection-container').style.display = 'none';
     document.getElementById('random-db-container').style.display = 'none';
     stopTimer();
     timeUp = false;
 
-    // Rimuove temporaneamente l'evento 'change' per evitare il riavvio automatico
     subjectSelect.removeEventListener('change', handleSubjectSelection);
-
-    // Reimposta la selezione della materia alla prima opzione vuota
     subjectSelect.value = "";
-
-    // Mostra la sezione del filtro materie (QUESTO È IL PUNTO IN CUI APPARE)
     document.querySelector('.filter-container').style.display = 'block';
-
-    // Aggiungi nuovamente l'evento 'change'
     subjectSelect.addEventListener('change', handleSubjectSelection);
 
-    // Ricarica i dati e resetta lo stato del quiz
-    loadCSVData(); // Ricarica i dati originali
+    loadCSVData();
 
-    // Resetta lo stato del quiz
     currentQuestionIndex = 0;
     correctAnswers = 0;
     wrongAnswers = 0;
     answeredQuestionsStatus = [];
     userAnswers = [];
     flaggedQuestions = [];
-    subjectResults = {}; // Reset dei risultati per materia
-    currentQuizSubject = ''; // Reset della materia del quiz corrente
-    incorrectQuestionDetails = []; // Reset dei dettagli delle domande errate
-    quizMode = 'study'; // Reset della modalità a studio
-    startTime = Date.now(); // Reset del timer
+    subjectResults = {};
+    currentQuizSubject = '';
+    incorrectQuestionDetails = [];
+    quizMode = 'study';
+    startTime = Date.now();
     
-    // Ripulisce i dati di rimescolamento sulle domande per il prossimo quiz
     quizData = quizData.map(q => {
         delete q.shuffledOptions;
         delete q.correctAnswerIndexAfterShuffle;
@@ -1746,13 +1668,14 @@ function resetQuiz() {
     });
     filteredData = [];
 
-    updateProgress(); // Aggiorna la visualizzazione del progresso
-    updateFlaggedCount(); // Aggiorna il contatore delle domande flaggate
-    updateNavigator(); // Aggiorna il navigatore per mostrare lo stato iniziale
+    updateProgress();
+    updateFlaggedCount();
+    updateNavigator();
 }
+
 // ---------- Salvataggio e progressi su Firebase ----------
-let saveState = '';        // '' | 'saving' | 'ok' | 'fail'
-let progressData = null;   // risultati letti da Firestore
+let saveState = '';
+let progressData = null;
 
 function updateSaveStatus() {
     const el = document.getElementById('save-status');
@@ -1762,16 +1685,36 @@ function updateSaveStatus() {
     el.className = 'save-status ' + saveState;
 }
 
-// Salva il risultato in users/{uid}/results (una voce per quiz completato)
+// Salva il risultato in users/{uid}/results includendo email e nome per la dashboard Admin
 async function saveResultToFirebase(r) {
     saveState = '';
     const user = firebase.auth().currentUser;
     if (!user || (r.correct + r.wrong) === 0) { updateSaveStatus(); return; }
     saveState = 'saving';
     updateSaveStatus();
+
+    const email = user.email || '';
+    const displayName = user.displayName || (email ? email.split('@')[0] : '');
+
     try {
-        await firebase.firestore().collection('users').doc(user.uid).collection('results').add({
+        const fs = firebase.firestore();
+        const userDocRef = fs.collection('users').doc(user.uid);
+
+        // Aggiorna sempre il documento padre users/{uid} con email e nome
+        await userDocRef.set({
+            email: email,
+            displayName: displayName,
+            name: displayName,
+            lastQuizAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+
+        // Salva il risultato nella sottocollezione results con email e nome
+        await userDocRef.collection('results').add({
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            uid: user.uid,
+            email: email,
+            displayName: displayName,
+            name: displayName,
             mode: r.mode,
             subject: r.subject,
             database: r.mode === 'random' ? r.db : null,
@@ -1792,10 +1735,9 @@ async function saveResultToFirebase(r) {
     updateSaveStatus();
 }
 
-let accountState = 'loading';   // 'loading' | 'ok' | 'error'
+let accountState = 'loading';
 let accountNotice = '';
 
-// Apre la pagina account e legge i risultati dell'utente da Firestore
 async function openAccount() {
     const user = firebase.auth().currentUser;
     if (!user) return;
@@ -1836,7 +1778,6 @@ async function logout() {
     location.reload();
 }
 
-// Invia all'utente l'email di Firebase per cambiare la password
 async function sendPasswordChange() {
     const t = T();
     const user = firebase.auth().currentUser;
@@ -1849,7 +1790,6 @@ async function sendPasswordChange() {
     }
 }
 
-// Cancella TUTTI i risultati salvati dell'utente loggato (a blocchi da 400)
 async function resetProgress() {
     const t = T();
     if (!confirm(t.progResetConfirm)) return;
@@ -1946,7 +1886,6 @@ function buildResultsHtml(rows, t) {
     const fmtDate = ts => ts ? ts.toDate().toLocaleString(currentLang === 'it' ? 'it-IT' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' }) : '-';
     const rowTitle = r => r.mode === 'random' ? 'RANDOM 120' : r.subject;
 
-    // Andamento: ultimi 30 quiz, dal più vecchio al più recente
     const series = rows.slice(0, 30).reverse();
     const W = 600, H = 150, pad = 28;
     const x = i => series.length === 1 ? W / 2 : pad + i * (W - 2 * pad) / (series.length - 1);
@@ -1962,7 +1901,6 @@ function buildResultsHtml(rows, t) {
         ${dots}
     </svg>`;
 
-    // Riepilogo per materia
     const bySubject = {};
     rows.forEach(r => { (bySubject[rowTitle(r)] = bySubject[rowTitle(r)] || []).push(r.percentage); });
     const subjectRows = Object.entries(bySubject)
@@ -1975,7 +1913,6 @@ function buildResultsHtml(rows, t) {
             <td>${s.best}%</td>
         </tr>`).join('');
 
-    // Domande più sbagliate (dagli errori salvati in ogni quiz)
     const missed = {};
     rows.forEach(r => (r.errors || []).forEach(e => {
         const k = e.s + '||' + e.n;
@@ -1993,7 +1930,6 @@ function buildResultsHtml(rows, t) {
             <tbody>${missedRows}</tbody>
         </table></div>` : '';
 
-    // Ultimi quiz
     const recentRows = rows.slice(0, 20).map(r => `<tr>
             <td>${fmtDate(r.createdAt)}</td>
             <td>${escHtml(rowTitle(r))} - ${modeName(r.mode)}</td>
@@ -2069,7 +2005,6 @@ function renderResult() {
         <p class="result-summary">${t.resSummary.replace('{c}', r.correct).replace('{n}', r.total)}</p>
     `;
 
-    // Grafico a torta
     const pct = n => r.total > 0 ? Math.round((n / r.total) * 100) : 0;
     const cDeg = r.total > 0 ? (r.correct / r.total) * 360 : 0;
     const wDeg = r.total > 0 ? (r.wrong / r.total) * 360 : 0;
@@ -2085,7 +2020,6 @@ function renderResult() {
         </ul>
     `;
 
-    // Elenco domande errate
     const list = document.getElementById('incorrect-questions-list');
     if (r.errors.length > 0) {
         list.innerHTML = `<h4>${t.resErrors} (${r.errors.length})</h4>` + r.errors.map(q => `
@@ -2295,48 +2229,40 @@ function translateUI(lang) {
     const t = dictionary[lang];
     currentLang = lang;
     
-    // Traduzione Login
     if(document.querySelector("#login h2")) document.querySelector("#login h2").textContent = t.loginTitle;
     if(document.getElementById("username")) document.getElementById("username").placeholder = t.userPh;
     if(document.getElementById("password")) document.getElementById("password").placeholder = t.passPh;
     if(document.querySelector("#login button")) document.querySelector("#login button").textContent = t.loginBtn;
     if(document.getElementById("error-message")) document.getElementById("error-message").textContent = t.errorMsg;
 
-    // Traduzione Filtri
     const label = document.querySelector(".filter-container label"); if(label) label.textContent = t.labelSub;
     const opt = document.querySelector("#subject-select option[value='']"); if(opt) opt.textContent = t.optDef;
     const sBtn = document.querySelector(".search-button-link button"); if(sBtn) sBtn.textContent = t.searchBtn;
 
-    // Traduzione Modalità
     const mH3 = document.querySelector("#mode-selection-container h3"); if(mH3) mH3.textContent = t.modeTitle;
     const stdBtn = document.querySelector("#mode-selection-container button:first-of-type"); if(stdBtn) stdBtn.innerHTML = t.studyBtn;
     const exBtn = document.getElementById("examModeButton"); if(exBtn) exBtn.innerHTML = t.examBtn;
 
-    // Traduzione Bottoni Quiz
     if(document.getElementById("prev")) document.getElementById("prev").textContent = t.prev;
     if(document.getElementById("next")) document.getElementById("next").textContent = t.next;
     if(document.getElementById("finish")) document.getElementById("finish").textContent = t.finish;
     const hBtn = document.querySelector(".home-button"); if(hBtn) hBtn.textContent = t.home;
 
-    // Traduzione riga di avanzamento
     document.getElementById("lbl-viewed").textContent = t.viewed;
     document.getElementById("lbl-correct").textContent = t.correct;
     document.getElementById("lbl-wrong").textContent = t.wrong;
     updateFlaggedCount();
 
-    // Traduzione modalità Random 120
     document.getElementById("randomModeButton").textContent = t.randomBtn;
     document.getElementById("random-db-title").textContent = t.randomTitle;
     document.getElementById("random-db-info").textContent = t.randomInfo;
     document.getElementById("timer-label").textContent = t.timerLabel;
     refreshRandomDbLabels();
 
-    // Traduzione progressi utente
     document.getElementById("account-chip-label").textContent = t.accBtn;
     if (document.getElementById("account-overlay").style.display === "block") renderAccount();
     updateSaveStatus();
 
-    // Traduzione schermata risultati (se visibile)
     if (document.getElementById("result").style.display === "block") renderResult();
 }
     </script>
