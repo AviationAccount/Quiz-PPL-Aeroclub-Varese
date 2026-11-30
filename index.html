@@ -206,16 +206,6 @@ footer {
 }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
-.download-section { margin-bottom: 14px; }
-.download-section a {
-    color: var(--primary);
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(15, 76, 129, 0.35);
-}
-.download-section a:hover { border-bottom-color: var(--primary); }
-
 /* ---------- Selezione materia ---------- */
 .filter-container {
     text-align: center;
@@ -717,10 +707,8 @@ select, #subject-select {
     </a>
 </div>
 
-<div id="language-switcher" style="position: fixed; top: 20px; right: 20px; ...">
-    </div>
   <div id="language-switcher" style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; gap: 15px; background: rgba(30, 41, 59, 0.8); padding: 10px 15px; border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
-
+    
     <img src="https://flagcdn.com/w40/it.png" 
          onclick="translateUI('it')" 
          alt="Italiano" 
@@ -746,7 +734,6 @@ select, #subject-select {
 
     <div id="login" class="login-container">
         <div class="login-box">
-            <img src="https://i.ibb.co/7d1dv94j/Senza-titolo-2.jpg alt="Logo sito quiz ppl"/>
             <img src="https://i.ibb.co/7d1dv94j/Senza-titolo-2.jpg" alt="Logo sito quiz ppl"/>
             <h2>Login</h2>
             <input type="text" id="username" placeholder="Email" />
@@ -777,11 +764,6 @@ select, #subject-select {
 </div>
     </div>
     <div id="quiz-section" class="quiz-container" style="display: none;">
-        <div class="download-section">
-            <a href="https://drive.google.com/file/d/1Q_-1z_xR2OjHL8st6d3wFzQWgWHZVSCZ/view?usp=drive_link">
-                <span class="download-icon">📖</span> Allegati Quiz - Quiz attachments
-            </a>
-        </div>
         <div id="filter-and-mode-selection">
             <div class="filter-container">
                 <label for="subject-select">Seleziona la materia: </label>
@@ -807,7 +789,6 @@ select, #subject-select {
                     <option value="Flight Performance and Planning">Flight Performance and Planning</option>
                     <option value="Human Performance">Human Performance</option>
 </select>
-        <a href="https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/cerca"=quiz+ppl+domanda" target="_blank" class="search-button-link">
         <a href="https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/cerca" target="_blank" class="search-button-link">
             <button>Ricerca Domande 🔍</button>
         </a>
@@ -880,11 +861,8 @@ select, #subject-select {
     <!-- Modale per le notifiche di aggiornamento -->
     <div id="update-notification-modal" class="update-modal">
         <div class="update-modal-content">
-            <h3>Versione 1.4.0 </h3>
-           
             <h3>Novità / What's new</h3>
             <ul>
-                <li>Nuova grafica - New layout - Nov 2026 </li>
                 <li>
                     <strong>Salvataggio risultati:</strong> ora disponibile nella sezione <strong>ACCOUNT</strong>.<br>
                     <strong>Results saving:</strong> now available in the <strong>ACCOUNT</strong> section.
@@ -898,7 +876,6 @@ select, #subject-select {
                     <strong>Updated design:</strong> refreshed interface.
                 </li>
             </ul>
-            <button onclick="closeUpdateNotification()">Ho capito!</button>
             <button onclick="closeUpdateNotification()">OK</button>
         </div>
     </div>
@@ -906,7 +883,6 @@ select, #subject-select {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
     <script>
         // Data dell'ultimo aggiornamento dell'applicazione (modifica questa data ad ogni aggiornamento significativo)
-        const LAST_APP_UPDATE_DATE = '2026-04-01'; // Formato YYYY-MM-DD
         const LAST_APP_UPDATE_DATE = '2026-11-29'; // Formato YYYY-MM-DD
 
         // Costanti per il numero di domande in modalità esame per ogni materia
@@ -929,7 +905,6 @@ select, #subject-select {
             "Meteorology": 20,
             "Flight Performance and Planning": 12,
             "Human Performance": 12,
-            "Operational procedure": 8
             "Operational procedures": 8
         };
 
@@ -946,21 +921,21 @@ select, #subject-select {
         // Firebase richiede un formato email. 
         // Se l'allievo scrive "mario", noi lo trasformiamo in "mario@varese.it" automaticamente.
         const email = userField.includes("@") ? userField : userField + "@varese.it";
-
+        
         // Chiamata a Firebase
         await firebase.auth().signInWithEmailAndPassword(email, passField);
-
+        
         // Se il login ha successo, eseguiamo le tue funzioni originali per mostrare il quiz
         document.getElementById('login').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
         document.getElementById('account-chip').style.display = 'flex';
-
+        
         // Carica i dati e mostra la notifica (le tue funzioni originali)
         loadCSVData();
         if (typeof showUpdateNotification === "function") {
             showUpdateNotification();
         }
-
+        
     } catch (error) {
         // Se le credenziali non esistono su Firebase Console
         errorMsg.style.display = 'block';
@@ -987,7 +962,6 @@ select, #subject-select {
 
             // Se l'utente non ha mai visto la notifica o l'app è stata aggiornata dopo l'ultima visualizzazione
             if (!lastSeenUpdate || new Date(lastSeenUpdate) < new Date(LAST_APP_UPDATE_DATE)) {
-                document.getElementById('last-app-update-date-display').textContent = new Date(LAST_APP_UPDATE_DATE).toLocaleDateString('it-IT');
                 document.getElementById('update-notification-modal').style.display = 'flex'; // Mostra il modal
             }
         }
@@ -998,7 +972,6 @@ select, #subject-select {
         }
 
 
-       // Quiz functionality
 // Quiz functionality
 let quizData = [];
 let filteredData = []; // Le domande effettivamente usate nel quiz corrente
@@ -1262,7 +1235,6 @@ function loadCSVData() {
                 correct: row[5],
                 questionNumber: row[6],
                 subject: row[7], // Aggiungi la materia
-                updateDate: row[8] //colonna I: data di aggiornamento della domanda
                 updateDate: row[8] // colonna I: data di aggiornamento della domanda
             }));
 
@@ -1320,7 +1292,6 @@ function handleSubjectSelection() {
 subjectSelect.addEventListener('change', handleSubjectSelection);
 
 // Funzione per avviare il quiz in base alla modalità selezionata
-function startQuiz(mode) {
 function startQuiz(mode, customPool) {
     quizMode = mode; // Imposta la modalità del quiz
     stopTimer();
@@ -1331,10 +1302,8 @@ function startQuiz(mode, customPool) {
     document.getElementById('quiz').style.display = 'block'; // Mostra il quiz
 
     // Prepara il pool di domande per la materia selezionata
-    let questionsPool = quizData.filter(question => question.subject === currentQuizSubject);
     let questionsPool = customPool || quizData.filter(question => question.subject === currentQuizSubject);
 
-    if (quizMode === 'exam') {
     if (quizMode === 'random') {
         filteredData = questionsPool; // già mescolate e limitate a 120
     } else if (quizMode === 'exam') {
@@ -1406,14 +1375,14 @@ function showQuestion() {
         currentQuestion.shuffledOptions = shuffledOptions;
         currentQuestion.correctAnswerIndexAfterShuffle = newCorrectIndex;
     }
-
+    
     // Controlla lo stato di risposta
     const userAnswer = userAnswers[currentQuestionIndex];
 
     shuffledOptions.forEach((option, index) => {
         const button = document.createElement('button');
         button.innerHTML = `<span class="letter">${letters[index]}</span> ${option}`;
-
+        
         // Per la modalità studio, i pulsanti devono essere disabilitati se è stata data una risposta
         const isAnsweredStudy = quizMode === 'study' && userAnswer !== undefined;
 
@@ -1431,7 +1400,7 @@ function showQuestion() {
             // Modalità Esame o Studio (non ancora risposto/risposta modificabile): Evidenzia la risposta selezionata
             button.classList.add('selected-exam-answer');
         }
-
+        
         // Assegna l'handler click. In modalità esame, si può sempre rispondere.
         if (!isAnsweredStudy) {
             button.onclick = () => checkAnswer(index, newCorrectIndex, shuffledOptions);
@@ -1442,7 +1411,7 @@ function showQuestion() {
 
     // Aggiorna il numero delle domande risposte
     answeredQuestions.textContent = answeredQuestionsStatus.filter(a => a !== undefined).length;
-
+    
     // In modalità studio, aggiorna i contatori. In modalità esame, no.
     if (quizMode === 'study') {
         correctAnswersElement.textContent = correctAnswers;
@@ -1534,7 +1503,7 @@ function toggleFlag(event) { // Aggiunto 'event' come parametro
     // Aggiorna il contatore delle domande flaggate
     updateFlaggedCount();
     updateNavigator();
-
+    
     // In modalità studio, se la domanda non è ancora stata risposta, passa alla prossima domanda
     if (quizMode === 'study' && userAnswers[currentQuestionIndex] === undefined) {
         setTimeout(nextQuestion, 500); // Aggiunge un piccolo delay prima di passare alla domanda successiva
@@ -1553,7 +1522,7 @@ function updateFlaggedCount() {
 function updateProgress() {
     answeredQuestions.textContent = userAnswers.filter(a => a !== undefined).length; // Conteggia solo le risposte date
     totalQuestions.textContent = filteredData.length; // Totale delle domande filtrate
-
+    
     // Aggiorna i contatori di corrette/errate solo in modalità studio
     if (quizMode === 'study') {
         correctAnswersElement.textContent = correctAnswers;
@@ -1578,14 +1547,14 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
 
     // Rimuove e riapplica la classe di selezione per permettere il cambio di risposta (Modalità Esame)
     buttons.forEach(button => button.classList.remove('selected-exam-answer', 'correct', 'incorrect'));
-
+    
     const currentSubject = currentQuestion.subject;
 
     // In modalità studio: Logica di correzione, disabilitazione e avanzamento immediato
     if (quizMode === 'study') {
         // Disabilita tutti i pulsanti delle opzioni non appena si risponde
         buttons.forEach(button => button.disabled = true);
-
+        
         if (!subjectResults[currentSubject]) {
             subjectResults[currentSubject] = { correct: 0, wrong: 0, total: 0 };
         }
@@ -1601,7 +1570,7 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
             subjectResults[currentSubject].wrong++;
             buttons[selectedIndex].classList.add('incorrect');
             buttons[newCorrectIndex].classList.add('correct'); // Evidenzia la corretta
-
+            
             // Aggiungi i dettagli della domanda errata (solo se è sbagliata in studio)
             incorrectQuestionDetails.push({
                 questionNumber: currentQuestion.questionNumber,
@@ -1612,7 +1581,7 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
                 options: shuffledOptions
             });
         }
-
+        
         // Se la domanda era flaggata, rimuovi il flag (solo se è stata data una risposta)
         if (flaggedQuestions.includes(currentQuestionIndex)) {
              flaggedQuestions = flaggedQuestions.filter(index => index !== currentQuestionIndex);
@@ -1625,13 +1594,13 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
         if (selectedIndex === newCorrectIndex) {
             setTimeout(nextQuestion, 1000); 
         }
-
+        
     } else { // Modalità esame: Registra solo la selezione senza correzione
         // Evidenzia la nuova risposta selezionata
         buttons[selectedIndex].classList.add('selected-exam-answer');
-
+        
         // Se la domanda era flaggata, *non* rimuovere il flag (non è stata "risolta")
-
+        
         updateProgress(); // Aggiorna il navigatore per mostrare che la domanda è stata risposto (pallino blu)
         updateNavigator(); 
     }
@@ -1660,13 +1629,12 @@ function finishQuiz() {
     const totalTimeFormatted = `${minutes} minuti e ${seconds} secondi`;
 
     // *** NUOVA LOGICA: Ricalcola i risultati COMPLETI alla fine solo in modalità esame ***
-    if (quizMode === 'exam') {
     if (quizMode === 'exam' || quizMode === 'random') {
         correctAnswers = 0;
         wrongAnswers = 0;
         subjectResults = {};
         incorrectQuestionDetails = [];
-
+        
         filteredData.forEach((q, index) => {
             const userAnswer = userAnswers[index];
             if (userAnswer !== undefined) {
@@ -1675,7 +1643,7 @@ function finishQuiz() {
                     subjectResults[currentSubject] = { correct: 0, wrong: 0, total: 0 };
                 }
                 subjectResults[currentSubject].total++;
-
+                
                 // Confronta la risposta dell'utente con l'indice corretto salvato (che è già rimescolato)
                 if (userAnswer === q.correctAnswerIndexAfterShuffle) {
                     correctAnswers++;
@@ -1701,10 +1669,8 @@ function finishQuiz() {
     const displayTotal = filteredData.length;
     const percentage = displayTotal > 0 ? Math.round((correctAnswers / displayTotal) * 100) : 0;
 
-    // Nascondi il quiz e la sezione download, mostra i risultati
     // Nascondi il quiz, mostra i risultati
     document.getElementById('quiz').style.display = 'none';
-    document.querySelector('.download-section').style.display = 'none';
     document.getElementById('result').style.display = 'block';
 
     lastResult = {
@@ -1712,11 +1678,9 @@ function finishQuiz() {
         wrong: wrongAnswers,
         total: displayTotal,
         percentage: percentage,
-        seconds: totalTimeSeconds,
         seconds: quizMode === 'random' ? Math.min(totalTimeSeconds, RANDOM_TIME_LIMIT_SEC) : totalTimeSeconds,
         subject: currentQuizSubject,
         mode: quizMode,
-        errors: incorrectQuestionDetails.slice().sort((x, y) => x.questionNumber - y.questionNumber)
         db: randomDb,
         timeUp: timeUp,
         errors: incorrectQuestionDetails.slice().sort((x, y) => String(x.questionNumber).localeCompare(String(y.questionNumber), undefined, { numeric: true }))
@@ -1739,9 +1703,6 @@ function resetQuiz() {
     // Nasconde il quiz e i risultati
     document.getElementById('quiz').style.display = 'none';
     document.getElementById('result').style.display = 'none';
-
-    // Mostra di nuovo la sezione degli allegati
-    document.querySelector('.download-section').style.display = 'block';
 
     // Nascondi la selezione modalità
     document.getElementById('mode-selection-container').style.display = 'none';
@@ -1776,7 +1737,7 @@ function resetQuiz() {
     incorrectQuestionDetails = []; // Reset dei dettagli delle domande errate
     quizMode = 'study'; // Reset della modalità a studio
     startTime = Date.now(); // Reset del timer
-
+    
     // Ripulisce i dati di rimescolamento sulle domande per il prossimo quiz
     quizData = quizData.map(q => {
         delete q.shuffledOptions;
@@ -2088,7 +2049,6 @@ function renderResult() {
     const unanswered = Math.max(0, r.total - r.correct - r.wrong);
     const pass = r.percentage >= 80;
     const avg = r.total > 0 ? Math.round(r.seconds / r.total) : 0;
-    const modeLabel = r.mode === 'exam' ? t.examBtn.replace(/\s*\S+$/, '') : t.studyBtn.replace(/\s*\S+$/, '');
     const modeBtn = r.mode === 'exam' ? t.examBtn : (r.mode === 'random' ? t.randomBtn : t.studyBtn);
     const modeLabel = modeBtn.replace(/\s*\S+$/, '');
     const dbKey = { it: 'dbIt', en: 'dbEn', both: 'dbBoth' }[r.db];
@@ -2097,7 +2057,6 @@ function renderResult() {
     document.getElementById('result-message').innerHTML = `
         <div class="result-banner ${pass ? 'passed' : 'not-passed'}">
             <div class="result-outcome">${pass ? t.resPassed : t.resFailed}</div>
-            <div class="result-sub">${r.subject} - ${modeLabel}</div>
             <div class="result-sub">${subLine}</div>
             <div class="result-sub">${t.resPassMark}</div>
             ${r.timeUp ? `<div class="result-sub">${t.resTimeUp}</div>` : ''}
@@ -2335,7 +2294,7 @@ const dictionary = {
 function translateUI(lang) {
     const t = dictionary[lang];
     currentLang = lang;
-
+    
     // Traduzione Login
     if(document.querySelector("#login h2")) document.querySelector("#login h2").textContent = t.loginTitle;
     if(document.getElementById("username")) document.getElementById("username").placeholder = t.userPh;
@@ -2393,103 +2352,5 @@ function translateUI(lang) {
     ">
         © 2025 by A.D per Aeroclub di Varese. Tutti i diritti riservati. Le informazioni e i contenuti di questo quiz sono protetti da copyright. - IP monitorati per scopi di sicurezza - .
     </footer>
-    <script>
-    // 1. CONFIGURAZIONE FIREBASE (Usa le tue credenziali)
-    const firebaseConfig = {
-        apiKey: "AIzaSyDqy6CFoufHVlqT94GdurCMzcmPFv-VprM",
-        authDomain: "quiz-ppl-varese.firebaseapp.com",
-        projectId: "quiz-ppl-varese",
-        storageBucket: "quiz-ppl-varese.firebasestorage.app",
-        messagingSenderId: "784406293571",
-        appId: "1:784406293571:web:dd28c5574910502891b8f6"
-    };
-    
-    // Inizializza Firebase
-    if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-    }
-    const auth = firebase.auth();
-
-    // 2. LOGICA DI LOGIN
-    async function login() {
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('password').value;
-        const errorDiv = document.getElementById('error-message');
-
-        if (!email || !password) {
-            errorDiv.innerText = "Inserisci email e password.";
-            errorDiv.style.display = 'block';
-            return;
-        }
-
-        try {
-            await auth.signInWithEmailAndPassword(email, password);
-            // Reindirizza alla dashboard o ai quiz dopo il login
-            window.location.href = "dashboard.html"; 
-        } catch (error) {
-            console.error("Errore login:", error);
-            errorDiv.style.display = 'block';
-            errorDiv.innerText = "Email o password errati.";
-        }
-    }
-
-    // 3. RECUPERO PASSWORD
-    async function forgotPassword() {
-        const email = document.getElementById('email').value.trim();
-
-        if (!email || !email.includes("@")) {
-            alert("Inserisci un'email valida nel campo sopra per resettare la password.");
-            return;
-        }
-
-        try {
-            await auth.sendPasswordResetEmail(email);
-            alert("Email di reset inviata! Controlla la tua posta.");
-        } catch (error) {
-            alert("Errore: " + error.message);
-        }
-    }
-
-    // 4. SISTEMA DI TRADUZIONE
-    const translations = {
-        it: {
-            login_title: "Login",
-            btn_login: "Accedi",
-            forgot_password: "Password dimenticata? / Forgot password?",
-            placeholder_email: "Email",
-            placeholder_pass: "Password"
-        },
-        en: {
-            login_title: "Sign In",
-            btn_login: "Login",
-            forgot_password: "Forgot password?",
-            placeholder_email: "Your Email",
-            placeholder_pass: "Your Password"
-        }
-    };
-
-    function translateUI(lang) {
-        // Traduzione testi
-        document.querySelector('h2').innerText = translations[lang].login_title;
-        document.querySelector('button').innerText = translations[lang].btn_login;
-        
-        // Traduzione link password dimenticata
-        const forgotLink = document.querySelector('a[onclick="forgotPassword()"]');
-        if(forgotLink) forgotLink.innerText = translations[lang].forgot_password;
-
-        // Traduzione Placeholders
-        document.getElementById('email').placeholder = translations[lang].placeholder_email;
-        document.getElementById('password').placeholder = translations[lang].placeholder_pass;
-        
-        // Salva lingua
-        localStorage.setItem('prefLang', lang);
-    }
-
-    // Carica lingua salvata all'avvio
-    window.onload = () => {
-        const savedLang = localStorage.getItem('prefLang') || 'it';
-        translateUI(savedLang);
-    };
-</script>
 </body>
 </html>
