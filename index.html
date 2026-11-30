@@ -206,97 +206,23 @@ footer {
 }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
+.download-section { margin-bottom: 14px; }
+.download-section a {
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(15, 76, 129, 0.35);
+}
+.download-section a:hover { border-bottom-color: var(--primary); }
+
 /* ---------- Selezione materia ---------- */
-.filter-container { text-align: left; padding: 4px 0 8px; color: var(--ink); }
-.filter-container label { font-weight: 600; font-size: 1.05rem; color: var(--ink); margin: 0; }
-.subject-select-hidden { display: none; }
-
-/* Random 120: riga compatta e discreta allineata al resto */
-.random-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    width: 100%;
-    padding: 11px 16px;
-    text-align: left;
-    cursor: pointer;
-    background: var(--paper-2);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--primary);
-    border-radius: 4px;
+.filter-container {
+    text-align: center;
+    padding: 20px 0 8px;
     color: var(--ink);
-    transition: background 0.15s, border-color 0.15s;
 }
-.random-card:hover { background: #eef4fa; border-color: var(--primary); }
-.random-main { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
-.random-kicker { display: none; }
-.random-title { font-size: 0.95rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
-.random-desc { font-size: 0.88rem; color: var(--muted); }
-.random-chips { display: none; }
-.random-go { flex: 0 0 auto; font-size: 0.88rem; font-weight: 600; color: var(--primary); white-space: nowrap; }
-
-.or-divider { display: flex; align-items: center; gap: 12px; margin: 16px 0 12px; color: var(--muted); font-size: 0.82rem; }
-.or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-
-.subject-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.subject-toolbar .search-button-link { margin: 0; }
-.subject-toolbar .search-button-link button { height: 38px; margin: 0; }
-
-.group-title { margin: 16px 0 8px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
-.subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
-.subject-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 12px 34px 12px 14px;
-    text-align: left;
-    background: #fff;
-    border: 1px solid #aeb9c6;
-    border-radius: 4px;
-    color: var(--ink);
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
-}
-.subject-card::after { content: '›'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--primary); transition: transform 0.15s; }
-.subject-card:hover { background: #eef4fa; border-color: var(--primary); }
-.subject-card:hover::after { transform: translate(3px, -50%); }
-.subject-name { font-weight: 600; font-size: 0.98rem; }
-.subject-count { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-/* Scelta della modalità (dopo la materia) */
-.mode-select-screen { display: flex; flex-direction: column; gap: 14px; padding: 4px 0 8px; }
-.mode-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.back-link { padding: 8px 14px; background: #fff; color: var(--primary); border: 1px solid var(--primary); border-radius: 4px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s; }
-.back-link:hover { background: var(--primary); color: #fff; }
-.mode-subject { display: flex; flex-direction: column; }
-.mode-subject-name { font-size: 1.25rem; font-weight: 700; }
-.mode-subject-count { font-size: 0.85rem; color: var(--muted); }
-.mode-select-screen h3 { margin: 6px 0 0; font-size: 1rem; font-weight: 600; color: var(--ink); }
-.mode-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.mode-card {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 18px;
-    text-align: left;
-    background: #fff;
-    border: 1px solid #aeb9c6;
-    border-top: 4px solid var(--primary);
-    border-radius: 4px;
-    color: var(--ink);
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
-}
-.mode-card.exam { border-top-color: var(--ink); }
-.mode-card:hover:not(:disabled) { background: #eef4fa; border-color: var(--primary); }
-.mode-card-title { font-size: 1.15rem; font-weight: 700; }
-.mode-card-desc { font-size: 0.92rem; color: var(--muted); }
-.mode-card:disabled { background: var(--paper-2); border-top-color: var(--line); cursor: not-allowed; opacity: 0.7; }
-@media (max-width: 640px) {
-    .mode-cards { grid-template-columns: 1fr; }
-}
+.filter-container label { font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-right: 8px; }
 
 select, #subject-select {
     appearance: none;
@@ -360,9 +286,14 @@ select, #subject-select {
 .mode-selection-container button:first-of-type { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
 .mode-selection-container button:first-of-type:hover { background: var(--primary-dark); }
 
+#examModeButton { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+#examModeButton:hover:not(:disabled) { background: var(--primary); color: #fff; }
+
 .mode-selection-container button:disabled { background: var(--paper-2); color: #8d99a7; border-color: var(--line); cursor: not-allowed; }
 
 /* ---------- Modalità Random 120 ---------- */
+#randomModeButton { background: #fff; color: #8a5300; border: 1px solid #c98600; }
+#randomModeButton:hover { background: #8a5300; color: #fff; border-color: #8a5300; }
 
 #random-db-container button { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
 #random-db-container button:hover:not(:disabled) { background: var(--primary); color: #fff; }
@@ -406,6 +337,7 @@ select, #subject-select {
     transition: opacity 0.2s;
 }
 .flag-icon:hover { opacity: 1; }
+
 
 /* ---------- Allegati automatici ---------- */
 .attachments { display: flex; flex-direction: column; gap: 12px; margin: 0 0 14px; }
@@ -763,7 +695,7 @@ select, #subject-select {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
-    .quiz-container { padding: 18px 16px; width: 96%; margin: 60px 0 70px; max-height: calc(100vh - 140px); }
+    .quiz-container { padding: 18px 16px; width: 96%; max-height: calc(100vh - 70px); }
     .question { font-size: 1.1rem; }
     #subject-select { min-width: 0; width: 100%; }
     .filter-container label { display: block; margin: 0 0 6px; }
@@ -785,8 +717,10 @@ select, #subject-select {
     </a>
 </div>
 
+<div id="language-switcher" style="position: fixed; top: 20px; right: 20px; ...">
+    </div>
   <div id="language-switcher" style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; gap: 15px; background: rgba(30, 41, 59, 0.8); padding: 10px 15px; border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
-    
+
     <img src="https://flagcdn.com/w40/it.png" 
          onclick="translateUI('it')" 
          alt="Italiano" 
@@ -812,6 +746,7 @@ select, #subject-select {
 
     <div id="login" class="login-container">
         <div class="login-box">
+            <img src="https://i.ibb.co/7d1dv94j/Senza-titolo-2.jpg alt="Logo sito quiz ppl"/>
             <img src="https://i.ibb.co/7d1dv94j/Senza-titolo-2.jpg" alt="Logo sito quiz ppl"/>
             <h2>Login</h2>
             <input type="text" id="username" placeholder="Email" />
@@ -842,10 +777,15 @@ select, #subject-select {
 </div>
     </div>
     <div id="quiz-section" class="quiz-container" style="display: none;">
+        <div class="download-section">
+            <a href="https://drive.google.com/file/d/1Q_-1z_xR2OjHL8st6d3wFzQWgWHZVSCZ/view?usp=drive_link">
+                <span class="download-icon">📖</span> Allegati Quiz - Quiz attachments
+            </a>
+        </div>
         <div id="filter-and-mode-selection">
             <div class="filter-container">
-                <!-- Menu a tendina nascosto: resta come sorgente dati per il resto del codice -->
-                <select id="subject-select" class="subject-select-hidden" aria-hidden="true" tabindex="-1">
+                <label for="subject-select">Seleziona la materia: </label>
+                <select id="subject-select">
                     <option value="">Seleziona qui la materia ➡️</option>
                     <option value="Regolamentazione">Regolamentazione</option>
                     <option value="Principi del Volo">Principi del Volo</option>
@@ -867,74 +807,17 @@ select, #subject-select {
                     <option value="Flight Performance and Planning">Flight Performance and Planning</option>
                     <option value="Human Performance">Human Performance</option>
 </select>
-
-                <!-- Random 120: riga compatta, pesca da tutte le materie -->
-                <button type="button" class="random-card" id="random120-card" onclick="chooseRandomDatabase()">
-                    <span class="random-main">
-                        <span class="random-kicker" id="rnd-kicker">Simulazione d'esame</span>
-                        <span class="random-title">RANDOM 120</span>
-                        <span class="random-desc" id="rnd-desc">120 domande casuali da tutte le materie · 120 minuti · correzione finale</span>
-                        <span class="random-chips"><span id="rnd-chip-q">120 domande</span><span id="rnd-chip-t">120 minuti</span><span id="rnd-chip-all">Tutte le materie</span></span>
-                    </span>
-                    <span class="random-go" id="rnd-go">Avvia →</span>
-                </button>
-
-                <div class="or-divider"><span id="or-text">oppure esercitati su una singola materia</span></div>
-
-                <div class="subject-toolbar">
-                    <label for="subject-select">Seleziona la materia: </label>
-                    <a href="https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/cerca" target="_blank" class="search-button-link">
-                        <button>Ricerca Domande 🔍</button>
-                    </a>
-                </div>
-
-                <h4 class="group-title" id="grp-it">Database italiano</h4>
-                <div class="subject-grid">
-                        <button type="button" class="subject-card" onclick="selectSubject('Regolamentazione')"><span class="subject-name">Regolamentazione</span><span class="subject-count" data-subject="Regolamentazione">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Principi del Volo')"><span class="subject-name">Principi del Volo</span><span class="subject-count" data-subject="Principi del Volo">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Nozioni generali')"><span class="subject-name">Nozioni generali</span><span class="subject-count" data-subject="Nozioni generali">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Comunicazioni ita')"><span class="subject-name">Comunicazioni ita</span><span class="subject-count" data-subject="Comunicazioni ita">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Comunicazioni ing')"><span class="subject-name">Comunicazioni ing</span><span class="subject-count" data-subject="Comunicazioni ing">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Navigazione')"><span class="subject-name">Navigazione</span><span class="subject-count" data-subject="Navigazione">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Meteorologia')"><span class="subject-name">Meteorologia</span><span class="subject-count" data-subject="Meteorologia">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Procedure operative')"><span class="subject-name">Procedure operative</span><span class="subject-count" data-subject="Procedure operative">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Prestazioni e Pianificazione')"><span class="subject-name">Prestazioni e Pianificazione</span><span class="subject-count" data-subject="Prestazioni e Pianificazione">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Fattore umano')"><span class="subject-name">Fattore umano</span><span class="subject-count" data-subject="Fattore umano">…</span></button>
-                </div>
-
-                <h4 class="group-title" id="grp-en">Database inglese</h4>
-                <div class="subject-grid">
-                        <button type="button" class="subject-card" onclick="selectSubject('Air Law')"><span class="subject-name">Air Law</span><span class="subject-count" data-subject="Air Law">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Principle of Flight')"><span class="subject-name">Principle of Flight</span><span class="subject-count" data-subject="Principle of Flight">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Aircraft General Knowledge')"><span class="subject-name">Aircraft General Knowledge</span><span class="subject-count" data-subject="Aircraft General Knowledge">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Communication')"><span class="subject-name">Communication</span><span class="subject-count" data-subject="Communication">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Navigation')"><span class="subject-name">Navigation</span><span class="subject-count" data-subject="Navigation">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Meteorology')"><span class="subject-name">Meteorology</span><span class="subject-count" data-subject="Meteorology">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Operational procedures')"><span class="subject-name">Operational procedures</span><span class="subject-count" data-subject="Operational procedures">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Flight Performance and Planning')"><span class="subject-name">Flight Performance and Planning</span><span class="subject-count" data-subject="Flight Performance and Planning">…</span></button>
-                        <button type="button" class="subject-card" onclick="selectSubject('Human Performance')"><span class="subject-name">Human Performance</span><span class="subject-count" data-subject="Human Performance">…</span></button>
-                </div>
-            </div>
-            <!-- Scelta della modalità (Studio/Esame) dopo aver scelto la materia -->
-            <div id="mode-selection-container" class="mode-select-screen" style="display: none;">
-                <div class="mode-head">
-                    <button type="button" id="mode-back-btn" class="back-link" onclick="backToSubjects()">← Cambia materia</button>
-                    <div class="mode-subject">
-                        <span id="mode-subject-name" class="mode-subject-name"></span>
-                        <span id="mode-subject-count" class="mode-subject-count"></span>
-                    </div>
-                </div>
+        <a href="https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/cerca"=quiz+ppl+domanda" target="_blank" class="search-button-link">
+        <a href="https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/cerca" target="_blank" class="search-button-link">
+            <button>Ricerca Domande 🔍</button>
+        </a>
+    </div>
+            <!-- Nuova sezione per la selezione della modalità (Studio/Esame) -->
+            <div id="mode-selection-container" class="mode-selection-container" style="display: none;">
                 <h3>Scegli la modalità:</h3>
-                <div class="mode-cards">
-                    <button type="button" class="mode-card" onclick="startQuiz('study')">
-                        <span class="mode-card-title" id="study-title">Modalità Studio 📖</span>
-                        <span class="mode-card-desc" id="study-desc">Tutte le domande della materia, con correzione immediata dopo ogni risposta.</span>
-                    </button>
-                    <button type="button" class="mode-card exam" id="examModeButton" onclick="startQuiz('exam')">
-                        <span class="mode-card-title" id="exam-title">Modalità Esame 🎓</span>
-                        <span class="mode-card-desc" id="exam-desc">Domande a caso come all'esame, correzione solo alla fine.</span>
-                    </button>
-                </div>
+                <button onclick="startQuiz('study')">Modalità Studio 📖</button>
+                <button id="examModeButton" onclick="startQuiz('exam')">Modalità Esame 🎓</button>
+                <button id="randomModeButton" onclick="chooseRandomDatabase()">Random 120 ⏱️</button>
             </div>
             <!-- Scelta del database per la modalità Random 120 -->
             <div id="random-db-container" class="mode-selection-container" style="display: none;">
@@ -997,8 +880,11 @@ select, #subject-select {
     <!-- Modale per le notifiche di aggiornamento -->
     <div id="update-notification-modal" class="update-modal">
         <div class="update-modal-content">
+            <h3>Versione 1.4.0 </h3>
+           
             <h3>Novità / What's new</h3>
             <ul>
+                <li>Nuova grafica - New layout - Nov 2026 </li>
                 <li>
                     <strong>Salvataggio risultati:</strong> ora disponibile nella sezione <strong>ACCOUNT</strong>.<br>
                     <strong>Results saving:</strong> now available in the <strong>ACCOUNT</strong> section.
@@ -1012,6 +898,7 @@ select, #subject-select {
                     <strong>Updated design:</strong> refreshed interface.
                 </li>
             </ul>
+            <button onclick="closeUpdateNotification()">Ho capito!</button>
             <button onclick="closeUpdateNotification()">OK</button>
         </div>
     </div>
@@ -1019,6 +906,7 @@ select, #subject-select {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
     <script>
         // Data dell'ultimo aggiornamento dell'applicazione (modifica questa data ad ogni aggiornamento significativo)
+        const LAST_APP_UPDATE_DATE = '2026-04-01'; // Formato YYYY-MM-DD
         const LAST_APP_UPDATE_DATE = '2026-11-29'; // Formato YYYY-MM-DD
 
         // Costanti per il numero di domande in modalità esame per ogni materia
@@ -1041,6 +929,7 @@ select, #subject-select {
             "Meteorology": 20,
             "Flight Performance and Planning": 12,
             "Human Performance": 12,
+            "Operational procedure": 8
             "Operational procedures": 8
         };
 
@@ -1057,21 +946,21 @@ select, #subject-select {
         // Firebase richiede un formato email. 
         // Se l'allievo scrive "mario", noi lo trasformiamo in "mario@varese.it" automaticamente.
         const email = userField.includes("@") ? userField : userField + "@varese.it";
-        
+
         // Chiamata a Firebase
         await firebase.auth().signInWithEmailAndPassword(email, passField);
-        
+
         // Se il login ha successo, eseguiamo le tue funzioni originali per mostrare il quiz
         document.getElementById('login').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
         document.getElementById('account-chip').style.display = 'flex';
-        
+
         // Carica i dati e mostra la notifica (le tue funzioni originali)
         loadCSVData();
         if (typeof showUpdateNotification === "function") {
             showUpdateNotification();
         }
-        
+
     } catch (error) {
         // Se le credenziali non esistono su Firebase Console
         errorMsg.style.display = 'block';
@@ -1098,6 +987,7 @@ select, #subject-select {
 
             // Se l'utente non ha mai visto la notifica o l'app è stata aggiornata dopo l'ultima visualizzazione
             if (!lastSeenUpdate || new Date(lastSeenUpdate) < new Date(LAST_APP_UPDATE_DATE)) {
+                document.getElementById('last-app-update-date-display').textContent = new Date(LAST_APP_UPDATE_DATE).toLocaleDateString('it-IT');
                 document.getElementById('update-notification-modal').style.display = 'flex'; // Mostra il modal
             }
         }
@@ -1108,6 +998,7 @@ select, #subject-select {
         }
 
 
+       // Quiz functionality
 // Quiz functionality
 let quizData = [];
 let filteredData = []; // Le domande effettivamente usate nel quiz corrente
@@ -1256,45 +1147,6 @@ document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape') closeLightbox();
 });
 
-// ---------- Schermata iniziale: materie e modalità ----------
-// Il menu a tendina nascosto (#subject-select) resta la fonte dati: le card lo aggiornano e il resto del codice non cambia.
-function selectSubject(value) {
-    subjectSelect.value = value;
-    subjectSelect.dispatchEvent(new Event('change'));
-}
-
-function backToSubjects() {
-    subjectSelect.value = '';
-    subjectSelect.dispatchEvent(new Event('change'));
-}
-
-// Numero di domande su ogni card (si aggiorna quando il foglio è caricato)
-function renderSubjectCounts() {
-    const t = T();
-    const counts = {};
-    quizData.forEach(q => { if (q.subject) counts[q.subject] = (counts[q.subject] || 0) + 1; });
-    document.querySelectorAll('.subject-count').forEach(el => {
-        const n = counts[el.dataset.subject];
-        el.textContent = n ? t.subjQuestions.replace('{n}', n) : '…';
-    });
-}
-
-// Intestazione e descrizioni della schermata "Scegli la modalità"
-function updateModeScreen() {
-    const subject = subjectSelect.value;
-    if (!subject) return;
-    const t = T();
-    const n = quizData.filter(q => q.subject === subject).length;
-    document.getElementById('mode-subject-name').textContent = subject;
-    document.getElementById('mode-subject-count').textContent = n ? t.subjQuestions.replace('{n}', n) : '';
-    document.getElementById('study-desc').textContent = t.studyDesc;
-    const examCount = EXAM_QUESTION_COUNTS[subject];
-    document.getElementById('exam-desc').textContent = examCount
-        ? t.examDesc.replace('{n}', n > 0 ? Math.min(examCount, n) : examCount)
-        : t.examNone;
-}
-subjectSelect.addEventListener('change', updateModeScreen);
-
 // ---------- Modalità RANDOM 120 ----------
 const RANDOM_QUESTION_COUNT = 120;
 const RANDOM_TIME_LIMIT_SEC = 120 * 60; // 120 minuti
@@ -1303,27 +1155,20 @@ let timerInterval = null;
 let timerDeadline = 0;
 let timeUp = false;
 
-// Il database inglese ha i numeri domanda che iniziano con #E (es. #E1047)
+// Il database inglese ha i numeri domanda con la E davanti (es. E0001)
 function isEnglishQuestion(q) {
-    return /^#?\s*E\d*/i.test(String(q.questionNumber || '').trim());
+    return /^E/i.test(String(q.questionNumber).trim());
 }
 
 // Domande valide del database scelto (tutte le materie)
 function getRandomPool(db) {
-    const validSubjects = new Set(
-        Array.from(subjectSelect.options)
-            .map(o => o.value.trim().toLowerCase())
-            .filter(Boolean)
+    const validSubjects = new Set(Array.from(subjectSelect.options).map(o => o.value).filter(Boolean));
+    return quizData.filter(q =>
+        validSubjects.has(q.subject) &&
+        q.question &&
+        q.options.length >= 2 &&
+        (db === 'both' || (db === 'en') === isEnglishQuestion(q))
     );
-    return quizData.filter(q => {
-        const subj = String(q.subject || '').trim().toLowerCase();
-        const qNum = String(q.questionNumber || '').trim();
-        if (!qNum || !validSubjects.has(subj) || !q.question || q.options.length < 2) {
-            return false;
-        }
-        const isEn = isEnglishQuestion(q);
-        return db === 'both' || (db === 'en' && isEn) || (db === 'it' && !isEn);
-    });
 }
 
 function refreshRandomDbLabels() {
@@ -1338,16 +1183,14 @@ function refreshRandomDbLabels() {
 }
 
 function chooseRandomDatabase() {
-    document.querySelector('.filter-container').style.display = 'none';
     document.getElementById('mode-selection-container').style.display = 'none';
     document.getElementById('random-db-container').style.display = 'flex';
     refreshRandomDbLabels();
 }
 
 function backToModes() {
-    // torna alla schermata iniziale (Random 120 si avvia da lì, senza scegliere una materia)
     document.getElementById('random-db-container').style.display = 'none';
-    document.querySelector('.filter-container').style.display = 'block';
+    document.getElementById('mode-selection-container').style.display = 'flex';
 }
 
 function startRandomQuiz(db) {
@@ -1419,6 +1262,7 @@ function loadCSVData() {
                 correct: row[5],
                 questionNumber: row[6],
                 subject: row[7], // Aggiungi la materia
+                updateDate: row[8] //colonna I: data di aggiornamento della domanda
                 updateDate: row[8] // colonna I: data di aggiornamento della domanda
             }));
 
@@ -1438,7 +1282,6 @@ function loadCSVData() {
                     option.textContent = `${subject} (${subjectCounts[subject]})`;
                 }
             });
-            renderSubjectCounts();
         }
     });
 }
@@ -1477,6 +1320,7 @@ function handleSubjectSelection() {
 subjectSelect.addEventListener('change', handleSubjectSelection);
 
 // Funzione per avviare il quiz in base alla modalità selezionata
+function startQuiz(mode) {
 function startQuiz(mode, customPool) {
     quizMode = mode; // Imposta la modalità del quiz
     stopTimer();
@@ -1487,8 +1331,10 @@ function startQuiz(mode, customPool) {
     document.getElementById('quiz').style.display = 'block'; // Mostra il quiz
 
     // Prepara il pool di domande per la materia selezionata
+    let questionsPool = quizData.filter(question => question.subject === currentQuizSubject);
     let questionsPool = customPool || quizData.filter(question => question.subject === currentQuizSubject);
 
+    if (quizMode === 'exam') {
     if (quizMode === 'random') {
         filteredData = questionsPool; // già mescolate e limitate a 120
     } else if (quizMode === 'exam') {
@@ -1560,14 +1406,14 @@ function showQuestion() {
         currentQuestion.shuffledOptions = shuffledOptions;
         currentQuestion.correctAnswerIndexAfterShuffle = newCorrectIndex;
     }
-    
+
     // Controlla lo stato di risposta
     const userAnswer = userAnswers[currentQuestionIndex];
 
     shuffledOptions.forEach((option, index) => {
         const button = document.createElement('button');
         button.innerHTML = `<span class="letter">${letters[index]}</span> ${option}`;
-        
+
         // Per la modalità studio, i pulsanti devono essere disabilitati se è stata data una risposta
         const isAnsweredStudy = quizMode === 'study' && userAnswer !== undefined;
 
@@ -1585,7 +1431,7 @@ function showQuestion() {
             // Modalità Esame o Studio (non ancora risposto/risposta modificabile): Evidenzia la risposta selezionata
             button.classList.add('selected-exam-answer');
         }
-        
+
         // Assegna l'handler click. In modalità esame, si può sempre rispondere.
         if (!isAnsweredStudy) {
             button.onclick = () => checkAnswer(index, newCorrectIndex, shuffledOptions);
@@ -1596,7 +1442,7 @@ function showQuestion() {
 
     // Aggiorna il numero delle domande risposte
     answeredQuestions.textContent = answeredQuestionsStatus.filter(a => a !== undefined).length;
-    
+
     // In modalità studio, aggiorna i contatori. In modalità esame, no.
     if (quizMode === 'study') {
         correctAnswersElement.textContent = correctAnswers;
@@ -1688,7 +1534,7 @@ function toggleFlag(event) { // Aggiunto 'event' come parametro
     // Aggiorna il contatore delle domande flaggate
     updateFlaggedCount();
     updateNavigator();
-    
+
     // In modalità studio, se la domanda non è ancora stata risposta, passa alla prossima domanda
     if (quizMode === 'study' && userAnswers[currentQuestionIndex] === undefined) {
         setTimeout(nextQuestion, 500); // Aggiunge un piccolo delay prima di passare alla domanda successiva
@@ -1707,7 +1553,7 @@ function updateFlaggedCount() {
 function updateProgress() {
     answeredQuestions.textContent = userAnswers.filter(a => a !== undefined).length; // Conteggia solo le risposte date
     totalQuestions.textContent = filteredData.length; // Totale delle domande filtrate
-    
+
     // Aggiorna i contatori di corrette/errate solo in modalità studio
     if (quizMode === 'study') {
         correctAnswersElement.textContent = correctAnswers;
@@ -1732,14 +1578,14 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
 
     // Rimuove e riapplica la classe di selezione per permettere il cambio di risposta (Modalità Esame)
     buttons.forEach(button => button.classList.remove('selected-exam-answer', 'correct', 'incorrect'));
-    
+
     const currentSubject = currentQuestion.subject;
 
     // In modalità studio: Logica di correzione, disabilitazione e avanzamento immediato
     if (quizMode === 'study') {
         // Disabilita tutti i pulsanti delle opzioni non appena si risponde
         buttons.forEach(button => button.disabled = true);
-        
+
         if (!subjectResults[currentSubject]) {
             subjectResults[currentSubject] = { correct: 0, wrong: 0, total: 0 };
         }
@@ -1755,7 +1601,7 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
             subjectResults[currentSubject].wrong++;
             buttons[selectedIndex].classList.add('incorrect');
             buttons[newCorrectIndex].classList.add('correct'); // Evidenzia la corretta
-            
+
             // Aggiungi i dettagli della domanda errata (solo se è sbagliata in studio)
             incorrectQuestionDetails.push({
                 questionNumber: currentQuestion.questionNumber,
@@ -1766,7 +1612,7 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
                 options: shuffledOptions
             });
         }
-        
+
         // Se la domanda era flaggata, rimuovi il flag (solo se è stata data una risposta)
         if (flaggedQuestions.includes(currentQuestionIndex)) {
              flaggedQuestions = flaggedQuestions.filter(index => index !== currentQuestionIndex);
@@ -1779,13 +1625,13 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
         if (selectedIndex === newCorrectIndex) {
             setTimeout(nextQuestion, 1000); 
         }
-        
+
     } else { // Modalità esame: Registra solo la selezione senza correzione
         // Evidenzia la nuova risposta selezionata
         buttons[selectedIndex].classList.add('selected-exam-answer');
-        
+
         // Se la domanda era flaggata, *non* rimuovere il flag (non è stata "risolta")
-        
+
         updateProgress(); // Aggiorna il navigatore per mostrare che la domanda è stata risposto (pallino blu)
         updateNavigator(); 
     }
@@ -1814,12 +1660,13 @@ function finishQuiz() {
     const totalTimeFormatted = `${minutes} minuti e ${seconds} secondi`;
 
     // *** NUOVA LOGICA: Ricalcola i risultati COMPLETI alla fine solo in modalità esame ***
+    if (quizMode === 'exam') {
     if (quizMode === 'exam' || quizMode === 'random') {
         correctAnswers = 0;
         wrongAnswers = 0;
         subjectResults = {};
         incorrectQuestionDetails = [];
-        
+
         filteredData.forEach((q, index) => {
             const userAnswer = userAnswers[index];
             if (userAnswer !== undefined) {
@@ -1828,7 +1675,7 @@ function finishQuiz() {
                     subjectResults[currentSubject] = { correct: 0, wrong: 0, total: 0 };
                 }
                 subjectResults[currentSubject].total++;
-                
+
                 // Confronta la risposta dell'utente con l'indice corretto salvato (che è già rimescolato)
                 if (userAnswer === q.correctAnswerIndexAfterShuffle) {
                     correctAnswers++;
@@ -1854,8 +1701,10 @@ function finishQuiz() {
     const displayTotal = filteredData.length;
     const percentage = displayTotal > 0 ? Math.round((correctAnswers / displayTotal) * 100) : 0;
 
+    // Nascondi il quiz e la sezione download, mostra i risultati
     // Nascondi il quiz, mostra i risultati
     document.getElementById('quiz').style.display = 'none';
+    document.querySelector('.download-section').style.display = 'none';
     document.getElementById('result').style.display = 'block';
 
     lastResult = {
@@ -1863,9 +1712,11 @@ function finishQuiz() {
         wrong: wrongAnswers,
         total: displayTotal,
         percentage: percentage,
+        seconds: totalTimeSeconds,
         seconds: quizMode === 'random' ? Math.min(totalTimeSeconds, RANDOM_TIME_LIMIT_SEC) : totalTimeSeconds,
         subject: currentQuizSubject,
         mode: quizMode,
+        errors: incorrectQuestionDetails.slice().sort((x, y) => x.questionNumber - y.questionNumber)
         db: randomDb,
         timeUp: timeUp,
         errors: incorrectQuestionDetails.slice().sort((x, y) => String(x.questionNumber).localeCompare(String(y.questionNumber), undefined, { numeric: true }))
@@ -1888,6 +1739,9 @@ function resetQuiz() {
     // Nasconde il quiz e i risultati
     document.getElementById('quiz').style.display = 'none';
     document.getElementById('result').style.display = 'none';
+
+    // Mostra di nuovo la sezione degli allegati
+    document.querySelector('.download-section').style.display = 'block';
 
     // Nascondi la selezione modalità
     document.getElementById('mode-selection-container').style.display = 'none';
@@ -1922,7 +1776,7 @@ function resetQuiz() {
     incorrectQuestionDetails = []; // Reset dei dettagli delle domande errate
     quizMode = 'study'; // Reset della modalità a studio
     startTime = Date.now(); // Reset del timer
-    
+
     // Ripulisce i dati di rimescolamento sulle domande per il prossimo quiz
     quizData = quizData.map(q => {
         delete q.shuffledOptions;
@@ -2234,6 +2088,7 @@ function renderResult() {
     const unanswered = Math.max(0, r.total - r.correct - r.wrong);
     const pass = r.percentage >= 80;
     const avg = r.total > 0 ? Math.round(r.seconds / r.total) : 0;
+    const modeLabel = r.mode === 'exam' ? t.examBtn.replace(/\s*\S+$/, '') : t.studyBtn.replace(/\s*\S+$/, '');
     const modeBtn = r.mode === 'exam' ? t.examBtn : (r.mode === 'random' ? t.randomBtn : t.studyBtn);
     const modeLabel = modeBtn.replace(/\s*\S+$/, '');
     const dbKey = { it: 'dbIt', en: 'dbEn', both: 'dbBoth' }[r.db];
@@ -2242,6 +2097,7 @@ function renderResult() {
     document.getElementById('result-message').innerHTML = `
         <div class="result-banner ${pass ? 'passed' : 'not-passed'}">
             <div class="result-outcome">${pass ? t.resPassed : t.resFailed}</div>
+            <div class="result-sub">${r.subject} - ${modeLabel}</div>
             <div class="result-sub">${subLine}</div>
             <div class="result-sub">${t.resPassMark}</div>
             ${r.timeUp ? `<div class="result-sub">${t.resTimeUp}</div>` : ''}
@@ -2308,20 +2164,6 @@ const dictionary = {
         correct: "Corrette:",
         wrong: "Errate:",
         flagged: "Evidenziate:",
-        rndKicker: "Simulazione d'esame",
-        rndDesc: "120 domande casuali da tutte le materie · 120 minuti · correzione finale",
-        rndChipQ: "120 domande",
-        rndChipT: "120 minuti",
-        rndChipAll: "Tutte le materie",
-        rndGo: "Avvia →",
-        orText: "oppure esercitati su una singola materia",
-        grpIt: "Database italiano",
-        grpEn: "Database inglese",
-        subjQuestions: "{n} domande",
-        modeBack: "← Cambia materia",
-        studyDesc: "Tutte le domande della materia, con correzione immediata dopo ogni risposta.",
-        examDesc: "{n} domande a caso come all'esame, correzione solo alla fine.",
-        examNone: "Non disponibile per questa materia.",
         randomBtn: "Random 120 ⏱️",
         randomTitle: "Da quale database vuoi pescare le domande?",
         randomInfo: "120 domande in 120 minuti, correzione solo alla fine",
@@ -2415,20 +2257,6 @@ const dictionary = {
         correct: "Correct:",
         wrong: "Wrong:",
         flagged: "Flagged:",
-        rndKicker: "Exam simulation",
-        rndDesc: "120 random questions across all subjects · 120 minutes · final grading",
-        rndChipQ: "120 questions",
-        rndChipT: "120 minutes",
-        rndChipAll: "All subjects",
-        rndGo: "Start →",
-        orText: "or practice a single subject",
-        grpIt: "Italian database",
-        grpEn: "English database",
-        subjQuestions: "{n} questions",
-        modeBack: "← Change subject",
-        studyDesc: "All questions of the subject, with immediate feedback after each answer.",
-        examDesc: "{n} random questions like the real exam, answers revealed at the end.",
-        examNone: "Not available for this subject.",
         randomBtn: "Random 120 ⏱️",
         randomTitle: "Which database do you want to draw the questions from?",
         randomInfo: "120 questions in 120 minutes, answers revealed at the end",
@@ -2507,7 +2335,7 @@ const dictionary = {
 function translateUI(lang) {
     const t = dictionary[lang];
     currentLang = lang;
-    
+
     // Traduzione Login
     if(document.querySelector("#login h2")) document.querySelector("#login h2").textContent = t.loginTitle;
     if(document.getElementById("username")) document.getElementById("username").placeholder = t.userPh;
@@ -2522,22 +2350,8 @@ function translateUI(lang) {
 
     // Traduzione Modalità
     const mH3 = document.querySelector("#mode-selection-container h3"); if(mH3) mH3.textContent = t.modeTitle;
-    document.getElementById("study-title").textContent = t.studyBtn;
-    document.getElementById("exam-title").textContent = t.examBtn;
-    document.getElementById("mode-back-btn").textContent = t.modeBack;
-    updateModeScreen();
-
-    // Traduzione schermata iniziale (Random 120 e materie)
-    document.getElementById("rnd-kicker").textContent = t.rndKicker;
-    document.getElementById("rnd-desc").textContent = t.rndDesc;
-    document.getElementById("rnd-chip-q").textContent = t.rndChipQ;
-    document.getElementById("rnd-chip-t").textContent = t.rndChipT;
-    document.getElementById("rnd-chip-all").textContent = t.rndChipAll;
-    document.getElementById("rnd-go").textContent = t.rndGo;
-    document.getElementById("or-text").textContent = t.orText;
-    document.getElementById("grp-it").textContent = t.grpIt;
-    document.getElementById("grp-en").textContent = t.grpEn;
-    renderSubjectCounts();
+    const stdBtn = document.querySelector("#mode-selection-container button:first-of-type"); if(stdBtn) stdBtn.innerHTML = t.studyBtn;
+    const exBtn = document.getElementById("examModeButton"); if(exBtn) exBtn.innerHTML = t.examBtn;
 
     // Traduzione Bottoni Quiz
     if(document.getElementById("prev")) document.getElementById("prev").textContent = t.prev;
@@ -2552,6 +2366,7 @@ function translateUI(lang) {
     updateFlaggedCount();
 
     // Traduzione modalità Random 120
+    document.getElementById("randomModeButton").textContent = t.randomBtn;
     document.getElementById("random-db-title").textContent = t.randomTitle;
     document.getElementById("random-db-info").textContent = t.randomInfo;
     document.getElementById("timer-label").textContent = t.timerLabel;
@@ -2578,5 +2393,103 @@ function translateUI(lang) {
     ">
         © 2025 by A.D per Aeroclub di Varese. Tutti i diritti riservati. Le informazioni e i contenuti di questo quiz sono protetti da copyright. - IP monitorati per scopi di sicurezza - .
     </footer>
+    <script>
+    // 1. CONFIGURAZIONE FIREBASE (Usa le tue credenziali)
+    const firebaseConfig = {
+        apiKey: "AIzaSyDqy6CFoufHVlqT94GdurCMzcmPFv-VprM",
+        authDomain: "quiz-ppl-varese.firebaseapp.com",
+        projectId: "quiz-ppl-varese",
+        storageBucket: "quiz-ppl-varese.firebasestorage.app",
+        messagingSenderId: "784406293571",
+        appId: "1:784406293571:web:dd28c5574910502891b8f6"
+    };
+    
+    // Inizializza Firebase
+    if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+    }
+    const auth = firebase.auth();
+
+    // 2. LOGICA DI LOGIN
+    async function login() {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const errorDiv = document.getElementById('error-message');
+
+        if (!email || !password) {
+            errorDiv.innerText = "Inserisci email e password.";
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        try {
+            await auth.signInWithEmailAndPassword(email, password);
+            // Reindirizza alla dashboard o ai quiz dopo il login
+            window.location.href = "dashboard.html"; 
+        } catch (error) {
+            console.error("Errore login:", error);
+            errorDiv.style.display = 'block';
+            errorDiv.innerText = "Email o password errati.";
+        }
+    }
+
+    // 3. RECUPERO PASSWORD
+    async function forgotPassword() {
+        const email = document.getElementById('email').value.trim();
+
+        if (!email || !email.includes("@")) {
+            alert("Inserisci un'email valida nel campo sopra per resettare la password.");
+            return;
+        }
+
+        try {
+            await auth.sendPasswordResetEmail(email);
+            alert("Email di reset inviata! Controlla la tua posta.");
+        } catch (error) {
+            alert("Errore: " + error.message);
+        }
+    }
+
+    // 4. SISTEMA DI TRADUZIONE
+    const translations = {
+        it: {
+            login_title: "Login",
+            btn_login: "Accedi",
+            forgot_password: "Password dimenticata? / Forgot password?",
+            placeholder_email: "Email",
+            placeholder_pass: "Password"
+        },
+        en: {
+            login_title: "Sign In",
+            btn_login: "Login",
+            forgot_password: "Forgot password?",
+            placeholder_email: "Your Email",
+            placeholder_pass: "Your Password"
+        }
+    };
+
+    function translateUI(lang) {
+        // Traduzione testi
+        document.querySelector('h2').innerText = translations[lang].login_title;
+        document.querySelector('button').innerText = translations[lang].btn_login;
+        
+        // Traduzione link password dimenticata
+        const forgotLink = document.querySelector('a[onclick="forgotPassword()"]');
+        if(forgotLink) forgotLink.innerText = translations[lang].forgot_password;
+
+        // Traduzione Placeholders
+        document.getElementById('email').placeholder = translations[lang].placeholder_email;
+        document.getElementById('password').placeholder = translations[lang].placeholder_pass;
+        
+        // Salva lingua
+        localStorage.setItem('prefLang', lang);
+    }
+
+    // Carica lingua salvata all'avvio
+    window.onload = () => {
+        const savedLang = localStorage.getItem('prefLang') || 'it';
+        translateUI(savedLang);
+    };
+</script>
 </body>
 </html>
