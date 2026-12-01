@@ -207,121 +207,12 @@ footer {
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Selezione materia ---------- */
-.filter-container { text-align: left; padding: 4px 0 8px; color: var(--ink); }
-.filter-container label { font-weight: 600; font-size: 1.05rem; color: var(--ink); margin: 0; }
-.subject-select-hidden { display: none; }
-
-/* Random 120: barra compatta a parte (pesca da tutte le materie) */
-.random-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    padding: 10px 14px;
-    margin-bottom: 18px;
-    text-align: left;
-    background: #fff8e8;
-    border: 1px solid #c98600;
-    border-left-width: 5px;
-    border-radius: 4px;
+.filter-container {
+    text-align: center;
+    padding: 20px 0 8px;
     color: var(--ink);
-    cursor: pointer;
-    transition: background 0.2s;
 }
-.random-bar:hover { background: #fff1d1; }
-.random-bar-main { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; min-width: 0; }
-.random-bar-title { font-size: 1rem; font-weight: 700; }
-.random-bar-desc { font-size: 0.85rem; color: #5c4a1e; }
-.random-bar-go { flex: 0 0 auto; font-size: 0.85rem; font-weight: 600; color: #8a5300; white-space: nowrap; }
-
-.subject-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.subject-toolbar .search-button-link { margin: 0; }
-.subject-toolbar .search-button-link button { height: 38px; margin: 0; }
-
-.toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.review-btn {
-    height: 38px;
-    padding: 0 16px;
-    background: var(--primary);
-    color: #fff;
-    border: 1px solid var(--primary);
-    border-radius: 4px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-.review-btn:hover:not(:disabled) { background: var(--primary-dark); }
-.review-btn:disabled { background: var(--paper-2); color: #8d99a7; border-color: var(--line); cursor: not-allowed; }
-
-.group-title { margin: 12px 0 6px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
-.subject-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.subject-card {
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    text-align: left;
-    background: #fff;
-    border: 1px solid #aeb9c6;
-    border-radius: 4px;
-    color: var(--ink);
-    cursor: pointer;
-    overflow: hidden;
-    transition: background 0.15s, border-color 0.15s;
-}
-.subject-card:hover { background: #eef4fa; border-color: var(--primary); }
-/* striscia stretta con l'immagine della materia (disegno predefinito, oppure il link messo in SUBJECT_IMAGES) */
-.subject-thumb { display: block; height: 26px; background-color: var(--primary); background-size: cover; background-position: center; background-repeat: no-repeat; }
-.subject-text { display: flex; flex-direction: column; gap: 1px; padding: 7px 10px 8px; }
-.subject-name { font-weight: 600; font-size: 0.9rem; line-height: 1.25; }
-.subject-count { font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.thumb-rules { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20240%2026%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23cfe3f5%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M18%208h70M18%2013h96M18%2018h54%27%2F%3E%3Cpath%20d%3D%27M130%208h30M130%2013h18%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27186%27%20cy%3D%2713%27%20r%3D%277.5%27%2F%3E%3Cpath%20d%3D%27M182%2013l3%203%205-6%27%2F%3E%3C%2Fsvg%3E"); }
-.thumb-flight { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20240%2026%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23cfe3f5%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M10%207c60-6%20130-6%20220%200M10%2020c60%206%20130%206%20220%200%27%20opacity%3D%27.5%27%2F%3E%3Cpath%20d%3D%27M70%2014c14-9%2052-9%20100%200-48%205-86%205-100%200z%27%20fill%3D%27%23cfe3f5%27%20fill-opacity%3D%27.3%27%2F%3E%3C%2Fsvg%3E"); }
-.thumb-aircraft { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20240%2026%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23cfe3f5%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2713%27%20r%3D%2711%27%20opacity%3D%27.45%27%2F%3E%3Cpath%20d%3D%27M120%2013L88%208Q84%2013%2090%2017Z%20M120%2013L152%2018Q156%2013%20150%209Z%27%20fill%3D%27%23cfe3f5%27%20fill-opacity%3D%27.35%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2713%27%20r%3D%272.6%27%20fill%3D%27%23cfe3f5%27%20stroke%3D%27none%27%2F%3E%3C%2Fsvg%3E"); }
-.thumb-radio { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20240%2026%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23cfe3f5%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%2013Q15%20-1%2030%2013T60%2013T90%2013T120%2013T150%2013T180%2013T210%2013T240%2013%27%2F%3E%3Cpath%20d%3D%27M0%2013Q15%2027%2030%2013T60%2013T90%2013T120%2013T150%2013T180%2013T210%2013T240%2013%27%20opacity%3D%27.35%27%2F%3E%3C%2Fsvg%3E"); }
-.thumb-nav { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20240%2026%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23cfe3f5%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M22%2019L66%209l58%208%2056-11%2040%208%27%2F%3E%3Cg%20fill%3D%27%23cfe3f5%27%20stroke%3D%27none%27%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2719%27%20r%3D%272.6%27%2F%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%279%27%20r%3D%272.6%27%2F%3E%3Ccircle%20cx%3D%27124%27%20cy%3D%2717%27%20r%3D%272.6%27%2F%3E%3Ccircle%20cx%3D%27180%27%20cy%3D%276%27%20r%3D%272.6%27%2F%3E%3Ccircle%20cx%3D%27220%27%20cy%3D%2714%27%20r%3D%272.6%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
-.thumb-weather { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20240%2026%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23cfe3f5%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%20fill%3D%27%23cfe3f5%27%20stroke%3D%27none%27%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%2715%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%2711%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%2715%27%20r%3D%275.5%27%2F%3E%3Crect%20x%3D%2778%27%20y%3D%2715%27%20width%3D%2728%27%20height%3D%275.5%27%20rx%3D%272.7%27%2F%3E%3Cg%20opacity%3D%27.55%27%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%2717%27%20r%3D%273.5%27%2F%3E%3Ccircle%20cx%3D%27167%27%20cy%3D%2714%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27176%27%20cy%3D%2717%27%20r%3D%273.5%27%2F%3E%3Crect%20x%3D%27158%27%20y%3D%2717%27%20width%3D%2720%27%20height%3D%273.5%27%20rx%3D%271.7%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
-.thumb-procedures { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20240%2026%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23cfe3f5%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%3E%3Crect%20x%3D%2770%27%20y%3D%273%27%20width%3D%275.5%27%20height%3D%275.5%27%20rx%3D%271%27%2F%3E%3Cpath%20d%3D%27M71%205.8l1.5%201.5%202.6-3%27%2F%3E%3Cpath%20d%3D%27M84%205.8h70%27%2F%3E%3Crect%20x%3D%2770%27%20y%3D%2710.3%27%20width%3D%275.5%27%20height%3D%275.5%27%20rx%3D%271%27%2F%3E%3Cpath%20d%3D%27M71%2013.1l1.5%201.5%202.6-3%27%2F%3E%3Cpath%20d%3D%27M84%2013.1h56%27%2F%3E%3Crect%20x%3D%2770%27%20y%3D%2717.6%27%20width%3D%275.5%27%20height%3D%275.5%27%20rx%3D%271%27%20opacity%3D%27.5%27%2F%3E%3Cpath%20d%3D%27M84%2020.4h42%27%20opacity%3D%27.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
-.thumb-performance { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20240%2026%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23cfe3f5%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M36%2022H210M36%2022V4%27%20opacity%3D%27.45%27%2F%3E%3Cpath%20d%3D%27M40%2019l38-5%2038%203%2040-9%2046-5%27%2F%3E%3Cg%20fill%3D%27%23cfe3f5%27%20stroke%3D%27none%27%3E%3Ccircle%20cx%3D%2778%27%20cy%3D%2714%27%20r%3D%272.3%27%2F%3E%3Ccircle%20cx%3D%27116%27%20cy%3D%2717%27%20r%3D%272.3%27%2F%3E%3Ccircle%20cx%3D%27156%27%20cy%3D%278%27%20r%3D%272.3%27%2F%3E%3Ccircle%20cx%3D%27202%27%20cy%3D%273%27%20r%3D%272.3%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
-.thumb-human { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20240%2026%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23cfe3f5%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M30%2022H210%27%20opacity%3D%27.4%27%2F%3E%3Cpath%20d%3D%27M40%2022c30%200%2050-18%2080-18s50%2018%2080%2018%27%2F%3E%3Cpath%20d%3D%27M120%204V22%27%20stroke-dasharray%3D%272%203%27%20opacity%3D%27.5%27%2F%3E%3C%2Fsvg%3E"); }
-@media (max-width: 900px) { .subject-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 640px) { .subject-grid { grid-template-columns: repeat(2, 1fr); } .toolbar-actions { width: 100%; } }
-
-/* Scelta della modalità (dopo la materia) */
-.mode-select-screen { display: flex; flex-direction: column; gap: 14px; padding: 4px 0 8px; }
-.mode-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.back-link { padding: 8px 14px; background: #fff; color: var(--primary); border: 1px solid var(--primary); border-radius: 4px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, color 0.2s; }
-.back-link:hover { background: var(--primary); color: #fff; }
-.mode-subject { display: flex; flex-direction: column; }
-.mode-subject-name { font-size: 1.25rem; font-weight: 700; }
-.mode-subject-count { font-size: 0.85rem; color: var(--muted); }
-.mode-select-screen h3 { margin: 6px 0 0; font-size: 1rem; font-weight: 600; color: var(--ink); }
-.mode-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.mode-card-wrap {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 18px;
-    background: #fff;
-    border: 1px solid #aeb9c6;
-    border-top: 4px solid var(--primary);
-    border-radius: 4px;
-    transition: background 0.15s, border-color 0.15s;
-}
-.mode-card-wrap.exam { border-top-color: var(--ink); }
-.mode-card-wrap:hover:not(:has(button:disabled)) { background: #eef4fa; border-color: var(--primary); }
-.mode-card-wrap:has(button:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* il pulsante diventa il titolo della card e il suo clic copre tutta la card */
-.mode-card-wrap button { all: unset; display: block; font: inherit; font-size: 1.15rem; font-weight: 700; color: var(--ink); cursor: pointer; }
-.mode-card-wrap button::after { content: ''; position: absolute; inset: 0; }
-.mode-card-desc { margin: 0; font-size: 0.92rem; color: var(--muted); }
-.mode-card-wrap:has(button:disabled) { background: var(--paper-2); border-top-color: var(--line); opacity: 0.7; }
-.mode-card-wrap button:disabled { cursor: not-allowed; }
-@media (max-width: 640px) {
-    .mode-cards { grid-template-columns: 1fr; }
-}
+.filter-container label { font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-right: 8px; }
 
 select, #subject-select {
     appearance: none;
@@ -385,10 +276,14 @@ select, #subject-select {
 .mode-selection-container button:first-of-type { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
 .mode-selection-container button:first-of-type:hover { background: var(--primary-dark); }
 
+#examModeButton { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+#examModeButton:hover:not(:disabled) { background: var(--primary); color: #fff; }
 
 .mode-selection-container button:disabled { background: var(--paper-2); color: #8d99a7; border-color: var(--line); cursor: not-allowed; }
 
 /* ---------- Modalità Random 120 ---------- */
+#randomModeButton { background: #fff; color: #8a5300; border: 1px solid #c98600; }
+#randomModeButton:hover { background: #8a5300; color: #fff; border-color: #8a5300; }
 
 #random-db-container button { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
 #random-db-container button:hover:not(:disabled) { background: var(--primary); color: #fff; }
@@ -790,7 +685,7 @@ select, #subject-select {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
-    .quiz-container { padding: 18px 16px; width: 96%; margin: 60px 0 70px; max-height: calc(100vh - 140px); }
+    .quiz-container { padding: 18px 16px; width: 96%; max-height: calc(100vh - 70px); }
     .question { font-size: 1.1rem; }
     #subject-select { min-width: 0; width: 100%; }
     .filter-container label { display: block; margin: 0 0 6px; }
@@ -813,7 +708,7 @@ select, #subject-select {
 </div>
 
   <div id="language-switcher" style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; gap: 15px; background: rgba(30, 41, 59, 0.8); padding: 10px 15px; border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
-    
+
     <img src="https://flagcdn.com/w40/it.png" 
          onclick="translateUI('it')" 
          alt="Italiano" 
@@ -871,8 +766,8 @@ select, #subject-select {
     <div id="quiz-section" class="quiz-container" style="display: none;">
         <div id="filter-and-mode-selection">
             <div class="filter-container">
-                <!-- Menu a tendina nascosto: resta come sorgente dati per il resto del codice -->
-                <select id="subject-select" class="subject-select-hidden" aria-hidden="true" tabindex="-1">
+                <label for="subject-select">Seleziona la materia: </label>
+                <select id="subject-select">
                     <option value="">Seleziona qui la materia ➡️</option>
                     <option value="Regolamentazione">Regolamentazione</option>
                     <option value="Principi del Volo">Principi del Volo</option>
@@ -894,73 +789,16 @@ select, #subject-select {
                     <option value="Flight Performance and Planning">Flight Performance and Planning</option>
                     <option value="Human Performance">Human Performance</option>
 </select>
-
-                <!-- Random 120: a parte, pesca da TUTTE le materie -->
-                <button type="button" class="random-bar" onclick="openRandom120()">
-                    <span class="random-bar-main">
-                        <span id="randomModeButton" class="random-bar-title">Random 120 ⏱️</span>
-                        <span class="random-bar-desc" id="rnd-desc">120 domande da tutte le materie, 120 minuti, correzione alla fine</span>
-                    </span>
-                    <span class="random-bar-go" id="rnd-go">Inizia →</span>
-                </button>
-
-                <div class="subject-toolbar">
-                    <label for="subject-select">Seleziona la materia: </label>
-                    <div class="toolbar-actions">
-                        <button type="button" id="review-btn" class="review-btn" onclick="startReview()">Ripassa i miei errori</button>
-                        <a href="https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/cerca" target="_blank" class="search-button-link">
-                            <button>Ricerca Domande 🔍</button>
-                        </a>
-                    </div>
-                </div>
-
-                <h4 class="group-title" id="grp-it">Database italiano</h4>
-                <div class="subject-grid">
-                    <button type="button" class="subject-card" onclick="selectSubject('Regolamentazione')"><span class="subject-thumb thumb-rules" data-subject="Regolamentazione"></span><span class="subject-text"><span class="subject-name">Regolamentazione</span><span class="subject-count" data-subject="Regolamentazione">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Principi del Volo')"><span class="subject-thumb thumb-flight" data-subject="Principi del Volo"></span><span class="subject-text"><span class="subject-name">Principi del Volo</span><span class="subject-count" data-subject="Principi del Volo">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Nozioni generali')"><span class="subject-thumb thumb-aircraft" data-subject="Nozioni generali"></span><span class="subject-text"><span class="subject-name">Nozioni generali</span><span class="subject-count" data-subject="Nozioni generali">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Comunicazioni ita')"><span class="subject-thumb thumb-radio" data-subject="Comunicazioni ita"></span><span class="subject-text"><span class="subject-name">Comunicazioni ita</span><span class="subject-count" data-subject="Comunicazioni ita">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Comunicazioni ing')"><span class="subject-thumb thumb-radio" data-subject="Comunicazioni ing"></span><span class="subject-text"><span class="subject-name">Comunicazioni ing</span><span class="subject-count" data-subject="Comunicazioni ing">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Navigazione')"><span class="subject-thumb thumb-nav" data-subject="Navigazione"></span><span class="subject-text"><span class="subject-name">Navigazione</span><span class="subject-count" data-subject="Navigazione">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Meteorologia')"><span class="subject-thumb thumb-weather" data-subject="Meteorologia"></span><span class="subject-text"><span class="subject-name">Meteorologia</span><span class="subject-count" data-subject="Meteorologia">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Procedure operative')"><span class="subject-thumb thumb-procedures" data-subject="Procedure operative"></span><span class="subject-text"><span class="subject-name">Procedure operative</span><span class="subject-count" data-subject="Procedure operative">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Prestazioni e Pianificazione')"><span class="subject-thumb thumb-performance" data-subject="Prestazioni e Pianificazione"></span><span class="subject-text"><span class="subject-name">Prestazioni e Pianificazione</span><span class="subject-count" data-subject="Prestazioni e Pianificazione">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Fattore umano')"><span class="subject-thumb thumb-human" data-subject="Fattore umano"></span><span class="subject-text"><span class="subject-name">Fattore umano</span><span class="subject-count" data-subject="Fattore umano">…</span></span></button>
-                </div>
-
-                <h4 class="group-title" id="grp-en">Database inglese</h4>
-                <div class="subject-grid">
-                    <button type="button" class="subject-card" onclick="selectSubject('Air Law')"><span class="subject-thumb thumb-rules" data-subject="Air Law"></span><span class="subject-text"><span class="subject-name">Air Law</span><span class="subject-count" data-subject="Air Law">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Principle of Flight')"><span class="subject-thumb thumb-flight" data-subject="Principle of Flight"></span><span class="subject-text"><span class="subject-name">Principle of Flight</span><span class="subject-count" data-subject="Principle of Flight">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Aircraft General Knowledge')"><span class="subject-thumb thumb-aircraft" data-subject="Aircraft General Knowledge"></span><span class="subject-text"><span class="subject-name">Aircraft General Knowledge</span><span class="subject-count" data-subject="Aircraft General Knowledge">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Communication')"><span class="subject-thumb thumb-radio" data-subject="Communication"></span><span class="subject-text"><span class="subject-name">Communication</span><span class="subject-count" data-subject="Communication">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Navigation')"><span class="subject-thumb thumb-nav" data-subject="Navigation"></span><span class="subject-text"><span class="subject-name">Navigation</span><span class="subject-count" data-subject="Navigation">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Meteorology')"><span class="subject-thumb thumb-weather" data-subject="Meteorology"></span><span class="subject-text"><span class="subject-name">Meteorology</span><span class="subject-count" data-subject="Meteorology">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Operational procedures')"><span class="subject-thumb thumb-procedures" data-subject="Operational procedures"></span><span class="subject-text"><span class="subject-name">Operational procedures</span><span class="subject-count" data-subject="Operational procedures">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Flight Performance and Planning')"><span class="subject-thumb thumb-performance" data-subject="Flight Performance and Planning"></span><span class="subject-text"><span class="subject-name">Flight Performance and Planning</span><span class="subject-count" data-subject="Flight Performance and Planning">…</span></span></button>
-                    <button type="button" class="subject-card" onclick="selectSubject('Human Performance')"><span class="subject-thumb thumb-human" data-subject="Human Performance"></span><span class="subject-text"><span class="subject-name">Human Performance</span><span class="subject-count" data-subject="Human Performance">…</span></span></button>
-                </div>
-            </div>
-            <!-- Scelta della modalità (Studio/Esame) dopo aver scelto la materia -->
-            <div id="mode-selection-container" class="mode-select-screen" style="display: none;">
-                <div class="mode-head">
-                    <a href="#" id="mode-back-link" class="back-link" onclick="backToSubjects(); return false;">← Cambia materia</a>
-                    <div class="mode-subject">
-                        <span id="mode-subject-name" class="mode-subject-name"></span>
-                        <span id="mode-subject-count" class="mode-subject-count"></span>
-                    </div>
-                </div>
+        <a href="https://aviationaccount.github.io/Quiz-PPL-Aeroclub-Varese/cerca" target="_blank" class="search-button-link">
+            <button>Ricerca Domande 🔍</button>
+        </a>
+    </div>
+            <!-- Nuova sezione per la selezione della modalità (Studio/Esame) -->
+            <div id="mode-selection-container" class="mode-selection-container" style="display: none;">
                 <h3>Scegli la modalità:</h3>
-                <div class="mode-cards">
-                    <div class="mode-card-wrap">
-                        <button type="button" onclick="startQuiz('study')">Modalità Studio 📖</button>
-                        <p class="mode-card-desc" id="study-desc">Tutte le domande della materia, con correzione immediata dopo ogni risposta.</p>
-                    </div>
-                    <div class="mode-card-wrap exam">
-                        <button type="button" id="examModeButton" onclick="startQuiz('exam')">Modalità Esame 🎓</button>
-                        <p class="mode-card-desc" id="exam-desc">Domande a caso come all'esame, correzione solo alla fine.</p>
-                    </div>
-                </div>
+                <button onclick="startQuiz('study')">Modalità Studio 📖</button>
+                <button id="examModeButton" onclick="startQuiz('exam')">Modalità Esame 🎓</button>
+                <button id="randomModeButton" onclick="chooseRandomDatabase()">Random 120 ⏱️</button>
             </div>
             <!-- Scelta del database per la modalità Random 120 -->
             <div id="random-db-container" class="mode-selection-container" style="display: none;">
@@ -969,7 +807,7 @@ select, #subject-select {
                 <button id="dbItBtn" onclick="startRandomQuiz('it')">Italiano</button>
                 <button id="dbEnBtn" onclick="startRandomQuiz('en')">Inglese</button>
                 <button id="dbBothBtn" onclick="startRandomQuiz('both')">Entrambi</button>
-                <button id="dbBackBtn" onclick="backToHome()">Indietro</button>
+                <button id="dbBackBtn" onclick="backToModes()">Indietro</button>
             </div>
         </div>
 
@@ -1061,6 +899,8 @@ select, #subject-select {
             "Comunicazioni ing": 8,  // Comunicazioni in Inglese
             "Air Law": 20, //
             "Principle of Flight": 12, //
+            "Air Law": 20,
+            "Principle of Flight": 12,
             "Aircraft General Knowledge": 20,
             "Communication": 8,
             "Navigation": 20,
@@ -1102,29 +942,39 @@ select, #subject-select {
 
         // Login functionality
         async function login() {
+    const userField = document.getElementById('username').value;
     const userField = document.getElementById('username').value.trim();
     const passField = document.getElementById('password').value;
     const errorMsg = document.getElementById('error-message');
 
+    // Mostra un feedback visivo opzionale
     errorMsg.style.display = 'none';
 
     try {
+        // Firebase richiede un formato email. 
+        // Se l'allievo scrive "mario", noi lo trasformiamo in "mario@varese.it" automaticamente.
         const email = userField.includes("@") ? userField : userField + "@varese.it";
         const cred = await firebase.auth().signInWithEmailAndPassword(email, passField);
 
         // Registra email, nome e accesso su Firestore per la dashboard Admin
         syncUserProfile(cred.user, 'login');
+
+        // Chiamata a Firebase
+        await firebase.auth().signInWithEmailAndPassword(email, passField);
         
+        // Se il login ha successo, eseguiamo le tue funzioni originali per mostrare il quiz
         document.getElementById('login').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
         document.getElementById('account-chip').style.display = 'flex';
-        
+
+        // Carica i dati e mostra la notifica (le tue funzioni originali)
         loadCSVData();
         if (typeof showUpdateNotification === "function") {
             showUpdateNotification();
         }
-        
+
     } catch (error) {
+        // Se le credenziali non esistono su Firebase Console
         errorMsg.style.display = 'block';
         errorMsg.textContent = "Credenziali errate o utente non autorizzato.";
         console.error("Errore Firebase:", error.code);
@@ -1150,18 +1000,22 @@ select, #subject-select {
             // Se l'utente non ha mai visto la notifica o l'app è stata aggiornata dopo l'ultima visualizzazione
             if (!lastSeenUpdate || new Date(lastSeenUpdate) < new Date(LAST_APP_UPDATE_DATE)) {
                 document.getElementById('update-notification-modal').style.display = 'flex'; // Mostra il modal
+                document.getElementById('update-notification-modal').style.display = 'flex';
             }
         }
 
         function closeUpdateNotification() {
             document.getElementById('update-notification-modal').style.display = 'none'; // Nasconde il modal
             localStorage.setItem('lastSeenUpdateDate', LAST_APP_UPDATE_DATE); // Salva la data dell'ultimo aggiornamento visto
+            document.getElementById('update-notification-modal').style.display = 'none';
+            localStorage.setItem('lastSeenUpdateDate', LAST_APP_UPDATE_DATE);
         }
 
 
 // Quiz functionality
 let quizData = [];
 let filteredData = []; // Le domande effettivamente usate nel quiz corrente
+let filteredData = [];
 let currentQuestionIndex = 0;
 let correctAnswers = 0;
 let wrongAnswers = 0;
@@ -1170,6 +1024,10 @@ let subjectResults = {}; // Oggetto per tenere traccia dei risultati per materia
 let currentQuizSubject = ''; // Per memorizzare la materia selezionata per il quiz corrente
 let incorrectQuestionDetails = []; // Per memorizzare i dettagli delle domande errate
 let quizMode = 'study'; // Nuova variabile per la modalità del quiz ('study' o 'exam')
+let subjectResults = {};
+let currentQuizSubject = '';
+let incorrectQuestionDetails = [];
+let quizMode = 'study';
 
 const questionElement = document.getElementById('question');
 const optionsElement = document.getElementById('options');
@@ -1182,11 +1040,16 @@ const correctAnswersElement = document.getElementById('correct-answers');
 const wrongAnswersElement = document.getElementById('wrong-answers');
 const navigatorElement = document.getElementById('navigator');
 const questionNumberElement = document.getElementById('question-number'); // Casella n domanda
+const questionNumberElement = document.getElementById('question-number');
 const subjectSelect = document.getElementById('subject-select');
 const examModeButton = document.getElementById('examModeButton'); // Ottieni il riferimento al pulsante
 let answeredQuestionsStatus = []; // Array per tracciare lo stato delle domande risposte
 let userAnswers = []; // Array per tracciare le risposte dell'utente
 let flaggedQuestions = []; // Array per tracciare le domande contrassegnate con flag
+const examModeButton = document.getElementById('examModeButton');
+let answeredQuestionsStatus = [];
+let userAnswers = [];
+let flaggedQuestions = [];
 
 // ---------- Allegati automatici ----------
 // Le immagini stanno in  allegati/<materia>/<LETTERA>.png  (anche .jpg, .jpeg, .webp).
@@ -1311,6 +1174,8 @@ document.addEventListener('keydown', function(event) {
 const RANDOM_QUESTION_COUNT = 120;
 const RANDOM_TIME_LIMIT_SEC = 120 * 60; // 120 minuti
 let randomDb = 'both';   // 'it' | 'en' | 'both'
+const RANDOM_TIME_LIMIT_SEC = 120 * 60;
+let randomDb = 'both';
 let timerInterval = null;
 let timerDeadline = 0;
 let timeUp = false;
@@ -1391,9 +1256,11 @@ function startTimer() {
         const remaining = Math.max(0, Math.round((timerDeadline - Date.now()) / 1000));
         value.textContent = formatClock(remaining);
         box.classList.toggle('timer-low', remaining <= 600); // ultimi 10 minuti
+        box.classList.toggle('timer-low', remaining <= 600);
         if (remaining <= 0) {
             timeUp = true;
             finishQuiz(); // tempo scaduto: chiude il quiz in automatico
+            finishQuiz();
         }
     };
     tick();
@@ -1423,6 +1290,8 @@ function loadCSVData() {
                 questionNumber: row[6],
                 subject: row[7], // Aggiungi la materia
                 updateDate: row[8] // colonna I: data di aggiornamento della domanda
+                subject: row[7],
+                updateDate: row[8]
             }));
 
             // Conta le domande per materia e aggiorna il menu
@@ -1449,13 +1318,17 @@ function loadCSVData() {
 function handleSubjectSelection() {
     const selectedSubject = subjectSelect.value;
     currentQuizSubject = selectedSubject; // Aggiorna la materia corrente
+    currentQuizSubject = selectedSubject;
 
     document.getElementById('quiz').style.display = 'none'; // Assicurati che il quiz sia nascosto
+    document.getElementById('quiz').style.display = 'none';
 
     if (selectedSubject) {
         // Se una materia è stata selezionata, mostra i pulsanti di selezione modalità
         document.querySelector('.filter-container').style.display = 'none'; // Nascondi il filtro
         document.getElementById('mode-selection-container').style.display = 'flex'; // Mostra selezione modalità
+        document.querySelector('.filter-container').style.display = 'none';
+        document.getElementById('mode-selection-container').style.display = 'flex';
 
         // Abilita/Disabilita il pulsante "Modalità Esame"
         if (typeof EXAM_QUESTION_COUNTS !== 'undefined' && EXAM_QUESTION_COUNTS[selectedSubject]) {
@@ -1481,18 +1354,22 @@ subjectSelect.addEventListener('change', handleSubjectSelection);
 // Funzione per avviare il quiz in base alla modalità selezionata
 function startQuiz(mode, customPool) {
     quizMode = mode; // Imposta la modalità del quiz
+    quizMode = mode;
     stopTimer();
     timeUp = false;
 
     document.getElementById('mode-selection-container').style.display = 'none'; // Nascondi selezione modalità
+    document.getElementById('mode-selection-container').style.display = 'none';
     document.getElementById('random-db-container').style.display = 'none';
     document.getElementById('quiz').style.display = 'block'; // Mostra il quiz
+    document.getElementById('quiz').style.display = 'block';
 
     // Prepara il pool di domande per la materia selezionata
     let questionsPool = customPool || quizData.filter(question => question.subject === currentQuizSubject);
 
     if (quizMode === 'random') {
         filteredData = questionsPool; // già mescolate e limitate a 120
+        filteredData = questionsPool;
     } else if (quizMode === 'exam') {
         // Only shuffle for exam mode
         questionsPool = shuffleArray(questionsPool);
@@ -1507,12 +1384,15 @@ function startQuiz(mode, customPool) {
         }
     } else { // 'study' mode - no initial shuffling of questions, but options will be shuffled
         filteredData = questionsPool; // Use questions in their original, loaded order
+    } else {
+        filteredData = questionsPool;
     }
 
     // Inizializza gli oggetti domanda per mantenere lo stato (shuffledOptions e correctAnswerIndexAfterShuffle)
     filteredData = filteredData.map(q => ({
         ...q,
         shuffledOptions: q.shuffledOptions || null, // Mantiene lo stato se già presente (es. in reset parziale)
+        shuffledOptions: q.shuffledOptions || null,
         correctAnswerIndexAfterShuffle: q.correctAnswerIndexAfterShuffle || null 
     }));
 
@@ -1523,6 +1403,8 @@ function startQuiz(mode, customPool) {
     wrongAnswers = 0;
     answeredQuestionsStatus = Array(filteredData.length).fill(undefined); // Inizializza con undefined
     userAnswers = Array(filteredData.length).fill(undefined); // Inizializza con undefined
+    answeredQuestionsStatus = Array(filteredData.length).fill(undefined);
+    userAnswers = Array(filteredData.length).fill(undefined);
     flaggedQuestions = [];
     subjectResults = {};
     incorrectQuestionDetails = [];
@@ -1534,18 +1416,22 @@ function startQuiz(mode, customPool) {
     updateFlaggedCount();
 
     if (quizMode === 'random') startTimer(); // 120 minuti a disposizione
+    if (quizMode === 'random') startTimer();
 
     showQuestion(); // Mostra la prima domanda
+    showQuestion();
 }
 
 function showQuestion() {
     const currentQuestion = filteredData[currentQuestionIndex];
     if (!currentQuestion) return; // Assicurati che ci siano domande nella lista filtrata
+    if (!currentQuestion) return;
 
     questionElement.innerHTML = currentQuestion.question +
         `<span class="flag-icon" onclick="toggleFlag(event)">🚩</span>`;
     questionNumberElement.innerHTML = `Domanda ${currentQuestion.questionNumber} • <span class="updated-date">Aggiornata il ${currentQuestion.updateDate || 'N/D'}</span>`;
     renderQuestionAttachments(currentQuestion); // allegati automatici (ALLEGATO X / ATTACHMENT X)
+    renderQuestionAttachments(currentQuestion);
     optionsElement.innerHTML = '';
     const letters = ['A', 'B', 'C', 'D'];
 
@@ -1562,14 +1448,14 @@ function showQuestion() {
         currentQuestion.shuffledOptions = shuffledOptions;
         currentQuestion.correctAnswerIndexAfterShuffle = newCorrectIndex;
     }
-    
+
     // Controlla lo stato di risposta
     const userAnswer = userAnswers[currentQuestionIndex];
 
     shuffledOptions.forEach((option, index) => {
         const button = document.createElement('button');
         button.innerHTML = `<span class="letter">${letters[index]}</span> ${option}`;
-        
+
         // Per la modalità studio, i pulsanti devono essere disabilitati se è stata data una risposta
         const isAnsweredStudy = quizMode === 'study' && userAnswer !== undefined;
 
@@ -1587,7 +1473,7 @@ function showQuestion() {
             // Modalità Esame o Studio (non ancora risposto/risposta modificabile): Evidenzia la risposta selezionata
             button.classList.add('selected-exam-answer');
         }
-        
+
         // Assegna l'handler click. In modalità esame, si può sempre rispondere.
         if (!isAnsweredStudy) {
             button.onclick = () => checkAnswer(index, newCorrectIndex, shuffledOptions);
@@ -1598,7 +1484,7 @@ function showQuestion() {
 
     // Aggiorna il numero delle domande risposte
     answeredQuestions.textContent = answeredQuestionsStatus.filter(a => a !== undefined).length;
-    
+
     // In modalità studio, aggiorna i contatori. In modalità esame, no.
     if (quizMode === 'study') {
         correctAnswersElement.textContent = correctAnswers;
@@ -1618,6 +1504,8 @@ function showQuestion() {
         nextButton.style.display = 'inline-block';
         finishButton.style.display = 'inline-block';
     }
+    nextButton.style.display = 'inline-block';
+    finishButton.style.display = 'inline-block';
     prevButton.disabled = currentQuestionIndex === 0;
 }
 
@@ -1671,6 +1559,8 @@ function updateNavigator() {
         currentButton.scrollIntoView({
             behavior: 'smooth', // Effetto di scorrimento fluido
             inline: 'start', // Posiziona il pulsante all'inizio della barra
+            behavior: 'smooth',
+            inline: 'start',
             block: 'nearest'
         });
     }
@@ -1678,22 +1568,26 @@ function updateNavigator() {
 
 function toggleFlag(event) { // Aggiunto 'event' come parametro
     // Impedisce la propagazione del click all'elemento genitore
+function toggleFlag(event) {
     event.stopPropagation();
 
     // Aggiungi o rimuovi il flag per la domanda corrente
     if (flaggedQuestions.includes(currentQuestionIndex)) {
         flaggedQuestions = flaggedQuestions.filter(index => index !== currentQuestionIndex); // Rimuove il flag
+        flaggedQuestions = flaggedQuestions.filter(index => index !== currentQuestionIndex);
     } else {
         flaggedQuestions.push(currentQuestionIndex); // Aggiunge il flag
+        flaggedQuestions.push(currentQuestionIndex);
     }
 
     // Aggiorna il contatore delle domande flaggate
     updateFlaggedCount();
     updateNavigator();
-    
+
     // In modalità studio, se la domanda non è ancora stata risposta, passa alla prossima domanda
     if (quizMode === 'study' && userAnswers[currentQuestionIndex] === undefined) {
         setTimeout(nextQuestion, 500); // Aggiunge un piccolo delay prima di passare alla domanda successiva
+        setTimeout(nextQuestion, 500);
     }
 }
 
@@ -1709,7 +1603,9 @@ function updateFlaggedCount() {
 function updateProgress() {
     answeredQuestions.textContent = userAnswers.filter(a => a !== undefined).length; // Conteggia solo le risposte date
     totalQuestions.textContent = filteredData.length; // Totale delle domande filtrate
-    
+    answeredQuestions.textContent = userAnswers.filter(a => a !== undefined).length;
+    totalQuestions.textContent = filteredData.length;
+
     // Aggiorna i contatori di corrette/errate solo in modalità studio
     if (quizMode === 'study') {
         correctAnswersElement.textContent = correctAnswers;
@@ -1731,17 +1627,18 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
     // Memorizza la risposta dell'utente (l'indice nell'ordine mescolato)
     userAnswers[currentQuestionIndex] = selectedIndex;
     answeredQuestionsStatus[currentQuestionIndex] = selectedIndex; // Marca la domanda come risposta
+    answeredQuestionsStatus[currentQuestionIndex] = selectedIndex;
 
     // Rimuove e riapplica la classe di selezione per permettere il cambio di risposta (Modalità Esame)
     buttons.forEach(button => button.classList.remove('selected-exam-answer', 'correct', 'incorrect'));
-    
+
     const currentSubject = currentQuestion.subject;
 
     // In modalità studio: Logica di correzione, disabilitazione e avanzamento immediato
     if (quizMode === 'study') {
         // Disabilita tutti i pulsanti delle opzioni non appena si risponde
         buttons.forEach(button => button.disabled = true);
-        
+
         if (!subjectResults[currentSubject]) {
             subjectResults[currentSubject] = { correct: 0, wrong: 0, total: 0 };
         }
@@ -1757,7 +1654,8 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
             subjectResults[currentSubject].wrong++;
             buttons[selectedIndex].classList.add('incorrect');
             buttons[newCorrectIndex].classList.add('correct'); // Evidenzia la corretta
-            
+            buttons[newCorrectIndex].classList.add('correct');
+
             // Aggiungi i dettagli della domanda errata (solo se è sbagliata in studio)
             incorrectQuestionDetails.push({
                 questionNumber: currentQuestion.questionNumber,
@@ -1768,7 +1666,7 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
                 options: shuffledOptions
             });
         }
-        
+
         // Se la domanda era flaggata, rimuovi il flag (solo se è stata data una risposta)
         if (flaggedQuestions.includes(currentQuestionIndex)) {
              flaggedQuestions = flaggedQuestions.filter(index => index !== currentQuestionIndex);
@@ -1781,14 +1679,16 @@ function checkAnswer(selectedIndex, newCorrectIndex, shuffledOptions) {
         if (selectedIndex === newCorrectIndex) {
             setTimeout(nextQuestion, 1000); 
         }
-        
+
     } else { // Modalità esame: Registra solo la selezione senza correzione
         // Evidenzia la nuova risposta selezionata
+    } else {
         buttons[selectedIndex].classList.add('selected-exam-answer');
         
         // Se la domanda era flaggata, *non* rimuovere il flag (non è stata "risolta")
         
         updateProgress(); // Aggiorna il navigatore per mostrare che la domanda è stata risposto (pallino blu)
+        updateProgress();
         updateNavigator(); 
     }
 }
@@ -1821,7 +1721,7 @@ function finishQuiz() {
         wrongAnswers = 0;
         subjectResults = {};
         incorrectQuestionDetails = [];
-        
+
         filteredData.forEach((q, index) => {
             const userAnswer = userAnswers[index];
             if (userAnswer !== undefined) {
@@ -1830,7 +1730,7 @@ function finishQuiz() {
                     subjectResults[currentSubject] = { correct: 0, wrong: 0, total: 0 };
                 }
                 subjectResults[currentSubject].total++;
-                
+
                 // Confronta la risposta dell'utente con l'indice corretto salvato (che è già rimescolato)
                 if (userAnswer === q.correctAnswerIndexAfterShuffle) {
                     correctAnswers++;
@@ -1911,6 +1811,7 @@ function resetQuiz() {
 
     // Ricarica i dati e resetta lo stato del quiz
     loadCSVData(); // Ricarica i dati originali
+    loadCSVData();
 
     // Resetta lo stato del quiz
     currentQuestionIndex = 0;
@@ -1924,7 +1825,12 @@ function resetQuiz() {
     incorrectQuestionDetails = []; // Reset dei dettagli delle domande errate
     quizMode = 'study'; // Reset della modalità a studio
     startTime = Date.now(); // Reset del timer
-    
+    subjectResults = {};
+    currentQuizSubject = '';
+    incorrectQuestionDetails = [];
+    quizMode = 'study';
+    startTime = Date.now();
+
     // Ripulisce i dati di rimescolamento sulle domande per il prossimo quiz
     quizData = quizData.map(q => {
         delete q.shuffledOptions;
@@ -1936,10 +1842,16 @@ function resetQuiz() {
     updateProgress(); // Aggiorna la visualizzazione del progresso
     updateFlaggedCount(); // Aggiorna il contatore delle domande flaggate
     updateNavigator(); // Aggiorna il navigatore per mostrare lo stato iniziale
+    updateProgress();
+    updateFlaggedCount();
+    updateNavigator();
 }
+
 // ---------- Salvataggio e progressi su Firebase ----------
 let saveState = '';        // '' | 'saving' | 'ok' | 'fail'
 let progressData = null;   // risultati letti da Firestore
+let saveState = '';
+let progressData = null;
 
 function updateSaveStatus() {
     const el = document.getElementById('save-status');
@@ -1949,6 +1861,7 @@ function updateSaveStatus() {
     el.className = 'save-status ' + saveState;
 }
 
+// Salva il risultato in users/{uid}/results (una voce per quiz completato)
 // Salva il risultato in users/{uid}/results includendo email e nome per la dashboard Admin
 async function saveResultToFirebase(r) {
     saveState = '';
@@ -1961,6 +1874,7 @@ async function saveResultToFirebase(r) {
     const displayName = user.displayName || (email ? email.split('@')[0] : '');
 
     try {
+        await firebase.firestore().collection('users').doc(user.uid).collection('results').add({
         const fs = firebase.firestore();
         const userDocRef = fs.collection('users').doc(user.uid);
 
@@ -2000,6 +1914,7 @@ async function saveResultToFirebase(r) {
 }
 
 let accountState = 'loading';   // 'loading' | 'ok' | 'error'
+let accountState = 'loading';
 let accountNotice = '';
 
 // Apre la pagina account e legge i risultati dell'utente da Firestore
@@ -2501,7 +2416,7 @@ const dictionary = {
 function translateUI(lang) {
     const t = dictionary[lang];
     currentLang = lang;
-    
+
     // Traduzione Login
     if(document.querySelector("#login h2")) document.querySelector("#login h2").textContent = t.loginTitle;
     if(document.getElementById("username")) document.getElementById("username").placeholder = t.userPh;
@@ -2546,269 +2461,6 @@ function translateUI(lang) {
     // Traduzione schermata risultati (se visibile)
     if (document.getElementById("result").style.display === "block") renderResult();
 }
-
-// ---------- Schermata iniziale: materie e modalità (solo grafica) ----------
-// Il menu a tendina nascosto (#subject-select) resta la fonte dati: le card lo aggiornano
-// e tutte le funzioni esistenti continuano a funzionare come prima.
-const START_TEXT = {
-    it: {
-        rndDesc: "120 domande da tutte le materie, 120 minuti, correzione alla fine",
-        rndGo: "Inizia →",
-        grpIt: "Database italiano",
-        grpEn: "Database inglese",
-        subjQuestions: "{n} domande",
-        modeBack: "← Cambia materia",
-        studyDesc: "Tutte le domande della materia, con correzione immediata dopo ogni risposta.",
-        examDesc: "{n} domande a caso come all'esame, correzione solo alla fine.",
-        examNone: "Non disponibile per questa materia.",
-        reviewBtn: "Ripassa i miei errori",
-        reviewNone: "Nessun errore da ripassare: ottimo lavoro!",
-        reviewFail: "Impossibile leggere i tuoi errori. Riprova più tardi.",
-        reviewDone: "Ripasso completato: le risposte corrette sono state tolte dal tuo elenco di errori."
-    },
-    en: {
-        rndDesc: "120 questions from all subjects, 120 minutes, answers at the end",
-        rndGo: "Start →",
-        grpIt: "Italian database",
-        grpEn: "English database",
-        subjQuestions: "{n} questions",
-        modeBack: "← Change subject",
-        studyDesc: "All questions of the subject, with immediate feedback after each answer.",
-        examDesc: "{n} random questions like the real exam, answers revealed at the end.",
-        examNone: "Not available for this subject.",
-        reviewBtn: "Review my mistakes",
-        reviewNone: "No mistakes to review: great job!",
-        reviewFail: "Could not read your mistakes. Please try again later.",
-        reviewDone: "Review completed: correct answers were removed from your mistakes list."
-    }
-};
-function tx() { return START_TEXT[currentLang]; }
-
-function selectSubject(value) {
-    subjectSelect.value = value;
-    subjectSelect.dispatchEvent(new Event('change'));
-}
-
-function backToSubjects() {
-    subjectSelect.value = '';
-    subjectSelect.dispatchEvent(new Event('change'));
-}
-
-// Random 120 si avvia dalla schermata iniziale (non serve scegliere una materia)
-function openRandom120() {
-    document.querySelector('.filter-container').style.display = 'none';
-    document.getElementById('mode-selection-container').style.display = 'none';
-    document.getElementById('random-db-container').style.display = 'flex';
-    refreshRandomDbLabels();
-}
-
-function backToHome() {
-    document.getElementById('random-db-container').style.display = 'none';
-    document.querySelector('.filter-container').style.display = 'block';
-}
-
-// Numero di domande di una materia: lo legge dal menu nascosto, che loadCSVData aggiorna già ("Materia (N)")
-function subjectQuestionCount(subject) {
-    const opt = Array.from(subjectSelect.options).find(o => o.value === subject);
-    const m = opt && opt.textContent.match(/\((\d+)\)\s*$/);
-    return m ? parseInt(m[1], 10) : 0;
-}
-
-function renderSubjectCounts() {
-    document.querySelectorAll('.subject-count').forEach(el => {
-        const n = subjectQuestionCount(el.dataset.subject);
-        el.textContent = n ? tx().subjQuestions.replace('{n}', n) : '…';
-    });
-}
-
-function updateModeScreen() {
-    const subject = subjectSelect.value;
-    if (!subject) return;
-    const n = subjectQuestionCount(subject);
-    document.getElementById('mode-subject-name').textContent = subject;
-    document.getElementById('mode-subject-count').textContent = n ? tx().subjQuestions.replace('{n}', n) : '';
-    document.getElementById('study-desc').textContent = tx().studyDesc;
-    const examCount = EXAM_QUESTION_COUNTS[subject];
-    document.getElementById('exam-desc').textContent = examCount
-        ? tx().examDesc.replace('{n}', n > 0 ? Math.min(examCount, n) : examCount)
-        : tx().examNone;
-}
-
-function updateStartScreenText() {
-    const x = tx();
-    document.getElementById('rnd-desc').textContent = x.rndDesc;
-    document.getElementById('rnd-go').textContent = x.rndGo;
-    document.getElementById('grp-it').textContent = x.grpIt;
-    document.getElementById('grp-en').textContent = x.grpEn;
-    document.getElementById('mode-back-link').textContent = x.modeBack;
-    renderSubjectCounts();
-    updateModeScreen();
-    refreshReviewButton();
-}
-
-subjectSelect.addEventListener('change', updateModeScreen);
-new MutationObserver(() => { renderSubjectCounts(); refreshReviewButton(); }).observe(subjectSelect, { childList: true, subtree: true, characterData: true });
-
-// ---------- Immagini delle materie ----------
-// Per usare una tua immagine incolla il link tra le virgolette (meglio se larga e bassa, per esempio 600 x 90 px).
-// Se lasci vuoto, o se il link non funziona, resta il disegno predefinito.
-const SUBJECT_IMAGES = {
-    "Regolamentazione": "",
-    "Principi del Volo": "",
-    "Nozioni generali": "",
-    "Comunicazioni ita": "",
-    "Comunicazioni ing": "",
-    "Navigazione": "",
-    "Meteorologia": "",
-    "Procedure operative": "",
-    "Prestazioni e Pianificazione": "",
-    "Fattore umano": "",
-    "Air Law": "",
-    "Principle of Flight": "",
-    "Aircraft General Knowledge": "",
-    "Communication": "",
-    "Navigation": "",
-    "Meteorology": "",
-    "Operational procedures": "",
-    "Flight Performance and Planning": "",
-    "Human Performance": ""
-};
-
-function applySubjectImages() {
-    document.querySelectorAll('.subject-thumb').forEach(el => {
-        const url = (SUBJECT_IMAGES[el.dataset.subject] || '').trim();
-        if (!url) return;
-        const probe = new Image();
-        probe.onload = () => { el.style.backgroundImage = `url("${url.replace(/"/g, '%22')}")`; };
-        probe.src = url;
-    });
-}
-applySubjectImages();
-
-// ---------- Ripassa i miei errori ----------
-// Gli errori vengono letti dai risultati già salvati. Quando una domanda viene risposta bene (in qualsiasi quiz)
-// esce dall'elenco; se viene sbagliata di nuovo, ci rientra. Il ripasso usa la modalità Studio e non salva un risultato.
-const REVIEW_LABEL = 'RIPASSO ERRORI';
-const REVIEW_MAX_QUESTIONS = 40;
-let reviewErrorKeys = null;      // Set di "materia||numero domanda" sbagliate in passato
-let reviewResolved = new Set();  // errori già corretti
-const reviewKey = q => `${q.subject}||${String(q.questionNumber)}`;
-const reviewStoreKey = uid => `quizppl_resolved_${uid}`;
-
-async function loadReviewState() {
-    const user = firebase.auth().currentUser;
-    if (!user) return;
-    const fs = firebase.firestore();
-    const snap = await fs.collection('users').doc(user.uid).collection('results')
-        .orderBy('createdAt', 'desc').limit(200).get();
-    const keys = new Set();
-    snap.docs.forEach(d => (d.data().errors || []).forEach(e => keys.add(`${e.s}||${e.n}`)));
-
-    // errori già corretti: dal profilo se leggibile, altrimenti da questo dispositivo
-    let resolved = null;
-    try {
-        const doc = await fs.collection('users').doc(user.uid).get();
-        if (doc.exists && Array.isArray(doc.data().reviewResolved)) resolved = new Set(doc.data().reviewResolved);
-    } catch (e) { /* regole: si usa il salvataggio locale */ }
-    if (!resolved) {
-        try { resolved = new Set(JSON.parse(localStorage.getItem(reviewStoreKey(user.uid)) || '[]')); }
-        catch (e) { resolved = new Set(); }
-    }
-    reviewErrorKeys = keys;
-    reviewResolved = resolved;
-}
-
-// domande da ripassare che esistono ancora nel foglio
-function reviewPool() {
-    if (!reviewErrorKeys) return [];
-    return quizData.filter(q => q.question && q.options.length >= 2 &&
-        reviewErrorKeys.has(reviewKey(q)) && !reviewResolved.has(reviewKey(q)));
-}
-
-function refreshReviewButton() {
-    const btn = document.getElementById('review-btn');
-    if (!btn) return;
-    const ready = reviewErrorKeys && quizData.length > 0;
-    const n = ready ? reviewPool().length : null;
-    btn.textContent = n === null ? tx().reviewBtn : `${tx().reviewBtn} (${n})`;
-    btn.disabled = ready && n === 0;
-}
-
-async function startReview() {
-    try {
-        if (!reviewErrorKeys) await loadReviewState();
-    } catch (error) {
-        console.error('Errore lettura errori da ripassare:', error);
-        alert(tx().reviewFail);
-        return;
-    }
-    const pool = reviewPool();
-    refreshReviewButton();
-    if (pool.length === 0) { alert(tx().reviewNone); return; }
-    currentQuizSubject = REVIEW_LABEL;
-    document.querySelector('.filter-container').style.display = 'none';
-    startQuiz('study', shuffleArray(pool).slice(0, REVIEW_MAX_QUESTIONS));
-}
-
-// Fotografa subito le risposte giuste/sbagliate (prima che Home azzeri il quiz)
-function collectReviewOutcome() {
-    const fixed = [], broken = [];
-    filteredData.forEach((q, i) => {
-        if (userAnswers[i] === undefined) return;
-        (userAnswers[i] === q.correctAnswerIndexAfterShuffle ? fixed : broken).push(reviewKey(q));
-    });
-    return { fixed, broken };
-}
-
-async function applyReviewOutcome(outcome) {
-    const user = firebase.auth().currentUser;
-    if (!user || (!outcome.fixed.length && !outcome.broken.length)) return;
-    if (!reviewErrorKeys) await loadReviewState();
-    outcome.fixed.forEach(k => reviewResolved.add(k));
-    outcome.broken.forEach(k => { reviewResolved.delete(k); reviewErrorKeys.add(k); });
-    try { localStorage.setItem(reviewStoreKey(user.uid), JSON.stringify([...reviewResolved])); } catch (e) {}
-
-    // copia sul profilo (se le regole lo permettono; altrimenti resta su questo dispositivo)
-    const FV = firebase.firestore.FieldValue;
-    const ref = firebase.firestore().collection('users').doc(user.uid);
-    const writes = [];
-    if (outcome.fixed.length) writes.push(ref.set({ reviewResolved: FV.arrayUnion(...outcome.fixed) }, { merge: true }));
-    if (outcome.broken.length) writes.push(ref.set({ reviewResolved: FV.arrayRemove(...outcome.broken) }, { merge: true }));
-    try { await Promise.all(writes); } catch (e) { console.warn('Ripasso: copia sul profilo non riuscita', e); }
-}
-
-// Il salvataggio esistente resta com'è: qui lo si avvolge per aggiornare l'elenco errori
-const saveResultOriginal = saveResultToFirebase;
-saveResultToFirebase = async function (r) {
-    const outcome = collectReviewOutcome();
-    if (r.subject === REVIEW_LABEL) {
-        // il ripasso non crea un nuovo risultato: aggiorna solo l'elenco degli errori
-        saveState = '';
-        updateSaveStatus();
-        const el = document.getElementById('save-status');
-        el.textContent = tx().reviewDone;
-        el.className = 'save-status ok';
-    } else {
-        await saveResultOriginal(r);
-    }
-    try { await applyReviewOutcome(outcome); } catch (e) { console.warn('Ripasso: aggiornamento non riuscito', e); }
-    refreshReviewButton();
-};
-
-try {
-    firebase.auth().onAuthStateChanged(user => {
-        if (!user) { reviewErrorKeys = null; return; }
-        loadReviewState().then(refreshReviewButton).catch(e => console.warn('Ripasso: errori non letti', e));
-    });
-} catch (e) { console.warn('Ripasso: autenticazione non disponibile', e); }
-
-// Il cambio lingua esistente resta com'è: qui si aggiungono solo i testi della nuova schermata
-const translateUIOriginal = translateUI;
-translateUI = function (lang) {
-    translateUIOriginal(lang);
-    updateStartScreenText();
-};
-updateStartScreenText();
     </script>
         <footer style="
         position: fixed; 
