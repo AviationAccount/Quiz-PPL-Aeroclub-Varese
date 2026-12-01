@@ -24,7 +24,11 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.info('[PWA] Service worker registrato:', reg.scope))
+        .catch(err => console.warn('[PWA] Registrazione service worker non riuscita:', err));
+    });
   }
 </script>
     <meta charset="UTF-8">
@@ -1949,54 +1953,93 @@ function updateSaveStatus() {
     el.className = 'save-status ' + saveState;
 }
 
-// Salva il risultato in users/{uid}/results includendo email e nome per la dashboard Admin
+// Salvataggio robusto dei risultati su Firestore.
+// Il risultato è la scrittura prioritaria; l'aggiornamento del profilo è secondario.
+const FIRESTORE_SAVE_TIMEOUT_MS = 15000;
+
+function withFirestoreTimeout(promise, operationName) {
+    let timeoutId;
+    const timeout = new Promise((_, reject) => {
+        timeoutId = setTimeout(() => {
+            const err = new Error('Timeout dopo ' + (FIRESTORE_SAVE_TIMEOUT_MS / 1000) + ' secondi');
+            err.code = 'save-timeout';
+            err.operation = operationName;
+            reject(err);
+        }, FIRESTORE_SAVE_TIMEOUT_MS);
+    });
+    return Promise.race([promise, timeout]).finally(() => clearTimeout(timeoutId));
+}
+
 async function saveResultToFirebase(r) {
     saveState = '';
+    updateSaveStatus();
+
     const user = firebase.auth().currentUser;
-    if (!user || (r.correct + r.wrong) === 0) { updateSaveStatus(); return; }
+    if (!user) {
+        console.error('[SALVATAGGIO] Interrotto: nessun utente Firebase autenticato.');
+        saveState = 'fail';
+        updateSaveStatus();
+        return;
+    }
+    if ((r.correct + r.wrong) === 0) return;
+
     saveState = 'saving';
     updateSaveStatus();
 
     const email = user.email || '';
     const displayName = user.displayName || (email ? email.split('@')[0] : '');
+    const fs = firebase.firestore();
+    const userDocRef = fs.collection('users').doc(user.uid);
+    const resultRef = userDocRef.collection('results').doc();
+
+    const resultData = {
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        uid: user.uid,
+        email: email,
+        displayName: displayName,
+        name: displayName,
+        mode: r.mode,
+        subject: r.subject,
+        database: r.mode === 'random' ? r.db : null,
+        correct: r.correct,
+        wrong: r.wrong,
+        total: r.total,
+        percentage: r.percentage,
+        passed: r.percentage >= 80,
+        seconds: r.seconds,
+        timeUp: !!r.timeUp,
+        errors: (r.errors || []).map(q => ({ n: String(q.questionNumber), s: q.subject }))
+    };
 
     try {
-        const fs = firebase.firestore();
-        const userDocRef = fs.collection('users').doc(user.uid);
+        console.info('[SALVATAGGIO] Avvio scrittura risultato:', resultRef.path);
+        // Scrive prima il risultato: non deve dipendere dal documento profilo.
+        await withFirestoreTimeout(resultRef.set(resultData), 'scrittura risultato');
+        console.info('[SALVATAGGIO] Risultato confermato da Firestore.');
+        saveState = 'ok';
+        updateSaveStatus();
 
-        // Aggiorna sempre il documento padre users/{uid} con email e nome
-        await userDocRef.set({
+        // Aggiornamento profilo non bloccante: un suo problema non annulla il risultato.
+        withFirestoreTimeout(userDocRef.set({
             email: email,
             displayName: displayName,
             name: displayName,
             lastQuizAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
+        }, { merge: true }), 'aggiornamento profilo')
+        .then(() => console.info('[SALVATAGGIO] Profilo utente aggiornato.'))
+        .catch(error => console.warn('[SALVATAGGIO] Risultato salvato, ma aggiornamento profilo non riuscito:', error));
 
-        // Salva il risultato nella sottocollezione results con email e nome
-        await userDocRef.collection('results').add({
-            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-            uid: user.uid,
-            email: email,
-            displayName: displayName,
-            name: displayName,
-            mode: r.mode,
-            subject: r.subject,
-            database: r.mode === 'random' ? r.db : null,
-            correct: r.correct,
-            wrong: r.wrong,
-            total: r.total,
-            percentage: r.percentage,
-            passed: r.percentage >= 80,
-            seconds: r.seconds,
-            timeUp: !!r.timeUp,
-            errors: r.errors.map(q => ({ n: String(q.questionNumber), s: q.subject }))
-        });
-        saveState = 'ok';
     } catch (error) {
-        console.error('Errore salvataggio risultato:', error);
+        console.error('[SALVATAGGIO] Errore durante la scrittura del risultato:', {
+            code: error && error.code,
+            message: error && error.message,
+            operation: error && error.operation,
+            online: navigator.onLine,
+            uid: user.uid
+        });
         saveState = 'fail';
+        updateSaveStatus();
     }
-    updateSaveStatus();
 }
 
 let accountState = 'loading';   // 'loading' | 'ok' | 'error'
