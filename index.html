@@ -1053,25 +1053,48 @@ select, #subject-select {
 
         // Costanti per il numero di domande in modalità esame per ogni materia
         const EXAM_QUESTION_COUNTS = {
-            "Regolamentazione": 20,
-            "Nozioni generali": 20, // Corrisponde a "Nozioni Generali sugli Aeromobili"
+            "Regolamentazione": 12,
+            "Nozioni generali": 12, // Corrisponde a "Nozioni Generali sugli Aeromobili"
             "Prestazioni e Pianificazione": 12,
             "Fattore umano": 12,
-            "Meteorologia": 20,
-            "Navigazione": 20,
+            "Meteorologia": 16,
+            "Navigazione": 16,
             "Principi del Volo": 12,
-            "Procedure operative": 8,
-            "Comunicazioni ita": 8, // Comunicazioni in Italiano
-            "Comunicazioni ing": 8,  // Comunicazioni in Inglese
-            "Air Law": 20, //
+            "Procedure operative": 12,
+            "Comunicazioni ita": 16, // Comunicazioni in Italiano
+            "Comunicazioni ing": 20,  // Comunicazioni in Inglese
+            "Air Law": 12, //
             "Principle of Flight": 12, //
-            "Aircraft General Knowledge": 20,
-            "Communication": 8,
-            "Navigation": 20,
-            "Meteorology": 20,
+            "Aircraft General Knowledge": 12,
+            "Communication": 20,
+            "Navigation": 16,
+            "Meteorology": 16,
             "Flight Performance and Planning": 12,
             "Human Performance": 12,
-            "Operational procedures": 8
+            "Operational procedures": 12
+        };
+
+        // Tempo massimo (in minuti) per la modalità Esame, per ogni materia (italiane e inglesi)
+        const EXAM_TIME_LIMITS_MIN = {
+            "Regolamentazione": 20,
+            "Nozioni generali": 20,
+            "Prestazioni e Pianificazione": 20,
+            "Fattore umano": 20,
+            "Meteorologia": 25,
+            "Navigazione": 40,
+            "Principi del Volo": 20,
+            "Procedure operative": 20,
+            "Comunicazioni ita": 25,
+            "Comunicazioni ing": 30,
+            "Air Law": 20,
+            "Principle of Flight": 20,
+            "Aircraft General Knowledge": 20,
+            "Communication": 30,
+            "Navigation": 40,
+            "Meteorology": 25,
+            "Flight Performance and Planning": 20,
+            "Human Performance": 20,
+            "Operational procedures": 20
         };
 
         // Sincronizza profilo, accessi e email su Firestore per la console Admin
@@ -2602,7 +2625,7 @@ const START_TEXT = {
         subjQuestions: "{n} domande",
         modeBack: "← Cambia materia",
         studyDesc: "Tutte le domande della materia, con correzione immediata dopo ogni risposta.",
-        examDesc: "{n} domande a caso come all'esame, correzione solo alla fine.",
+        examDesc: "{n} domande a caso come all'esame, {m} minuti, correzione solo alla fine.",
         examNone: "Non disponibile per questa materia.",
         reviewBtn: "Ripassa i miei errori",
         reviewNone: "Nessun errore da ripassare: ottimo lavoro!",
@@ -2617,7 +2640,7 @@ const START_TEXT = {
         subjQuestions: "{n} questions",
         modeBack: "← Change subject",
         studyDesc: "All questions of the subject, with immediate feedback after each answer.",
-        examDesc: "{n} random questions like the real exam, answers revealed at the end.",
+        examDesc: "{n} random questions like the real exam, {m} minutes, answers revealed at the end.",
         examNone: "Not available for this subject.",
         reviewBtn: "Review my mistakes",
         reviewNone: "No mistakes to review: great job!",
@@ -2673,7 +2696,7 @@ function updateModeScreen() {
     document.getElementById('study-desc').textContent = tx().studyDesc;
     const examCount = EXAM_QUESTION_COUNTS[subject];
     document.getElementById('exam-desc').textContent = examCount
-        ? tx().examDesc.replace('{n}', n > 0 ? Math.min(examCount, n) : examCount)
+        ? tx().examDesc.replace('{n}', n > 0 ? Math.min(examCount, n) : examCount).replace('{m}', EXAM_TIME_LIMITS_MIN[subject] || '-')
         : tx().examNone;
 }
 
@@ -2852,6 +2875,39 @@ translateUI = function (lang) {
     updateStartScreenText();
 };
 updateStartScreenText();
+
+// ---------- Tempo massimo nella modalità Esame ----------
+// Usa lo stesso riquadro del Random 120 (#timer-box) e si ferma con le stesse funzioni (stopTimer).
+// Allo scadere il quiz si chiude da solo e il risultato riporta "Tempo scaduto".
+function startExamTimer() {
+    const minutes = EXAM_TIME_LIMITS_MIN[currentQuizSubject];
+    if (!minutes) return;
+    stopTimer();
+    timeUp = false;
+    timerDeadline = Date.now() + minutes * 60 * 1000;
+    const box = document.getElementById('timer-box');
+    const value = document.getElementById('timer-value');
+    box.style.display = 'flex';
+
+    const tick = () => {
+        const remaining = Math.max(0, Math.round((timerDeadline - Date.now()) / 1000));
+        value.textContent = formatClock(remaining);
+        box.classList.toggle('timer-low', remaining <= 300); // ultimi 5 minuti
+        if (remaining <= 0) {
+            timeUp = true;
+            finishQuiz();
+        }
+    };
+    tick();
+    if (!timeUp) timerInterval = setInterval(tick, 1000);
+}
+
+// L'avvio del quiz esistente resta com'è: qui si aggiunge solo il timer quando la modalità è Esame
+const startQuizOriginal = startQuiz;
+startQuiz = function (mode, customPool) {
+    startQuizOriginal(mode, customPool);
+    if (mode === 'exam') startExamTimer();
+};
     </script>
         <footer style="
         position: fixed; 
