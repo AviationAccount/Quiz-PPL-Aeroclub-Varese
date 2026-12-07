@@ -26,7 +26,7 @@
             --text-muted: #9fb3c8;
         }
 
-        * { box-sizing: border-box; }
+        *, *::before, *::after { box-sizing: border-box; }
 
         body {
             font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
@@ -93,7 +93,7 @@
             background: var(--paper-2);
         }
 
-        .faq-item.active .faq-answer { max-height: 2000px; transition: max-height 0.6s ease-in; }
+        .faq-item.active .faq-answer { max-height: 2400px; transition: max-height 0.6s ease-in; }
 
         .faq-answer-content { padding: 20px 24px; line-height: 1.5; border-top: 1px solid var(--line); color: var(--ink); }
 
@@ -110,11 +110,11 @@
         .back-nav { text-align: center; margin-top: 36px; }
         .back-btn {
             background: var(--paper);
-            color: var(--primary); 
-            padding: 12px 28px; 
+            color: var(--primary);
+            padding: 12px 28px;
             border-radius: 4px;
-            text-decoration: none; 
-            font-weight: 600; 
+            text-decoration: none;
+            font-weight: 600;
             font-size: 1rem;
             border: 1px solid var(--line);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -263,20 +263,76 @@
         </div>
         <div class="faq-answer">
             <div class="faq-answer-content">
-                <div class="lang-section" style="padding-left:0;">
-                    <strong style="display: block; margin-bottom: 8px; color: var(--ink);">Numero domande per materia:</strong>
-                    <table>
-                        <tr><td>Regolamentazione</td><td>20</td></tr>
-                        <tr><td>Nozioni generali (Aeromobili)</td><td>20</td></tr>
-                        <tr><td>Prestazioni e Pianificazione</td><td>12</td></tr>
-                        <tr><td>Fattore umano</td><td>12</td></tr>
-                        <tr><td>Meteorologia</td><td>20</td></tr>
-                        <tr><td>Navigazione</td><td>20</td></tr>
-                        <tr><td>Principi del Volo</td><td>12</td></tr>
-                        <tr><td>Procedure operative</td><td>8</td></tr>
-                        <tr><td>Comunicazioni</td><td>8</td></tr>
-                    </table>
+                <div class="lang-section">
+                    <img src="https://flagcdn.com/w40/it.png" class="flag" alt="Italiano">
+                    <strong>Numero di domande e tempo disponibile per materia:</strong>
                 </div>
+                <div class="lang-section en-text">
+                    <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="English">
+                    <strong>Number of questions and available time per subject:</strong>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Materia / Subject</th>
+                            <th>N° domande / Questions</th>
+                            <th>Tempo disponibile / Time (min)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Comunicazioni (Inglese) / Communications (English)</td>
+                            <td>20</td>
+                            <td>30 min</td>
+                        </tr>
+                        <tr>
+                            <td>Comunicazioni (Italiano) / Communications (Italian)</td>
+                            <td>16</td>
+                            <td>25 min</td>
+                        </tr>
+                        <tr>
+                            <td>Fattore umano / Human Performance</td>
+                            <td>12</td>
+                            <td>20 min</td>
+                        </tr>
+                        <tr>
+                            <td>Meteorologia / Meteorology</td>
+                            <td>16</td>
+                            <td>25 min</td>
+                        </tr>
+                        <tr>
+                            <td>Navigazione / Navigation</td>
+                            <td>16</td>
+                            <td>40 min</td>
+                        </tr>
+                        <tr>
+                            <td>Nozioni generali sugli aeromobili / Aircraft General Knowledge</td>
+                            <td>12</td>
+                            <td>20 min</td>
+                        </tr>
+                        <tr>
+                            <td>Prestazioni e pianificazione / Flight Performance and Planning</td>
+                            <td>12</td>
+                            <td>20 min</td>
+                        </tr>
+                        <tr>
+                            <td>Principi del volo / Principles of Flight</td>
+                            <td>12</td>
+                            <td>20 min</td>
+                        </tr>
+                        <tr>
+                            <td>Procedure operative / Operational Procedures</td>
+                            <td>12</td>
+                            <td>20 min</td>
+                        </tr>
+                        <tr>
+                            <td>Regolamentazione / Air Law</td>
+                            <td>12</td>
+                            <td>20 min</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
