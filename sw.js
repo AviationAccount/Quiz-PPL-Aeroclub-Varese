@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quiz-store-v1.6.2';
+const CACHE_NAME = 'quiz-store-v1.6.3';
 
 const ASSETS = [
   '/Quiz-PPL-Aeroclub-Varese/',
