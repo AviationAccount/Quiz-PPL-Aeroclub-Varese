@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#005596">
+    <title>Privacy e Trattamento Dati - Quiz PPL Aeroclub Varese</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+        :root {
+            --page: #0a2a4a;
+            --paper: #ffffff;
+            --paper-2: #f3f6f9;
+            --ink: #14202e;
+            --muted: #5d6b7b;
+            --line: #d3dae2;
+            --primary: #0f4c81;
+            --primary-dark: #0a3860;
+            --accent: #f0a202;
+            --danger: #b3261e;
+            --danger-bg: #fbebea;
+            --success: #1f7a52;
+            --success-bg: #e6f3ec;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.55;
+            background: var(--page);
+            color: var(--ink);
+            margin: 0;
+            padding: 74px 16px 64px;
+            min-height: 100vh;
+        }
+
+        /* Pulsante torna al quiz in alto a sinistra (stesso stile FAQ) */
+        .top-back-container {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 9999;
+        }
+
+        .top-back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s, color 0.2s;
+        }
+        .top-back-link:hover {
+            background: #fff;
+            color: var(--page);
+        }
+
+        /* Switcher lingua coerente con index.html */
+        #language-switcher {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        #language-switcher img {
+            width: 30px;
+            height: auto;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: transform 0.2s;
+        }
+        #language-switcher img:hover {
+            transform: scale(1.15);
+        }
+
+        /* Card principale */
+        .privacy-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 32px 36px;
+            animation: appear 0.25s ease-out;
+        }
+        @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+        .privacy-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--line);
+            flex-wrap: wrap;
+        }
+
+        .privacy-header-text h1 {
+            margin: 0 0 4px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .privacy-header-text p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .privacy-logo {
+            height: 48px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .section-block {
+            margin-bottom: 22px;
+        }
+
+        .section-block h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-block p {
+            margin: 0 0 10px;
+            color: var(--ink);
+        }
+
+        .section-block ul {
+            margin: 6px 0 10px;
+            padding-left: 20px;
+        }
+
+        .section-block li {
+            margin-bottom: 6px;
+        }
+
+        /* Riquadri informativi evidenziati */
+        .callout {
+            padding: 14px 16px;
+            border-radius: 4px;
+            border-left: 4px solid var(--primary);
+            background: var(--paper-2);
+            margin: 14px 0;
+            font-size: 0.95rem;
+        }
+
+        .callout.warning {
+            background: var(--danger-bg);
+            border-left-color: var(--danger);
+            color: #5c1510;
+        }
+
+        .callout.success {
+            background: var(--success-bg);
+            border-left-color: var(--success);
+            color: #12482f;
+        }
+
+        .actions-footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 11px 22px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .last-update {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            background: rgba(10, 42, 74, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #8aa0b8;
+            font-size: 0.75rem;
+            padding: 8px 12px;
+        }
+
+        @media (max-width: 640px) {
+            .privacy-container {
+                padding: 20px 18px;
+            }
+            .privacy-header-text h1 {
+                font-size: 1.25rem;
+            }
+            .privacy-logo {
+                height: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-back-container">
+        <a href="index.html" class="top-back-link" id="top-back-btn">← Torna ai Quiz</a>
+    </div>
+
+    <div id="language-switcher">
+        <img src="https://flagcdn.com/w40/it.png" onclick="setLang('it')" alt="Italiano">
+        <div style="width: 1px; height: 22px; background: rgba(255,255,255,0.2);"></div>
+        <img src="https://flagcdn.com/w40/gb.png" onclick="setLang('en')" alt="English">
+    </div>
+
+    <!-- CONTENUTO ITALIANO -->
+    <main id="content-it" class="privacy-container">
+        <div class="privacy-header">
+            <div class="privacy-header-text">
+                <h1>Informativa sulla Privacy e Condizioni d'Uso</h1>
+                <p>Piattaforma di preparazione teorica PPL — Aeroclub di Varese</p>
+            </div>
+            <img class="privacy-logo" src="https://i.ibb.co/7d1dv94j/Senza-titolo-2.jpg" alt="Logo Aeroclub Varese">
+        </div>
+
+        <div class="section-block">
+            <h2>1. Finalità del trattamento dei dati</h2>
+            <p>
+                La presente piattaforma è uno strumento didattico riservato agli allievi piloti iscritti ai corsi teorici dell'<strong>Aeroclub di Varese</strong>.
+                I dati raccolti durante la registrazione e l'utilizzo del portale (indirizzo email, nominativo/username, punteggi dei test, materie svolte, tempi di esecuzione e storico degli errori) vengono trattati <strong>esclusivamente dall'Aeroclub di Varese e dai relativi istruttori teorici</strong> al solo scopo di:
+            </p>
+            <ul>
+                <li>Monitorare l'andamento didattico e il livello di preparazione di ogni singolo studente in vista degli esami ministeriali/ENAC.</li>
+                <li>Individuare eventuali lacune per materia e supportare l'allievo nel percorso formativo.</li>
+                <li>Consentire allo studente stesso di consultare le proprie statistiche e ripassare gli errori commessi.</li>
+            </ul>
+            <p>I dati non vengono in alcun modo ceduti, venduti o comunicati a terzi per finalità commerciali o pubblicitarie.</p>
+        </div>
+
+        <div class="section-block">
+            <h2>2. Divieto di condivisione delle credenziali</h2>
+            <div class="callout warning">
+                <strong>Accesso strettamente personale:</strong> Nessuno studente è autorizzato a condividere la propria password, il proprio nome utente o il proprio account con altri allievi o con soggetti esterni all'Aeroclub di Varese.
+            </div>
+            <p>
+                La condivisione delle credenziali compromette l'affidabilità del monitoraggio didattico e viola le norme di utilizzo della piattaforma. In caso di accessi anomali, multipli o non autorizzati, l'organizzazione si riserva il diritto di sospendere o revocare immediatamente l'account.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2>3. Sicurezza e conservazione degli account</h2>
+            <p>
+                Gli account utente e i relativi risultati dei quiz sono salvati online in maniera sicura tramite l'infrastruttura cloud <strong>Google Firebase (Authentication e Cloud Firestore)</strong>, protetta da protocolli crittografici HTTPS/TLS e regole di accesso restrittive. Le password sono gestite in forma cifrata e non sono mai visibili in chiaro agli amministratori.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2>4. Proprietà intellettuale e sicurezza informatica</h2>
+            <ul>
+                <li><strong>Copyright dei contenuti:</strong> Tutti i quiz, la banca dati delle domande, le immagini e gli allegati tecnici sono protetti da copyright e destinati unicamente allo studio individuale degli iscritti. È vietata la copia massiva, la distribuzione o la pubblicazione non autorizzata dei contenuti.</li>
+                <li><strong>Monitoraggio di sicurezza:</strong> Per prevenire abusi, tentativi di estrazione automatica dei dati (scraping) e accessi non autorizzati, il sistema registra log tecnici di accesso, inclusi gli indirizzi IP.</li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2>5. Diritti dell'utente e cancellazione dell'account</h2>
+            <div class="callout success">
+                <strong>Diritto alla cancellazione in qualsiasi momento:</strong> Ogni utente mantiene il pieno controllo sui propri dati. Dalla sezione <em>"Account"</em> interna all'app è possibile eliminare autonomamente e definitivamente tutto lo storico dei propri risultati in qualunque momento.
+            </div>
+            <p>
+                Inoltre, ogni studente può richiedere in qualsiasi momento la <strong>cancellazione completa e definitiva del proprio account</strong> e di tutti i dati associati rivolgendosi direttamente alla segreteria didattica o all'amministratore della piattaforma presso l'Aeroclub di Varese.
+            </p>
+        </div>
+
+        <div class="actions-footer">
+            <a href="index.html" class="btn-primary">← Torna alla pagina di Login / Quiz</a>
+            <span class="last-update">Ultimo aggiornamento: 2026</span>
+        </div>
+    </main>
+
+    <!-- CONTENUTO INGLESE -->
+    <main id="content-en" class="privacy-container" style="display: none;">
+        <div class="privacy-header">
+            <div class="privacy-header-text">
+                <h1>Privacy Policy & Terms of Use</h1>
+                <p>PPL Theoretical Training Platform — Aeroclub di Varese</p>
+            </div>
+            <img class="privacy-logo" src="https://i.ibb.co/7d1dv94j/Senza-titolo-2.jpg" alt="Aeroclub Varese Logo">
+        </div>
+
+        <div class="section-block">
+            <h2>1. Purpose of Data Processing</h2>
+            <p>
+                This platform is an educational tool reserved for student pilots enrolled in the theoretical courses of <strong>Aeroclub di Varese</strong>.
+                Data collected during registration and use of the portal (email address, name/username, quiz scores, subjects taken, completion times, and mistake history) are processed <strong>exclusively by Aeroclub di Varese and its theoretical instructors</strong> solely to:
+            </p>
+            <ul>
+                <li>Monitor the educational progress and readiness of each individual student ahead of official CAA/ENAC exams.</li>
+                <li>Identify weak areas by subject and support the student throughout their ground training.</li>
+                <li>Allow students to review their own statistics and practice past mistakes.</li>
+            </ul>
+            <p>User data are never shared, sold, or disclosed to third parties for commercial or marketing purposes.</p>
+        </div>
+
+        <div class="section-block">
+            <h2>2. Prohibition of Credential Sharing</h2>
+            <div class="callout warning">
+                <strong>Strictly personal access:</strong> No student is authorized to share their password, username, or account with other students or with anyone outside Aeroclub di Varese.
+            </div>
+            <p>
+                Sharing login credentials compromises the accuracy of training progress tracking and violates the platform's terms of use. In the event of anomalous, simultaneous, or unauthorized logins, the organization reserves the right to immediately suspend or revoke the account.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2>3. Account Security and Storage</h2>
+            <p>
+                User accounts and quiz results are securely stored online via <strong>Google Firebase (Authentication and Cloud Firestore)</strong>, protected by HTTPS/TLS encryption and strict database access rules. Passwords are encrypted and are never visible in plain text to administrators.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2>4. Intellectual Property & Security Monitoring</h2>
+            <ul>
+                <li><strong>Copyright:</strong> All quizzes, question databases, diagrams, and attachments are protected by copyright and intended solely for individual study by enrolled students. Bulk copying, redistribution, or unauthorized publication is strictly prohibited.</li>
+                <li><strong>Security logs:</strong> To prevent abuse, automated data scraping, and unauthorized access, the system logs technical access data, including IP addresses.</li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2>5. User Rights and Account Deletion</h2>
+            <div class="callout success">
+                <strong>Right to deletion at any time:</strong> Every user retains full control over their data. From the <em>"Account"</em> section inside the app, you can permanently delete all your saved quiz history at any time.
+            </div>
+            <p>
+                Furthermore, any student may request the <strong>complete and permanent deletion of their account</strong> and all associated data at any time by contacting the ground school office or platform administrator at Aeroclub di Varese.
+            </p>
+        </div>
+
+        <div class="actions-footer">
+            <a href="index.html" class="btn-primary">← Back to Login / Quiz</a>
+            <span class="last-update">Last updated: 2026</span>
+        </div>
+    </main>
+
+    <footer>
+        © 2025 by A.D per Aeroclub di Varese. Tutti i diritti riservati. Le informazioni e i contenuti di questo quiz sono protetti da copyright. - IP monitorati per scopi di sicurezza -
+    </footer>
+
+    <script>
+        function setLang(lang) {
+            const isEn = lang === 'en';
+            document.getElementById('content-it').style.display = isEn ? 'none' : 'block';
+            document.getElementById('content-en').style.display = isEn ? 'block' : 'none';
+            document.getElementById('top-back-btn').textContent = isEn ? '← Back to Quiz' : '← Torna ai Quiz';
+            document.documentElement.lang = lang;
+        }
+    </script>
+</body>
+</html>
